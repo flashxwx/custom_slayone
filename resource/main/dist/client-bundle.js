@@ -229,11 +229,11 @@
           y = i(3085),
           f = i(1626),
           x = i(9622),
-          w = i(7028),
-          v = i(3727),
-          S = i(1799),
-          b = i(5572),
-          _ = i(9085),
+          v = i(7028),
+          w = i(3727),
+          _ = i(1799),
+          S = i(5572),
+          b = i(9085),
           C = i(2677),
           I = i(9178),
           M = i(1893),
@@ -255,10 +255,10 @@
               p,
               f,
               x,
-              w,
               v,
+              w,
+              S,
               b,
-              _,
               C,
               I,
               M,
@@ -270,8 +270,8 @@
               F,
               P,
               N,
-              B,
               D,
+              B,
               O,
             ) {
               var R = e.call(this, t, i) || this;
@@ -299,7 +299,7 @@
                 (R._nameCanvasBgColor = ""),
                 (R._nameCanvasAnimationFrame = 0),
                 (R.reviveProgress = 0),
-                (R.db_id = D),
+                (R.db_id = B),
                 o || (o = "Player"),
                 (R.name = (0, u.escapeHtml)(o.substr(0, 15))),
                 (R.authLevel = E),
@@ -310,10 +310,10 @@
                 (R.nameColor = O),
                 (R.x = a),
                 (R.y = n),
-                (R.x0 = w || a),
-                (R.y0 = v || n),
-                (R.x00 = w),
-                (R.y00 = v),
+                (R.x0 = v || a),
+                (R.y0 = w || n),
+                (R.x00 = v),
+                (R.y00 = w),
                 (R.hp = l),
                 (R.maxHP = I),
                 (R.hpRegeneration = M),
@@ -322,7 +322,7 @@
                 (R.kills = p),
                 (R.deaths = f),
                 (R.weapon = x ? m.weapons[x] : m.weapons[0]),
-                R.setTeam(_),
+                R.setTeam(b),
                 (R._armorBar = y.imgCoords.armorBar),
                 1 === R.team
                   ? (R._armorBar = y.imgCoords.armorBarRed)
@@ -331,13 +331,13 @@
                 (R.soulLvl = (0, s.getLvlFromSouls)(R.souls)),
                 (R.energyRegeneration = L),
                 (R.invisEnergyRate = A),
-                (R._hat = d.hats[b]),
+                (R._hat = d.hats[S]),
                 (R._hat && !R._hat.disabled) || (R._hat = d.hats[0]),
                 (R._originalHat = R._hat),
                 (R.clanTag = T || ""),
                 R.init(),
                 (R.isFakeCorpse = N),
-                (R.isBoss = !!B),
+                (R.isBoss = !!D),
                 R.hp <= 0 &&
                   ((R.dieAt = t.ticksCounter),
                   (R.finallyRemoveAt = t.ticksCounter + 50)),
@@ -350,7 +350,7 @@
                       : (0, r.getDefaultAbilityObj)(r.abilities),
                   )),
                 P && R.turnZombie(!0),
-                S.rankInGame.addPlayer(R),
+                _.rankInGame.addPlayer(R),
                 R
               );
             }
@@ -452,8 +452,8 @@
                   (this.turnedBossAt = this._game.ticksCounter),
                   this.isHumanZombie
                     ? ((this.weapon = m.weapons[14]),
-                      _.Sound.playSound("zombie_transform", this.x, this.y))
-                    : _.Sound.playSound("human_transform", this.x, this.y),
+                      b.Sound.playSound("zombie_transform", this.x, this.y))
+                    : b.Sound.playSound("human_transform", this.x, this.y),
                   (this.hp = this.maxHP));
               }),
               (t.prototype.getCured = function () {
@@ -564,7 +564,7 @@
                     this.lastShieldActivated + r.abilities[16].duration >=
                       this._game.ticksCounter &&
                     ((this.lastShieldHit = this._game.ticksCounter),
-                    _.Sound.playSound("shield_hit", this.x, this.y),
+                    b.Sound.playSound("shield_hit", this.x, this.y),
                     (this.hitUntil = -999),
                     (this.lastHit = -999)));
               }),
@@ -611,7 +611,7 @@
                         9,
                         0.4,
                       ),
-                      _.Sound.playSound("invis2", this.x, this.y)))
+                      b.Sound.playSound("invis2", this.x, this.y)))
                   : e.type === r.AbilityType.Playdead &&
                     ((this.unturnCorpseTill =
                       this._game.ticksCounter + e.duration2),
@@ -674,7 +674,7 @@
                     this._game,
                   )),
                     f.sound in s.soundLinks &&
-                      _.Sound.playSound(f.sound, this.x, this.y, f.volume));
+                      b.Sound.playSound(f.sound, this.x, this.y, f.volume));
                 } else
                   ((this.bouncePoints = (0, l.createBounce2)(
                     h,
@@ -772,7 +772,7 @@
                     this.dieAt + 60 === this._game.ticksCounter &&
                       this._hat.explodeOnDeath &&
                       (this._game.createExplosion(this.x, this.y, 1, 0.1),
-                      _.Sound.playSound("explo", this.x, this.y, 0.5)),
+                      b.Sound.playSound("explo", this.x, this.y, 0.5)),
                     this.dieAt + 20 === this._game.ticksCounter &&
                       this._game.playingPlayer === this &&
                       (!this._game.type.coopZombieMode ||
@@ -910,11 +910,11 @@
                     l < h.length;
                     l++
                   ) {
-                    if (!(S = h[l]).dieAt && !S.isHumanZombie) {
+                    if (!(_ = h[l]).dieAt && !_.isHumanZombie) {
                       var d = Math.sqrt(
-                        Math.pow(S.x - this.x, 2) + Math.pow(S.y - this.y, 2),
+                        Math.pow(_.x - this.x, 2) + Math.pow(_.y - this.y, 2),
                       );
-                      d < n && d > 10 && ((n = d), (o = S));
+                      d < n && d > 10 && ((n = d), (o = _));
                     }
                   }
                   this.nextPlayer = o;
@@ -934,7 +934,7 @@
                     ? ((this.flameSound.volume =
                         Math.max(
                           g *
-                            _.Sound.getVolumeModifier(
+                            b.Sound.getVolumeModifier(
                               this._game,
                               this.x,
                               this.y,
@@ -942,14 +942,14 @@
                           0,
                         ) * c.options.sound_volume),
                       this.lastTimeFlameSoundStarted + 5300 < p &&
-                        ((this.flameSound = _.Sound.playSound(
+                        ((this.flameSound = b.Sound.playSound(
                           "flamethrower",
                           this.x,
                           this.y,
                           g,
                         )),
                         (this.lastTimeFlameSoundStarted = p)))
-                    : ((this.flameSound = _.Sound.playSound(
+                    : ((this.flameSound = b.Sound.playSound(
                         "flamethrower",
                         this.x,
                         this.y,
@@ -979,24 +979,24 @@
                     this.z <= 0 &&
                       (this.x !== this.x0 || this.y !== this.y0) &&
                       this.stepOffset === this._game.ticksCounter % 5 &&
-                      _.Sound.playSound("step", this.x, this.y, 0.65));
+                      b.Sound.playSound("step", this.x, this.y, 0.65));
                 }
                 if (
                   this._game.type.coopZombieMode &&
                   this.isInvisible &&
                   1 == this._game.ticksCounter % 20
                 ) {
-                  for (var w = 0, v = this._game.players; w < v.length; w++) {
-                    var S;
-                    ((S = v[w]).team !== this.team || 0 === this.team) &&
-                      S !== this &&
+                  for (var v = 0, w = this._game.players; v < w.length; v++) {
+                    var _;
+                    ((_ = w[v]).team !== this.team || 0 === this.team) &&
+                      _ !== this &&
                       Math.sqrt(
-                        Math.pow(S.x - this.x, 2) + Math.pow(S.y - this.y, 2),
+                        Math.pow(_.x - this.x, 2) + Math.pow(_.y - this.y, 2),
                       ) < 3 &&
                       (this.noInvisUntil = this._game.ticksCounter + 40);
                   }
-                  for (var b = 0, M = this._game.zombies; b < M.length; b++) {
-                    var T = M[b];
+                  for (var S = 0, M = this._game.zombies; S < M.length; S++) {
+                    var T = M[S];
                     T.team !== this.team &&
                       Math.sqrt(
                         Math.pow(T.x - this.x, 2) + Math.pow(T.y - this.y, 2),
@@ -1017,7 +1017,7 @@
                 this.elo = e;
                 var n = this.elo - a;
                 return (
-                  S.rankInGame.refreshPlayer(this),
+                  _.rankInGame.refreshPlayer(this),
                   this === this._game.playingPlayer &&
                     n > 0 &&
                     void 0 !== t &&
@@ -1043,14 +1043,14 @@
                   e === this.kills + 1 &&
                   this._game.playingPlayerZombieKillStreak++,
                   (this.kills = e),
-                  S.rankInGame.refreshPlayer(this));
+                  _.rankInGame.refreshPlayer(this));
               }),
               (t.prototype.setDeaths = function (e) {
                 ((this.deaths = e),
                   this === this._game.playingPlayer &&
                     this.isHumanZombie &&
                     (this._game.playingPlayerZombieKillStreak = 0),
-                  S.rankInGame.refreshPlayer(this));
+                  _.rankInGame.refreshPlayer(this));
               }),
               (t.prototype.setSouls = function (e, t, i) {
                 var a = e - this.souls;
@@ -1076,7 +1076,7 @@
                   this === this._game.playingPlayer &&
                     0 !== a &&
                     this._game.interface_.refreshSouls(this.souls),
-                  S.rankInGame.refreshPlayer(this));
+                  _.rankInGame.refreshPlayer(this));
               }),
               (t.prototype.createAtributeEffect = function () {
                 if (
@@ -1144,7 +1144,7 @@
                     },
                     age: 40,
                   }),
-                    _.Sound.playSound("att_up", this.x, this.y, 0.85),
+                    b.Sound.playSound("att_up", this.x, this.y, 0.85),
                     (this.lastSpawnTick = this._game.ticksCounter - 8));
                 }
               }),
@@ -1252,7 +1252,7 @@
                       age: 60,
                     }),
                     (this.lastSpawnTick = this._game.ticksCounter),
-                    _.Sound.playSound(
+                    b.Sound.playSound(
                       "lvl_up",
                       this.x,
                       this.y,
@@ -1263,9 +1263,9 @@
               (t.prototype.playFragSound = function (e, t) {
                 var i = 0.68 * (t || 1);
                 (s.multiKills[e] &&
-                  (_.Sound.playSound(s.multiKills[e].sound, void 0, void 0, 1),
+                  (b.Sound.playSound(s.multiKills[e].sound, void 0, void 0, 1),
                   (i = 0.5)),
-                  _.Sound.playSound(
+                  b.Sound.playSound(
                     "frag" + Math.min(e, 5),
                     void 0,
                     void 0,
@@ -1274,11 +1274,11 @@
               }),
               (t.prototype.refShieldHit = function (e, t) {
                 ((e.timesShieldReflected = t),
-                  _.Sound.playSound("shield_hit", this.x, this.y),
-                  _.Sound.playSound("reflect", this.x, this.y),
-                  _.Sound.playSound("reflect", this.x, this.y),
+                  b.Sound.playSound("shield_hit", this.x, this.y),
+                  b.Sound.playSound("reflect", this.x, this.y),
+                  b.Sound.playSound("reflect", this.x, this.y),
                   (this.lastShieldHit = this._game.ticksCounter),
-                  new v.PlasmaShield(
+                  new w.PlasmaShield(
                     this._game,
                     e.x,
                     e.y,
@@ -1286,7 +1286,7 @@
                     e.y + e.vecY,
                     2,
                   ),
-                  new v.PlasmaShield(
+                  new w.PlasmaShield(
                     this._game,
                     e.x,
                     e.y,
@@ -1294,7 +1294,7 @@
                     e.y + e.vecY,
                     1.5,
                   ),
-                  new v.PlasmaShield(
+                  new w.PlasmaShield(
                     this._game,
                     e.x,
                     e.y,
@@ -1331,9 +1331,9 @@
                     x =
                       (this.z0 + l * (this.z - this.z0)) *
                       this._game.FIELD_SIZE,
-                    v = g - 16 * d,
-                    S = p - 20 * d,
-                    _ = 0,
+                    w = g - 16 * d,
+                    _ = p - 20 * d,
+                    b = 0,
                     I = 0,
                     M = 0,
                     E = null,
@@ -1343,8 +1343,8 @@
                     F = 1,
                     P = this.isHumanZombie,
                     N = this.lastTickFire,
-                    B = this._hat,
-                    D = this.team,
+                    D = this._hat,
+                    B = this.team,
                     O =
                       !this.dieAt && this.z <= 0
                         ? -(
@@ -1478,7 +1478,7 @@
                     if (
                       this === this._game.playingPlayer &&
                       this._game.ticksCounter >= 0 &&
-                      !b.root.leavingGame &&
+                      !S.root.leavingGame &&
                       this.lastDeathToZombieTransformation + 40 < e &&
                       this.lastHumanToZombieTransformation + 40 < e &&
                       !this.isFakeCorpse
@@ -1491,7 +1491,7 @@
                       );
                       Y !== this.direction2 &&
                         ((this.direction2 = Y),
-                        w.Network.send("dirU$" + this.direction2));
+                        v.Network.send("dirU$" + this.direction2));
                     }
                     var q =
                       (e + s.CONST.WPN_SWITCH_TICKS - this.switchWeaponUntil) /
@@ -1506,9 +1506,9 @@
                       P && (E = null),
                       N >= e - 8)
                     ) {
-                      ((_ = g - f.Input.x), (I = p - f.Input.y));
-                      var j = Math.sqrt(_ * _ + I * I),
-                        Z =
+                      ((b = g - f.Input.x), (I = p - f.Input.y));
+                      var j = Math.sqrt(b * b + I * I),
+                        X =
                           0.2 -
                           Math.min(
                             0.09 *
@@ -1518,15 +1518,15 @@
                               ),
                             0.2,
                           );
-                      ((_ *= (Z * this._game.FIELD_SIZE) / j),
-                        (I *= (Z * this._game.FIELD_SIZE) / j),
+                      ((b *= (X * this._game.FIELD_SIZE) / j),
+                        (I *= (X * this._game.FIELD_SIZE) / j),
                         this.weapon &&
                           this.weapon.recoil &&
-                          ((_ *= this.weapon.recoil),
+                          ((b *= this.weapon.recoil),
                           (I *= this.weapon.recoil)));
                     }
                   }
-                  var X =
+                  var Z =
                     E && E.frames && N + 4 > e
                       ? (Math.floor(e / E.cooldown) % E.frames) + E.frame
                       : E
@@ -1621,10 +1621,10 @@
                     N + 2 >= e &&
                     (h.globalAlpha = 0.4),
                     (h.globalAlpha *= $ * F),
-                    h.drawImage(o.imgs.shadow, v, S, 32 * d, 32 * d),
+                    h.drawImage(o.imgs.shadow, w, _, 32 * d, 32 * d),
                     (h.globalAlpha = 1));
                   var ie = e - this.lastSpawnTick;
-                  if ((1 === D || 2 === D) && !this.isFakeCorpse) {
+                  if ((1 === B || 2 === B) && !this.isFakeCorpse) {
                     var ae =
                         1 === this.team
                           ? y.imgCoords.light_red
@@ -1656,8 +1656,8 @@
                       var he = le[se];
                       this.updateAndDrawPillar(he, ie);
                     }
-                  var de = 1 === D ? this._game.blueFlag : this._game.redFlag,
-                    me = 1 === D ? y.imgCoords.blueFlag : y.imgCoords.redFlag;
+                  var de = 1 === B ? this._game.blueFlag : this._game.redFlag,
+                    me = 1 === B ? y.imgCoords.blueFlag : y.imgCoords.redFlag;
                   de &&
                     de.carriedBy === this &&
                     h.drawImage(
@@ -1679,7 +1679,7 @@
                   var ce = 0;
                   if (
                     (!M &&
-                      !_ &&
+                      !b &&
                       !I &&
                       this.weapon &&
                       this.weaponCooldowns2[this.weapon.id] > 0 &&
@@ -1708,8 +1708,8 @@
                         32 * ge,
                         32,
                         32,
-                        v,
-                        S - x,
+                        w,
+                        _ - x,
                         32 * d,
                         32 * d,
                       )
@@ -1731,8 +1731,8 @@
                         32 * ge,
                         32,
                         32,
-                        v,
-                        S - x,
+                        w,
+                        _ - x,
                         32 * d,
                         32 * d,
                       )
@@ -1746,8 +1746,8 @@
                       32 * ge,
                       32,
                       32,
-                      v,
-                      S - x,
+                      w,
+                      _ - x,
                       32 * d,
                       32 * d,
                     );
@@ -1772,49 +1772,49 @@
                           32 * ge,
                           32,
                           32,
-                          v,
-                          S - x,
+                          w,
+                          _ - x,
                           32 * d,
                           32 * d,
                         ),
                         (h.globalAlpha = 1),
                         (ue = !1),
                         (E = null),
-                        (B = this._originalHat),
+                        (D = this._originalHat),
                         (P = !1),
                         pe <= 5 &&
                           ((h.globalAlpha = (5 - pe) / 5),
                           h.drawImage(
-                            o.legs[B.legs],
+                            o.legs[D.legs],
                             32 * (this._legFrame + 3),
                             256,
                             32,
                             32,
-                            v,
-                            S - x,
+                            w,
+                            _ - x,
                             32 * d,
                             32 * d,
                           ),
-                          B.hatOnly &&
+                          D.hatOnly &&
                             h.drawImage(
                               this.headImg(0),
                               512 + 32 * this._legFrame,
                               0,
                               32,
                               32,
-                              v,
-                              S - x,
+                              w,
+                              _ - x,
                               32 * d,
                               32 * d,
                             ),
                           h.drawImage(
-                            this.headImg(B.offset),
+                            this.headImg(D.offset),
                             512 + 32 * this._legFrame,
                             0,
                             32,
                             32,
-                            v,
-                            S - x,
+                            w,
+                            _ - x,
                             32 * d,
                             32 * d,
                           ),
@@ -1838,16 +1838,16 @@
                           32 * (2 + ye),
                           32,
                           32,
-                          v,
-                          S - x,
+                          w,
+                          _ - x,
                           32 * d,
                           32 * d,
                         ),
                         (h.globalAlpha = 1),
                         (ue = pe <= 4),
                         (E = null),
-                        (D = 1),
-                        (B = this._originalHat),
+                        (B = 1),
+                        (D = this._originalHat),
                         (P = !1));
                     } else if (this.lastZombieToHumanTransformation + 40 > e) {
                       pe = Math.max(
@@ -1867,16 +1867,16 @@
                           128,
                           32,
                           32,
-                          v,
-                          S - x,
+                          w,
+                          _ - x,
                           32 * d,
                           32 * d,
                         ),
                         (h.globalAlpha = 1),
                         (ue = pe <= 0),
                         (E = null),
-                        (D = 1),
-                        (B = this._originalHat),
+                        (B = 1),
+                        (D = this._originalHat),
                         (P = !1));
                     } else if (this.turnedBossAt + 40 > e) {
                       var fe = this.isHumanZombie
@@ -1910,36 +1910,36 @@
                             h.drawImage(
                               o.imgs.weaponsMinus,
                               32 * K + (ce ? 256 : 0),
-                              32 * X,
+                              32 * Z,
                               32,
                               32,
-                              v + _ + (Math.sin(c * (Math.PI / 2)) * d) / 3,
-                              S - x + O + J + M + I - (re * d) / 2,
+                              w + b + (Math.sin(c * (Math.PI / 2)) * d) / 3,
+                              _ - x + O + J + M + I - (re * d) / 2,
                               32 * d,
                               32 * d,
                             ),
                             h.drawImage(
                               o.imgs.weaponsBodyMinus,
                               32 * K + (ce ? 256 : 0),
-                              32 * X,
+                              32 * Z,
                               32,
                               32,
-                              v,
-                              S - x + O - (re * d) / 2,
+                              w,
+                              _ - x + O - (re * d) / 2,
                               32 * d,
                               32 * d,
                             ),
                             ce && (3 === K || 4 === K || 5 === K))
                           ) {
-                            var we = Math.floor(e / 3) % 4;
+                            var ve = Math.floor(e / 3) % 4;
                             h.drawImage(
                               o.imgs.hands,
-                              32 * we + 256,
+                              32 * ve + 256,
                               32 * K,
                               32,
                               32,
-                              v,
-                              S - x + J + O,
+                              w,
+                              _ - x + J + O,
                               32 * d,
                               32 * d,
                             );
@@ -1949,26 +1949,26 @@
                             (3 === K || 4 === K || 5 === K) &&
                             N >= Math.floor(e) - 4
                           ) {
-                            var ve = y.imgCoords[E.muzzleFlash],
-                              Se = -1;
+                            var we = y.imgCoords[E.muzzleFlash],
+                              _e = -1;
                             (N >= this._game.ticksCounter - 1 &&
                               "row" !== E.muzzleFlashAnimationType &&
-                              (Se = Math.floor(0.5 * e) % 2),
+                              (_e = Math.floor(0.5 * e) % 2),
                               N >= this._game.ticksCounter - 4 &&
                                 "row" === E.muzzleFlashAnimationType &&
-                                (Se = Math.min(Math.floor(1 * (e - 1 - N)), 3)),
-                              Se >= 0 &&
+                                (_e = Math.min(Math.floor(1 * (e - 1 - N)), 3)),
+                              _e >= 0 &&
                                 h.drawImage(
                                   o.imgs.miscSheet,
-                                  ve.x + 52 * K,
-                                  ve.y + 52 * Se,
+                                  we.x + 52 * K,
+                                  we.y + 52 * _e,
                                   52,
                                   52,
-                                  v -
+                                  w -
                                     10 * d +
-                                    _ +
+                                    b +
                                     (Math.sin(c * (Math.PI / 2)) * d) / 2,
-                                  S -
+                                  _ -
                                     10 * d -
                                     x +
                                     O +
@@ -1992,8 +1992,8 @@
                             32 * K + this.handsOffset,
                             32,
                             32,
-                            v,
-                            S - x + J + O,
+                            w,
+                            _ - x + J + O,
                             32 * d,
                             32 * d,
                           ),
@@ -2006,8 +2006,8 @@
                               32 * K + this.handsOffset,
                               32,
                               32,
-                              v,
-                              S - x + O,
+                              w,
+                              _ - x + O,
                               32 * d,
                               32 * d,
                             ),
@@ -2020,8 +2020,8 @@
                               32 * K + this.handsOffset,
                               32,
                               32,
-                              v,
-                              S - x + J + O,
+                              w,
+                              _ - x + J + O,
                               32 * d,
                               32 * d,
                             ),
@@ -2032,13 +2032,13 @@
                           fe = this.isHumanZombie
                             ? o.imgs.zombieBoss
                             : o.imgs.humanBoss;
-                          var be = Math.floor(
+                          var Se = Math.floor(
                             Math.min(Math.max(0.25 * (e - this.dieAt), 0), 6),
                           );
                           ((h.globalAlpha = $ * F),
                             h.drawImage(
                               fe,
-                              45 * be,
+                              45 * Se,
                               360,
                               45,
                               45,
@@ -2049,20 +2049,20 @@
                             ),
                             (h.globalAlpha = 1));
                         } else if (P) {
-                          var _e = this.direction;
-                          _e >= 1 && (_e = 1);
-                          be = Math.floor(
+                          var be = this.direction;
+                          be >= 1 && (be = 1);
+                          Se = Math.floor(
                             Math.min(Math.max(0.25 * (e - this.dieAt), 0), 7),
                           );
                           ((h.globalAlpha = $ * F),
                             h.drawImage(
                               o.imgs.zombieDeath,
+                              32 * Se,
                               32 * be,
-                              32 * _e,
                               32,
                               32,
-                              v,
-                              S - x,
+                              w,
+                              _ - x,
                               32 * d,
                               32 * d,
                             ),
@@ -2071,19 +2071,19 @@
                               ((h.globalAlpha = L * $ * F),
                               h.drawImage(
                                 o.imgs.zombieDeathBlack,
+                                32 * Se,
                                 32 * be,
-                                32 * _e,
                                 32,
                                 32,
-                                v,
-                                S - x,
+                                w,
+                                _ - x,
                                 32 * d,
                                 32 * d,
                               ),
                               (h.globalAlpha = 1)));
                         } else {
                           var Ce = this.direction + c,
-                            Ie = 0 === B.legs && 2 === D ? 4 : B.legs;
+                            Ie = 0 === D.legs && 2 === B ? 4 : D.legs;
                           ((h.globalAlpha = $ * F),
                             h.drawImage(
                               o.legs[Ie],
@@ -2091,31 +2091,31 @@
                               256,
                               32,
                               32,
-                              v,
-                              S - x,
+                              w,
+                              _ - x,
                               32 * d,
                               32 * d,
                             ),
-                            B.hatOnly &&
+                            D.hatOnly &&
                               h.drawImage(
                                 this.headImg(0),
                                 512 + 32 * Ce,
                                 0,
                                 32,
                                 32,
-                                v,
-                                S - x,
+                                w,
+                                _ - x,
                                 32 * d,
                                 32 * d,
                               ),
                             h.drawImage(
-                              this.headImg(B.offset),
+                              this.headImg(D.offset),
                               512 + 32 * Ce,
                               0,
                               32,
                               32,
-                              v,
-                              S - x,
+                              w,
+                              _ - x,
                               32 * d,
                               32 * d,
                             ),
@@ -2128,31 +2128,31 @@
                                 256,
                                 32,
                                 32,
-                                v,
-                                S - x,
+                                w,
+                                _ - x,
                                 32 * d,
                                 32 * d,
                               ),
-                              B.hatOnly &&
+                              D.hatOnly &&
                                 h.drawImage(
                                   o.headsBlack[0],
                                   512 + 32 * Ce,
                                   0,
                                   32,
                                   32,
-                                  v,
-                                  S - x,
+                                  w,
+                                  _ - x,
                                   32 * d,
                                   32 * d,
                                 ),
                               h.drawImage(
-                                o.headsBlack[B.offset],
+                                o.headsBlack[D.offset],
                                 512 + 32 * Ce,
                                 0,
                                 32,
                                 32,
-                                v,
-                                S - x,
+                                w,
+                                _ - x,
                                 32 * d,
                                 32 * d,
                               ),
@@ -2165,31 +2165,31 @@
                                 256,
                                 32,
                                 32,
-                                v,
-                                S - x,
+                                w,
+                                _ - x,
                                 32 * d,
                                 32 * d,
                               ),
-                              B.hatOnly &&
+                              D.hatOnly &&
                                 h.drawImage(
                                   o.headsWhite[0],
                                   512 + 32 * Ce,
                                   0,
                                   32,
                                   32,
-                                  v,
-                                  S - x,
+                                  w,
+                                  _ - x,
                                   32 * d,
                                   32 * d,
                                 ),
                               h.drawImage(
-                                o.headsWhite[B.offset],
+                                o.headsWhite[D.offset],
                                 512 + 32 * Ce,
                                 0,
                                 32,
                                 32,
-                                v,
-                                S - x,
+                                w,
+                                _ - x,
                                 32 * d,
                                 32 * d,
                               ),
@@ -2203,26 +2203,26 @@
                         var Me = this._game.ticksCounter - N,
                           Te = Me < 4 ? 0 : 256;
                         (h.drawImage(
-                          o.legs[B.legs],
+                          o.legs[D.legs],
                           32 * c,
                           32 * V,
                           32,
                           32,
-                          v,
-                          S - x,
+                          w,
+                          _ - x,
                           32 * d,
                           32 * d,
                         ),
                           A > 0 &&
                             ((h.globalAlpha = A),
                             h.drawImage(
-                              o.legsWhite[B.legs],
+                              o.legsWhite[D.legs],
                               32 * c,
                               32 * V,
                               32,
                               32,
-                              v,
-                              S - x,
+                              w,
+                              _ - x,
                               32 * d,
                               32 * d,
                             ),
@@ -2241,32 +2241,32 @@
                                 45 * d,
                               ))
                             : (h.drawImage(
-                                this.headImg(B.offset + 1),
+                                this.headImg(D.offset + 1),
                                 32 * K + Te,
                                 0,
                                 32,
                                 32,
-                                v,
-                                S - x + J,
+                                w,
+                                _ - x + J,
                                 32 * d,
                                 32 * d,
                               ),
                               A > 0 &&
                                 ((h.globalAlpha = A),
                                 h.drawImage(
-                                  o.headsWhite[B.offset + 1],
+                                  o.headsWhite[D.offset + 1],
                                   32 * K + Te,
                                   0,
                                   32,
                                   32,
-                                  v,
-                                  S - x + J,
+                                  w,
+                                  _ - x + J,
                                   32 * d,
                                   32 * d,
                                 ),
                                 (h.globalAlpha = 1))));
                       } else {
-                        Ie = 0 === B.legs && 2 === D ? 4 : B.legs;
+                        Ie = 0 === D.legs && 2 === B ? 4 : D.legs;
                         if (
                           ((h.globalAlpha = F),
                           h.drawImage(
@@ -2275,8 +2275,8 @@
                             32 * V,
                             32,
                             32,
-                            v,
-                            S - x,
+                            w,
+                            _ - x,
                             32 * d,
                             32 * d,
                           ),
@@ -2289,8 +2289,8 @@
                               32 * V,
                               32,
                               32,
-                              v,
-                              S - x,
+                              w,
+                              _ - x,
                               32 * d,
                               32 * d,
                             ),
@@ -2303,8 +2303,8 @@
                               32 * V,
                               32,
                               32,
-                              v,
-                              S - x,
+                              w,
+                              _ - x,
                               32 * d,
                               32 * d,
                             ),
@@ -2328,7 +2328,7 @@
                             ),
                             (h.globalAlpha = 1));
                         } else
-                          (B.hatOnly &&
+                          (D.hatOnly &&
                             ((h.globalAlpha = F),
                             h.drawImage(
                               this.headImg(0),
@@ -2336,8 +2336,8 @@
                               0,
                               32,
                               32,
-                              v,
-                              S - x + J - (re * d) / 2 + O,
+                              w,
+                              _ - x + J - (re * d) / 2 + O,
                               32 * d,
                               32 * d,
                             ),
@@ -2350,8 +2350,8 @@
                                 0,
                                 32,
                                 32,
-                                v,
-                                S - x - (re * d) / 2 + O,
+                                w,
+                                _ - x - (re * d) / 2 + O,
                                 32 * d,
                                 32 * d,
                               ),
@@ -2364,21 +2364,21 @@
                                 0,
                                 32,
                                 32,
-                                v,
-                                S - x + J - (re * d) / 2 + O,
+                                w,
+                                _ - x + J - (re * d) / 2 + O,
                                 32 * d,
                                 32 * d,
                               ),
                               (h.globalAlpha = 1))),
                             (h.globalAlpha = F),
                             h.drawImage(
-                              this.headImg(B.offset),
+                              this.headImg(D.offset),
                               32 * K + (ce ? 256 : 0),
                               0,
                               32,
                               32,
-                              v,
-                              S - x + J - (re * d) / 2 + O,
+                              w,
+                              _ - x + J - (re * d) / 2 + O,
                               32 * d,
                               32 * d,
                             ),
@@ -2386,13 +2386,13 @@
                             this.flameDeath &&
                               ((h.globalAlpha = L * F),
                               h.drawImage(
-                                o.headsBlack[B.offset],
+                                o.headsBlack[D.offset],
                                 32 * K + (ce ? 256 : 0),
                                 0,
                                 32,
                                 32,
-                                v,
-                                S - x - (re * d) / 2 + O,
+                                w,
+                                _ - x - (re * d) / 2 + O,
                                 32 * d,
                                 32 * d,
                               ),
@@ -2405,8 +2405,8 @@
                                 0,
                                 32,
                                 32,
-                                v,
-                                S - x + J - (re * d) / 2 + O,
+                                w,
+                                _ - x + J - (re * d) / 2 + O,
                                 32 * d,
                                 32 * d,
                               ),
@@ -2427,8 +2427,8 @@
                           32 * K,
                           32,
                           32,
-                          v,
-                          S - x + J + O,
+                          w,
+                          _ - x + J + O,
                           32 * d,
                           32 * d,
                         ),
@@ -2438,15 +2438,15 @@
                           ((h.globalAlpha = F),
                           ce && 3 !== K && 4 !== K && 5 !== K)
                         ) {
-                          we = Math.floor(e / 3) % 4;
+                          ve = Math.floor(e / 3) % 4;
                           h.drawImage(
                             o.imgs.hands,
-                            32 * we + 256,
+                            32 * ve + 256,
                             32 * K,
                             32,
                             32,
-                            v,
-                            S - x + J + O,
+                            w,
+                            _ - x + J + O,
                             32 * d,
                             32 * d,
                           );
@@ -2455,22 +2455,22 @@
                           (h.drawImage(
                             o.imgs.weaponsPlus,
                             32 * K + (ce ? 256 : 0),
-                            32 * X,
+                            32 * Z,
                             32,
                             32,
-                            v + _ + (Math.sin(c * (Math.PI / 2)) * d) / 2,
-                            S - x + O + J + M + I - (re * d) / 1.8,
+                            w + b + (Math.sin(c * (Math.PI / 2)) * d) / 2,
+                            _ - x + O + J + M + I - (re * d) / 1.8,
                             32 * d,
                             32 * d,
                           ),
                           h.drawImage(
                             o.imgs.weaponsBodyPlus,
                             32 * K + (ce ? 256 : 0),
-                            32 * X,
+                            32 * Z,
                             32,
                             32,
-                            v,
-                            S - x + O + J - (re * d) / 2,
+                            w,
+                            _ - x + O + J - (re * d) / 2,
                             32 * d,
                             32 * d,
                           ),
@@ -2480,25 +2480,25 @@
                             5 !== K &&
                             N >= Math.floor(e) - 4)
                         ) {
-                          ((ve = y.imgCoords[E.muzzleFlash]), (Se = -1));
+                          ((we = y.imgCoords[E.muzzleFlash]), (_e = -1));
                           (N >= this._game.ticksCounter - 1 &&
                             "row" !== E.muzzleFlashAnimationType &&
-                            (Se = Math.floor(0.5 * e) % 2),
+                            (_e = Math.floor(0.5 * e) % 2),
                             N >= this._game.ticksCounter - 4 &&
                               "row" === E.muzzleFlashAnimationType &&
-                              (Se = Math.min(Math.floor(1 * (e - 1 - N)), 2)),
-                            Se >= 0 &&
+                              (_e = Math.min(Math.floor(1 * (e - 1 - N)), 2)),
+                            _e >= 0 &&
                               h.drawImage(
                                 o.imgs.miscSheet,
-                                ve.x + 52 * K,
-                                ve.y + 52 * Se,
+                                we.x + 52 * K,
+                                we.y + 52 * _e,
                                 52,
                                 52,
-                                v -
+                                w -
                                   10 * d +
-                                  _ +
+                                  b +
                                   (Math.sin(c * (Math.PI / 2)) * d) / 2,
-                                S -
+                                _ -
                                   10 * d -
                                   x +
                                   O +
@@ -2524,8 +2524,8 @@
                           32 * K + this.handsOffset,
                           32,
                           32,
-                          v,
-                          S - x + J + O,
+                          w,
+                          _ - x + J + O,
                           32 * d,
                           32 * d,
                         ),
@@ -2538,8 +2538,8 @@
                             32 * K + this.handsOffset,
                             32,
                             32,
-                            v,
-                            S - x + O,
+                            w,
+                            _ - x + O,
                             32 * d,
                             32 * d,
                           ),
@@ -2552,8 +2552,8 @@
                             32 * K + this.handsOffset,
                             32,
                             32,
-                            v,
-                            S - x + J + O,
+                            w,
+                            _ - x + J + O,
                             32 * d,
                             32 * d,
                           ),
@@ -2729,10 +2729,10 @@
                         this.lastShieldHit <= e && this.lastShieldHit + 10 >= e)
                       ) {
                         Ae = 1;
-                        var Be = 1.1 * d;
+                        var De = 1.1 * d;
                         ((Ne =
                           Math.min(Math.max(e - this.lastShieldHit, 0), 10) /
-                          10) < 0.1 && ((Ae = 10 * Ne), (Be = d + d * Ne * 1)),
+                          10) < 0.1 && ((Ae = 10 * Ne), (De = d + d * Ne * 1)),
                           Ne > 0.5 && (Ae = 0.66 * (1 - Ne)),
                           (Fe = y.imgCoords.refShield3),
                           (h.globalAlpha = Ae),
@@ -2753,19 +2753,19 @@
                             Fe.y,
                             Fe.w,
                             Fe.h,
-                            g - (Fe.w / 2) * Be,
-                            p - x - (Fe.h / 2 + 6) * Be,
-                            Fe.w * Be,
-                            Fe.h * Be,
+                            g - (Fe.w / 2) * De,
+                            p - x - (Fe.h / 2 + 6) * De,
+                            Fe.w * De,
+                            Fe.h * De,
                           ),
                           (h.globalAlpha = 1));
                       }
                     }
                     if (this.zombieSense && !this.isFakeCorpse && this.hp > 0) {
-                      var De = (e % 16) / 15,
+                      var Be = (e % 16) / 15,
                         Oe = y.imgCoords.zombieSenseCircle,
-                        Re = d * (0.25 + 1.5 * De);
-                      ((h.globalAlpha = Math.max(0.8 - De, 0.01)),
+                        Re = d * (0.25 + 1.5 * Be);
+                      ((h.globalAlpha = Math.max(0.8 - Be, 0.01)),
                         h.drawImage(
                           o.imgs.miscSheet,
                           Oe.x,
@@ -2827,9 +2827,9 @@
                       if (!this.dieAt) {
                         var qe = 0.55 * this._game.SCALE_FACTOR,
                           je = 42,
-                          Ze = this._game.playingPlayer === this ? 13 : 9,
-                          Xe = 0.45 * this._game.FIELD_SIZE;
-                        ((a = g - (je * qe + Xe) / 2),
+                          Xe = this._game.playingPlayer === this ? 13 : 9,
+                          Ze = 0.45 * this._game.FIELD_SIZE;
+                        ((a = g - (je * qe + Ze) / 2),
                           (n = p - 1.85 * this._game.FIELD_SIZE - x),
                           this.isBoss &&
                             (n -=
@@ -2837,22 +2837,22 @@
                               this._game.FIELD_SIZE),
                           this._game.type.souls
                             ? ((h.fillStyle = "rgba(22, 22, 22, 0.8)"),
-                              h.fillRect(a, n, Xe, Xe),
+                              h.fillRect(a, n, Ze, Ze),
                               (0, u.drawText)(
                                 h,
                                 this.soulLvl.toString(),
                                 "white",
                                 4 * this._game.SCALE_FACTOR,
-                                a + Xe / 2,
-                                n + 0.75 * Xe,
+                                a + Ze / 2,
+                                n + 0.75 * Ze,
                                 this._game.FIELD_SIZE,
                                 "center",
                               ),
-                              (a += Xe))
-                            : (a += 0.5 * Xe),
-                          (n += Xe - Ze * qe),
+                              (a += Ze))
+                            : (a += 0.5 * Ze),
+                          (n += Ze - Xe * qe),
                           (h.fillStyle = "black"),
-                          h.fillRect(a, n, je * qe, Ze * qe));
+                          h.fillRect(a, n, je * qe, Xe * qe));
                         var Ve = this._game.botDebugs[this.id];
                         (Ve &&
                           Ve.short &&
@@ -3928,11 +3928,11 @@
               ((x.mozImageSmoothingEnabled = !1),
                 (x.msImageSmoothingEnabled = !1),
                 (x.imageSmoothingEnabled = !1));
-              var w = document.createElement("img");
+              var v = document.createElement("img");
               if (
-                ((w.className = "center"),
-                (w.width = 80),
-                u.appendChild(w),
+                ((v.className = "center"),
+                (v.width = 80),
+                u.appendChild(v),
                 (x.fillStyle = "rgba(0, 0, 0, 0)"),
                 "gold" === g.type)
               )
@@ -3940,8 +3940,8 @@
                   gold: "x" + g.value,
                 })),
                   (f.style.display = "none"),
-                  (w.src = "imgs/icons/icon_gold02.png"),
-                  (w.style.display = ""),
+                  (v.src = "imgs/icons/icon_gold02.png"),
+                  (v.style.display = ""),
                   (p.style.display = "none"));
               else if ("chest" === g.type)
                 ((y.innerHTML = s.lang.get("levelUp.title.chest", {
@@ -3949,31 +3949,31 @@
                   count: "x" + g.value,
                 })),
                   (f.style.display = "none"),
-                  (w.src = "imgs/chest/chest_" + g.id + ".png"),
-                  (w.style.display = ""),
+                  (v.src = "imgs/chest/chest_" + g.id + ".png"),
+                  (v.style.display = ""),
                   (p.style.display = "none"));
               else if ("mode" === g.type) {
-                var v = a.MAP_TYPE_SETTINGS[parseInt(g.value)];
-                ((y.innerHTML = s.lang.get(v.langLabel)),
+                var w = a.MAP_TYPE_SETTINGS[parseInt(g.value)];
+                ((y.innerHTML = s.lang.get(w.langLabel)),
                   (f.style.display = "none"),
-                  (w.src = "imgs/icons/" + v.icon),
-                  (w.style.display = ""),
+                  (v.src = "imgs/icons/" + w.icon),
+                  (v.style.display = ""),
                   (p.style.display = ""));
               } else if ("gem" === g.type)
                 ((y.innerHTML = s.lang.get("levelUp.title.gem", {
                   gem: "x" + g.value,
                 })),
                   (f.style.display = "none"),
-                  (w.src = "imgs/icons/gem.png"),
-                  (w.style.display = ""),
+                  (v.src = "imgs/icons/gem.png"),
+                  (v.style.display = ""),
                   (p.style.display = "none"));
               else if ("hat" === g.type) {
-                var S = n.hats[parseInt(g.value)];
-                ((y.innerHTML = S.name),
-                  (w.style.display = "none"),
+                var _ = n.hats[parseInt(g.value)];
+                ((y.innerHTML = _.name),
+                  (v.style.display = "none"),
                   (f.style.display = ""),
                   (p.style.display = ""),
-                  (0, o.drawHat)(x, S, 3.5, 2, f.width, f.height));
+                  (0, o.drawHat)(x, _, 3.5, 2, f.width, f.height));
               }
             }
           },
@@ -4640,37 +4640,37 @@
                         var x = f[y];
                         this.updateAndDrawPillar(x, r);
                       }
-                    var w = this.scale * this.game.SCALE_FACTOR,
-                      v =
+                    var v = this.scale * this.game.SCALE_FACTOR,
+                      w =
                         (this.currentX - this.game.cameraX) *
                           this.game.FIELD_SIZE +
-                        (-this.img.w / 2) * w,
-                      S =
+                        (-this.img.w / 2) * v,
+                      _ =
                         (this.currentY - 0.2 - this.game.cameraY) *
                           this.game.FIELD_SIZE +
-                        ((this.weapon ? 4 : 8) - this.img.h) * w,
-                      b = r < 15 ? 0 : Math.min((r - 15) / 10, 1);
+                        ((this.weapon ? 4 : 8) - this.img.h) * v,
+                      S = r < 15 ? 0 : Math.min((r - 15) / 10, 1);
                     if (this.shine) {
-                      S += Math.sin(0.35 * e) * this.game.FIELD_SIZE * 0.15;
-                      var _ = h.imgCoords.itemShineFloor,
+                      _ += Math.sin(0.35 * e) * this.game.FIELD_SIZE * 0.15;
+                      var b = h.imgCoords.itemShineFloor,
                         C =
                           (this.x - this.game.cameraX) * this.game.FIELD_SIZE +
-                          (-_.w / 2) * this.game.SCALE_FACTOR,
+                          (-b.w / 2) * this.game.SCALE_FACTOR,
                         I =
                           (this.y - this.game.cameraY) * this.game.FIELD_SIZE +
-                          (8 - _.h) * this.game.SCALE_FACTOR;
+                          (8 - b.h) * this.game.SCALE_FACTOR;
                       ((this.game.ctx.globalAlpha =
-                        (0.25 + 0.066 * Math.sin(0.45 * e)) * b),
+                        (0.25 + 0.066 * Math.sin(0.45 * e)) * S),
                         this.game.ctx.drawImage(
                           a.imgs.miscSheet,
-                          _.x,
-                          _.y,
-                          _.w,
-                          _.h,
+                          b.x,
+                          b.y,
+                          b.w,
+                          b.h,
                           C,
                           I,
-                          _.w * this.game.SCALE_FACTOR,
-                          _.h * this.game.SCALE_FACTOR,
+                          b.w * this.game.SCALE_FACTOR,
+                          b.h * this.game.SCALE_FACTOR,
                         ));
                     }
                     if (
@@ -4682,35 +4682,35 @@
                         this.img.y,
                         this.img.w,
                         this.img.h,
-                        v,
-                        S,
-                        this.img.w * w,
-                        this.img.h * w,
+                        w,
+                        _,
+                        this.img.w * v,
+                        this.img.h * v,
                       ),
                       r < 25)
                     )
                       for (var M = 0; M < this.lightPillarsBottom.length; M++)
                         this.updateAndDrawPillar(this.lightPillarsBottom[M], r);
                     if (this.shine) {
-                      _ = h.imgCoords.itemShine;
+                      b = h.imgCoords.itemShine;
                       var T =
                           (this.x - this.game.cameraX) * this.game.FIELD_SIZE +
-                          (-_.w / 2) * this.game.SCALE_FACTOR,
+                          (-b.w / 2) * this.game.SCALE_FACTOR,
                         E =
                           (this.y - this.game.cameraY) * this.game.FIELD_SIZE +
-                          (8 - _.h) * this.game.SCALE_FACTOR;
+                          (8 - b.h) * this.game.SCALE_FACTOR;
                       ((this.game.ctx.globalAlpha =
-                        (0.6 + 0.25 * Math.sin(0.45 * e)) * b),
+                        (0.6 + 0.25 * Math.sin(0.45 * e)) * S),
                         this.game.ctx.drawImage(
                           a.imgs.miscSheet,
-                          _.x,
-                          _.y,
-                          _.w,
-                          _.h,
+                          b.x,
+                          b.y,
+                          b.w,
+                          b.h,
                           T,
                           E,
-                          _.w * this.game.SCALE_FACTOR,
-                          _.h * this.game.SCALE_FACTOR,
+                          b.w * this.game.SCALE_FACTOR,
+                          b.h * this.game.SCALE_FACTOR,
                         ));
                     }
                     this.game.ctx.globalAlpha = 1;
@@ -5933,9 +5933,9 @@
                 }),
                 l.appendChild(d),
                 e.appendChild(l));
-              var w = 0;
-              t && t.initTabIndex && (w = t.initTabIndex);
-              return (l.selectTab(w), l);
+              var v = 0;
+              t && t.initTabIndex && (v = t.initTabIndex);
+              return (l.selectTab(v), l);
             },
             standard: function (e, t) {
               var i,
@@ -6030,23 +6030,25 @@
           c = i(5572),
           g = i(6409),
           u = i(306),
-          p = document.getElementById("popupBG"),
-          y = document.getElementById("langDropdown"),
-          f = document.getElementById("serverDropdown"),
-          x = document.getElementById("themeDropdown"),
+          p = i(7604),
+          y = document.getElementById("popupBG"),
+          f = document.getElementById("langDropdown"),
+          x = document.getElementById("serverDropdown"),
+          v = document.getElementById("themeDropdown"),
           w = document.getElementById("lowEffectsCheckbox"),
-          v = document.getElementById("noChatCheckbox"),
+          _ = document.getElementById("noChatCheckbox"),
           S = document.getElementById("wpnBarNotClickableCheckbox"),
           b = document.getElementById("hideMinimapCheckbox"),
-          _ = document.getElementById("yellowNamesCheckbox"),
-          C = document.getElementById("showPingCheckbox"),
-          I = document.getElementById("showFPSCheckbox"),
-          M = document.getElementById("hideEmotesCheckbox"),
-          T = document.getElementById("hideFullscreenCheckbox"),
-          E = document.getElementById("noPickupFlashCheckbox"),
-          k = document.getElementById("soundRange"),
-          L = document.getElementById("mapSize"),
-          A = document.getElementById("chatDisplayDiv");
+          C = document.getElementById("yellowNamesCheckbox"),
+          I = document.getElementById("showPingCheckbox"),
+          M = document.getElementById("showFPSCheckbox"),
+          T = document.getElementById("hideEmotesCheckbox"),
+          E = document.getElementById("hideFullscreenCheckbox"),
+          k = document.getElementById("noPickupFlashCheckbox"),
+          L = document.getElementById("canvasRendererCheckbox"),
+          A = document.getElementById("soundRange"),
+          F = document.getElementById("mapSize"),
+          P = document.getElementById("chatDisplayDiv");
         ((document.getElementById("lowEffectLb").onclick = function () {
           ((w.style.display = "block" === w.style.display ? "none" : "block"),
             (n.options.graphicSettings = "block" === w.style.display ? 0 : 10),
@@ -6056,14 +6058,14 @@
             ));
         }),
           (document.getElementById("noChatLb").onclick = function () {
-            ((v.style.display = "block" === v.style.display ? "none" : "block"),
-              (n.options.hideChat = "block" === v.style.display),
+            ((_.style.display = "block" === _.style.display ? "none" : "block"),
+              (n.options.hideChat = "block" === _.style.display),
               window.localStorage.setItem(
                 "hideChat",
-                "block" === v.style.display ? "1" : "0",
+                "block" === _.style.display ? "1" : "0",
               ),
-              (A.style.display =
-                "block" === v.style.display ? "none" : "block"));
+              (P.style.display =
+                "block" === _.style.display ? "none" : "block"));
           }),
           (document.getElementById("wpnBarNotClickableLb").onclick =
             function () {
@@ -6090,94 +6092,98 @@
                   : "block"));
           }),
           (document.getElementById("yellowNamesLb").onclick = function () {
-            ((_.style.display = "block" === _.style.display ? "none" : "block"),
-              (n.options.forcePlayerNameColor = "block" === _.style.display),
+            ((C.style.display = "block" === C.style.display ? "none" : "block"),
+              (n.options.forcePlayerNameColor = "block" === C.style.display),
               window.localStorage.setItem(
                 "forcePlayerNameColor",
                 n.options.forcePlayerNameColor ? "1" : "0",
               ));
           }),
           (document.getElementById("hideEmotesLb").onclick = function () {
-            ((M.style.display = "block" === M.style.display ? "none" : "block"),
-              (n.options.hideIngameEmotesButton = "block" === M.style.display),
+            ((T.style.display = "block" === T.style.display ? "none" : "block"),
+              (n.options.hideIngameEmotesButton = "block" === T.style.display),
               window.localStorage.setItem(
                 "hideIngameEmotesButton",
                 n.options.hideIngameEmotesButton ? "1" : "0",
               ));
           }),
           (document.getElementById("hideFullscreenLb").onclick = function () {
-            ((T.style.display = "block" === T.style.display ? "none" : "block"),
-              (n.options.hideFullscreenButton = "block" === T.style.display),
+            ((E.style.display = "block" === E.style.display ? "none" : "block"),
+              (n.options.hideFullscreenButton = "block" === E.style.display),
               window.localStorage.setItem(
                 "hideFullscreenButton",
                 n.options.hideFullscreenButton ? "1" : "0",
               ));
           }),
           (document.getElementById("noPickupFlashLb").onclick = function () {
-            ((E.style.display = "block" === E.style.display ? "none" : "block"),
-              (n.options.noPickupFlash = "block" === E.style.display),
+            ((k.style.display = "block" === k.style.display ? "none" : "block"),
+              (n.options.noPickupFlash = "block" === k.style.display),
               window.localStorage.setItem(
                 "noPickupFlash",
                 n.options.noPickupFlash ? "1" : "0",
               ));
           }),
+          (document.getElementById("canvasRendererLb").onclick = function () {
+            ((L.style.display = "block" === L.style.display ? "none" : "block"),
+              (0, p.chooseCanvasRenderer)("block" === L.style.display));
+          }),
           (document.getElementById("showPingLb").onclick = function () {
-            ((C.style.display = "block" === C.style.display ? "none" : "block"),
-              (n.options.showPing = "block" === C.style.display),
+            ((I.style.display = "block" === I.style.display ? "none" : "block"),
+              (n.options.showPing = "block" === I.style.display),
               window.localStorage.setItem(
                 "showPing",
                 n.options.showPing ? "1" : "0",
               ));
           }),
           (document.getElementById("showFPSLb").onclick = function () {
-            ((I.style.display = "block" === I.style.display ? "none" : "block"),
-              (n.options.showFPS = "block" === I.style.display),
+            ((M.style.display = "block" === M.style.display ? "none" : "block"),
+              (n.options.showFPS = "block" === M.style.display),
               window.localStorage.setItem(
                 "showFPS",
                 n.options.showFPS ? "1" : "0",
               ));
           }),
-          (k.onchange = function () {
+          (A.onchange = function () {
             ((n.options.sound_volume = parseFloat(this.value)),
               window.localStorage.setItem(
                 "sound_volume",
                 n.options.sound_volume.toString(),
               ));
           }),
-          (L.onchange = function () {
+          (F.onchange = function () {
             ((n.options.minimapSizeFactor = parseFloat(this.value)),
               window.localStorage.setItem(
                 "minimapSizeFactor",
                 n.options.minimapSizeFactor.toString(),
               ));
           }),
-          (x.onchange = function () {
-            (0, u.setTheme)(x.value);
+          (v.onchange = function () {
+            (0, u.setTheme)(v.value);
           }),
           (t.optionsScreen = {
             renderLanguageSwitch: function () {
-              for (; null !== y.firstChild; ) y.removeChild(y.firstChild);
+              for (; null !== f.firstChild; ) f.removeChild(f.firstChild);
               for (var e in h.lang.supportedLocales) {
                 var t = document.createElement("option");
                 ((t.innerText = h.lang.supportedLocales[e]),
                   (t.value = e),
-                  y.appendChild(t),
-                  h.lang.locale === e && (y.value = e));
+                  f.appendChild(t),
+                  h.lang.locale === e && (f.value = e));
               }
             },
             renderServerSwitch: function () {
-              for (; null !== f.firstChild; ) f.removeChild(f.firstChild);
+              for (; null !== x.firstChild; ) x.removeChild(x.firstChild);
               for (var e = 0; e < a.SERVERS.length; e++) {
                 var t = document.createElement("option");
                 ((t.innerText = a.SERVERS[e].name),
                   (t.value = e.toString()),
-                  f.appendChild(t),
+                  x.appendChild(t),
                   r.Network.connectedServerIndex === e &&
-                    (f.value = e.toString()));
+                    (x.value = e.toString()));
               }
             },
             renderThemeSwitch: function () {
-              for (; null !== x.firstChild; ) x.removeChild(x.firstChild);
+              for (; null !== v.firstChild; ) v.removeChild(v.firstChild);
               for (var e = 0, t = u.themes; e < t.length; e++) {
                 var i = t[e],
                   a = document.createElement("option");
@@ -6186,9 +6192,9 @@
                     ? h.lang.get("options.theme.default")
                     : i.name + " (" + i.author + ")"),
                   (a.value = i.id),
-                  x.appendChild(a));
+                  v.appendChild(a));
               }
-              x.value = (0, u.currentTheme)().id;
+              v.value = (0, u.currentTheme)().id;
             },
             showWindow: function () {
               (s.Skin_.close(),
@@ -6197,29 +6203,32 @@
                 t.optionsScreen.renderThemeSwitch(),
                 (w.style.display =
                   0 === n.options.graphicSettings ? "block" : "none"),
-                (v.style.display = n.options.hideChat ? "block" : "none"),
+                (_.style.display = n.options.hideChat ? "block" : "none"),
                 (S.style.display = n.options.weaponsUnclickable
                   ? "block"
                   : "none"),
                 (b.style.display = n.options.hideMinimap ? "block" : "none"),
-                (_.style.display = n.options.forcePlayerNameColor
+                (C.style.display = n.options.forcePlayerNameColor
                   ? "block"
                   : "none"),
-                (C.style.display = n.options.showPing ? "block" : "none"),
-                (I.style.display = n.options.showFPS ? "block" : "none"),
-                (M.style.display = n.options.hideIngameEmotesButton
+                (I.style.display = n.options.showPing ? "block" : "none"),
+                (M.style.display = n.options.showFPS ? "block" : "none"),
+                (T.style.display = n.options.hideIngameEmotesButton
                   ? "block"
                   : "none"),
-                (T.style.display = n.options.hideFullscreenButton
+                (E.style.display = n.options.hideFullscreenButton
                   ? "block"
                   : "none"),
-                (E.style.display = n.options.noPickupFlash ? "block" : "none"),
-                (k.value = n.options.sound_volume.toString()),
-                (L.value = n.options.minimapSizeFactor.toString()),
-                (p.style.display = ""));
+                (k.style.display = n.options.noPickupFlash ? "block" : "none"),
+                (L.style.display = (0, p.canvasRendererChosen)()
+                  ? "block"
+                  : "none"),
+                (A.value = n.options.sound_volume.toString()),
+                (F.value = n.options.minimapSizeFactor.toString()),
+                (y.style.display = ""));
             },
             hideWindow: function () {
-              p.style.display = "none";
+              y.style.display = "none";
             },
           }),
           (document.getElementById("optionsFullScreenButton").onclick =
@@ -6239,7 +6248,7 @@
             function () {
               d.hotkeyScreen.showWindow({});
             }),
-          (f.onchange = function () {
+          (x.onchange = function () {
             if ((0, o.isInGame)())
               (0, l.floatTip)(
                 "error",
@@ -6262,7 +6271,7 @@
                 },
               });
           }),
-          (y.onchange = function () {
+          (f.onchange = function () {
             if ((0, o.isInGame)())
               (0, l.floatTip)(
                 "error",
@@ -6423,12 +6432,12 @@
           y = i(9085),
           f = i(9178),
           x = i(7492),
-          w = i(6214),
-          v = document.getElementById("canvas"),
-          S = document.getElementById("ingameEmotesDiv"),
-          b = document.getElementById("chatInputDiv"),
-          _ = document.getElementById("chatInput");
-        (0, x.attachEmoteAutocomplete)(_);
+          v = i(6214),
+          w = document.getElementById("canvas"),
+          _ = document.getElementById("ingameEmotesDiv"),
+          S = document.getElementById("chatInputDiv"),
+          b = document.getElementById("chatInput");
+        (0, x.attachEmoteAutocomplete)(b);
         var C,
           I,
           M = document.getElementById("chatlog"),
@@ -6590,7 +6599,7 @@
             var N = P[F];
             (delete t.commandNames[N], delete t.commandKeys[N]);
           }
-        function B() {
+        function D() {
           ((t.keyCodes.length = 0),
             (t.keyCodes[C.UP] = 1),
             (t.keyCodes[C.DOWN] = 2),
@@ -6600,8 +6609,8 @@
             t.keyCodes[t.commandKeys[e]] = e;
         }
         ((t.keyCodes = []),
-          (t.refreshKeyCodes = B),
-          B(),
+          (t.refreshKeyCodes = D),
+          D(),
           (t.keyNames = []),
           (t.keyNames[9] = "TAB"),
           (t.keyNames[16] = "SHIFT"),
@@ -6668,7 +6677,7 @@
           (t.keyNames[window.chrome ? 220 : 160] = "^"),
           (t.keyNames[1002] = "Right Mouse"));
         ((t.getKeyName = function (e) {
-          return w.lang.get("keys." + e) || t.keyNames[e] || "";
+          return v.lang.get("keys." + e) || t.keyNames[e] || "";
         }),
           (t.Input = {
             x: 0,
@@ -6680,7 +6689,7 @@
               return e.which || e.keyCode;
             },
             MouseWheelHandler: function (e) {
-              if ("inline" !== b.style.display) {
+              if ("inline" !== S.style.display) {
                 if (
                   ((e = (e = window.event || e).wheelDelta || -e.detail),
                   p.root.game && p.root.game.iAmSpec)
@@ -6742,7 +6751,7 @@
                 r = t.Input.keys[e];
               if (
                 ((t.Input.keys[e] = !0),
-                "inline" !== b.style.display || e === C.ENTER)
+                "inline" !== S.style.display || e === C.ENTER)
               ) {
                 if (e === C.F7)
                   return (
@@ -6794,12 +6803,12 @@
                         (t.commandKeys[parseInt(x.getAttribute("data-key"))] =
                           e),
                         y.Sound.playSound("click"),
-                        B());
-                      var w = "";
-                      for (var v in t.commandNames)
-                        t.commandNames.hasOwnProperty(v) &&
-                          (w += v + ":" + t.commandKeys[v] + "_");
-                      return (localStorage.setItem("hotkeys", w), !1);
+                        D());
+                      var v = "";
+                      for (var w in t.commandNames)
+                        t.commandNames.hasOwnProperty(w) &&
+                          (v += w + ":" + t.commandKeys[w] + "_");
+                      return (localStorage.setItem("hotkeys", v), !1);
                     }
                   } else if (p.root.game && p.root.game.map !== c.map1)
                     if (e === t.commandKeys[I.JUMP])
@@ -6837,21 +6846,21 @@
                       )
                         p.root.game.interface_.hideUpgrades();
                       else if (e === C.ENTER)
-                        if ("inline" !== b.style.display)
-                          ((b.style.display = "inline"),
+                        if ("inline" !== S.style.display)
+                          ((S.style.display = "inline"),
                             (M.style.display = "inline"),
                             (T.scrollTop = T.scrollHeight),
-                            _.focus());
+                            b.focus());
                         else {
-                          var S = _.value;
+                          var _ = b.value;
                           (d.playerData.authLevel < n.AUTH_LEVEL.PLAYER
                             ? p.root.game.interface_.addMsg(
                                 "You need to log in to chat.",
                                 "red",
                               )
-                            : S && S.length > 0 && D(S),
-                            (_.value = ""),
-                            (b.style.display = "none"),
+                            : _ && _.length > 0 && B(_),
+                            (b.value = ""),
+                            (S.style.display = "none"),
                             (M.style.display = "none"));
                         }
                       else if (t.commandKeys[I.ABILITY1] === e)
@@ -6924,7 +6933,7 @@
               }
             },
           }));
-        var D = function (e) {
+        var B = function (e) {
           for (var t = 0; t < o.emotes.length; t++)
             if (
               e.trim() === o.emotes[t].code &&
@@ -6969,7 +6978,7 @@
             !1,
           ),
           (document.documentElement.onmousedown = function (e) {
-            if ((window.focus(), e.currentTarget !== v)) {
+            if ((window.focus(), e.currentTarget !== w)) {
               var i = t.Input.getKeyCode(e);
               if (1 !== i || !t.Input.leftMouse) {
                 if (1 === i) t.Input.leftMouse = !0;
@@ -7022,16 +7031,16 @@
               (e.preventDefault(), e.stopPropagation(), !1)
             );
           }),
-          (v.onclick = function (e) {
+          (w.onclick = function (e) {
             return (e.preventDefault(), e.stopPropagation(), !1);
           }),
-          v.addEventListener("mousedown", function (e) {
+          w.addEventListener("mousedown", function (e) {
             if (null !== p.root.game) {
               var i = (0, m.getMouseGamePlayX)(),
                 n = (0, m.getMouseGamePlayY)(),
                 o = t.Input.getKeyCode(e);
               if (
-                ("none" !== S.style.display && (S.style.display = "none"),
+                ("none" !== _.style.display && (_.style.display = "none"),
                 1 === o)
               ) {
                 if (p.root.game.interface_.click()) return;
@@ -7046,7 +7055,7 @@
                     "energy",
                   ) > p.root.game.playingPlayerEnergy
                     ? (p.root.game.interface_.addMsg(
-                        w.lang.get("game.msg.no_energy"),
+                        v.lang.get("game.msg.no_energy"),
                         "red",
                       ),
                       y.Sound.playSound("negative", void 0, void 0, 0.8))
@@ -7056,14 +7065,14 @@
                           t.Input.activeAbility.cooldown >
                         p.root.game.ticksCounter
                       ? (p.root.game.interface_.addMsg(
-                          w.lang.get("game.msg.no_cooldown"),
+                          v.lang.get("game.msg.no_cooldown"),
                           "red",
                         ),
                         y.Sound.playSound("negative", void 0, void 0, 0.8))
                       : t.Input.activeAbility.type === a.AbilityType.Blink &&
                           p.root.game.playingPlayer.carriesFlag()
                         ? (p.root.game.interface_.addMsg(
-                            w.lang.get("game.skills.teleport.disabled_in_ctf"),
+                            v.lang.get("game.skills.teleport.disabled_in_ctf"),
                             "red",
                           ),
                           y.Sound.playSound("negative", void 0, void 0, 0.8))
@@ -7091,7 +7100,7 @@
                           p.root.game.playingPlayer.weapon.id
                         ] &&
                         (p.root.game.interface_.setMainKillMsg(
-                          w.lang.get("game.msg.stand_required", {
+                          v.lang.get("game.msg.stand_required", {
                             keyName: (0, t.getKeyName)(t.commandKeys[I.STAND]),
                           }),
                           "grey",
@@ -7707,11 +7716,11 @@
           y = document.getElementById("rankInGame"),
           f = y.querySelector(".redTeamSummary .teamScore"),
           x = y.querySelector(".blueTeamSummary .teamScore"),
-          w = y.querySelector(".redTeamSummary .teamName"),
-          v = y.querySelector(".blueTeamSummary .teamName"),
-          S = y.querySelector(".vote .timeToNext"),
-          b = y.querySelector(".victory"),
-          _ = y.querySelector(".voteTitle"),
+          v = y.querySelector(".redTeamSummary .teamName"),
+          w = y.querySelector(".blueTeamSummary .teamName"),
+          _ = y.querySelector(".vote .timeToNext"),
+          S = y.querySelector(".victory"),
+          b = y.querySelector(".voteTitle"),
           C = y.querySelector(".rankArea"),
           I = document.getElementById("rankInGame_mapList"),
           M = y.querySelector("#rankInGame_normalList"),
@@ -7725,7 +7734,7 @@
           F = y.querySelector(".svCtrl .svLobbyList"),
           P = y.querySelector(".svCtrl .svWait"),
           N = [];
-        function B(e) {
+        function D(e) {
           var t = e.currentTarget,
             i = "1" === t.getAttribute("data-isGuest"),
             a = t.getAttribute("data-playerId"),
@@ -7764,7 +7773,7 @@
               ));
           }
         }
-        function D(e) {
+        function B(e) {
           if (h.root.game && h.root.game.type.hostStarts)
             -1 !== e && l.Network.send("svStart");
           else {
@@ -7793,7 +7802,7 @@
         }
         ((t.rankInGame = {
           timeToNext: function (e) {
-            S.innerHTML = e;
+            _.innerHTML = e;
           },
           hideRank: function () {
             C.style.display = "none";
@@ -7802,7 +7811,7 @@
             C.style.display = "";
           },
           showOrHideVoteTitle: function () {
-            N.length > 0 ? (_.style.display = "") : (_.style.display = "none");
+            N.length > 0 ? (b.style.display = "") : (b.style.display = "none");
           },
           show: function (e) {
             ((y.style.display = ""),
@@ -7829,7 +7838,7 @@
               (y.style.display = "none"));
           },
           setVictoryMessage: function (e) {
-            b.innerHTML = e;
+            S.innerHTML = e;
           },
           setSurvivalState: function (e, t, i, a, o) {
             (y.classList.toggle("svLobby", e), y.classList.toggle("svHost", i));
@@ -7863,7 +7872,7 @@
             (e
               ? (y.classList.remove("waiting"), y.classList.add("ongoing"))
               : (y.classList.remove("ongoing"), y.classList.add("waiting")),
-              S && (S.innerHTML = t));
+              _ && (_.innerHTML = t));
           },
           refreshTeamScore: function () {
             ((f.innerText = g.lang.get("rankInGame.summary.score", {
@@ -7942,12 +7951,12 @@
                   "data-isGuest",
                   e.authLevel < a.AUTH_LEVEL.PLAYER ? "1" : "0",
                 ),
-                (x.onclick = B));
-              var w = document.createElement("div");
-              (x.appendChild(w), (w.className = "hover lite"));
+                (x.onclick = D));
               var v = document.createElement("div");
-              (x.appendChild(v),
-                (v.className = "label"),
+              (x.appendChild(v), (v.className = "hover lite"));
+              var w = document.createElement("div");
+              (x.appendChild(w),
+                (w.className = "label"),
                 (0, r.playerIsBeeingIgnored)(e.name)
                   ? x.classList.add("muted")
                   : x.classList.remove("muted"));
@@ -7967,10 +7976,10 @@
                   e.authLevel < a.AUTH_LEVEL.PLAYER ? "1" : "0",
                 ),
                 (x.onclick = r.lpd2));
-              w = document.createElement("div");
-              (x.appendChild(w), (w.className = "hover lite"));
+              v = document.createElement("div");
+              (x.appendChild(v), (v.className = "hover lite"));
             }
-            var S = (u[e.id] = {
+            var _ = (u[e.id] = {
               id: e.id,
               tr: i,
               kills: e.kills,
@@ -7983,7 +7992,7 @@
               soulsTD: c,
               team: e.team,
             });
-            return (p[e.team].push(S), t.rankInGame.sortPlayers(), S);
+            return (p[e.team].push(_), t.rankInGame.sortPlayers(), _);
           },
           setPlayingPlayer: function (e) {
             var t = u[e.id];
@@ -8049,10 +8058,10 @@
               (p[2].length = 0),
               h.root.game.type.team || h.root.game.type.showZombiesAndHumans
                 ? (y.classList.add("team"),
-                  (w.innerText = h.root.game.type.showZombiesAndHumans
+                  (v.innerText = h.root.game.type.showZombiesAndHumans
                     ? g.lang.get("rankInGame.team.humans")
                     : g.lang.get("rankInGame.team.red")),
-                  (v.innerText = h.root.game.type.showZombiesAndHumans
+                  (w.innerText = h.root.game.type.showZombiesAndHumans
                     ? g.lang.get("rankInGame.team.zombies")
                     : g.lang.get("rankInGame.team.blue")),
                   (f.innerText = h.root.game.scoreTeam1.toString()),
@@ -8148,10 +8157,10 @@
           }),
           (t.initBanGuest = O),
           t.rankInGame.showOrHideVoteTitle(),
-          (y.querySelector(".F-Button.spectate").onclick = D.bind(null, -1)),
-          (y.querySelector(".F-Button.play").onclick = D.bind(null, 1)),
-          (y.querySelector(".F-Button.red").onclick = D.bind(null, 1)),
-          (y.querySelector(".F-Button.blue").onclick = D.bind(null, 2)),
+          (y.querySelector(".F-Button.spectate").onclick = B.bind(null, -1)),
+          (y.querySelector(".F-Button.play").onclick = B.bind(null, 1)),
+          (y.querySelector(".F-Button.red").onclick = B.bind(null, 1)),
+          (y.querySelector(".F-Button.blue").onclick = B.bind(null, 2)),
           (y.querySelector(".F-Button.invite").onclick = m.gameShare.show),
           (y.querySelector(".F-Button.close").onclick = t.rankInGame.hide));
         for (
@@ -8523,18 +8532,18 @@
                       "account.recover.reset.confirm_password.placeholder",
                     )),
                     t.appendChild(a),
-                    ((v = document.createElement("button")).style.margin =
+                    ((w = document.createElement("button")).style.margin =
                       "0 auto"),
-                    (v.style.marginTop = "60px"),
-                    (v.style.textAlign = "center"),
-                    (v.innerText = h.lang.get("account.recover.reset.submit")),
-                    t.appendChild(v));
+                    (w.style.marginTop = "60px"),
+                    (w.style.textAlign = "center"),
+                    (w.innerText = h.lang.get("account.recover.reset.submit")),
+                    t.appendChild(w));
                   var o = document.createElement("div");
                   ((o.style.marginTop = "40px"),
                     (o.style.width = "100%"),
                     (o.style.textAlign = "center"),
                     t.appendChild(o),
-                    (v.onclick = function () {
+                    (w.onclick = function () {
                       n.Sound.playSound("click2");
                       var t = i.value;
                       if (t === a.value)
@@ -8603,34 +8612,34 @@
                     var x = document.createElement("span");
                     ((x.innerText = " " + p), y.appendChild(x), s.push(f));
                   }
-                  var w = document.createElement("input");
-                  ((w.type = "password"),
-                    (w.style.marginTop = "20px"),
-                    (w.style.textAlign = "center"),
-                    (w.placeholder = h.lang.get(
+                  var v = document.createElement("input");
+                  ((v.type = "password"),
+                    (v.style.marginTop = "20px"),
+                    (v.style.textAlign = "center"),
+                    (v.placeholder = h.lang.get(
                       "account.recover.reset.new_password.placeholder",
                     )),
-                    t.appendChild(w));
-                  var v,
-                    S = document.createElement("input");
-                  ((S.type = "password"),
-                    (S.style.marginTop = "10px"),
-                    (S.style.textAlign = "center"),
-                    (S.placeholder = h.lang.get(
+                    t.appendChild(v));
+                  var w,
+                    _ = document.createElement("input");
+                  ((_.type = "password"),
+                    (_.style.marginTop = "10px"),
+                    (_.style.textAlign = "center"),
+                    (_.placeholder = h.lang.get(
                       "account.recover.reset.confirm_password.placeholder",
                     )),
-                    t.appendChild(S),
-                    ((v = document.createElement("button")).style.marginTop =
+                    t.appendChild(_),
+                    ((w = document.createElement("button")).style.marginTop =
                       "40px"),
-                    (v.style.textAlign = "center"),
-                    (v.innerText = h.lang.get("account.recover.reset.submit")),
-                    t.appendChild(v));
-                  var b = document.createElement("div");
-                  ((b.style.marginTop = "40px"),
-                    (b.style.textAlign = "center"),
-                    (b.style.width = "100%"),
-                    t.appendChild(b),
-                    (v.onclick = function () {
+                    (w.style.textAlign = "center"),
+                    (w.innerText = h.lang.get("account.recover.reset.submit")),
+                    t.appendChild(w));
+                  var S = document.createElement("div");
+                  ((S.style.marginTop = "40px"),
+                    (S.style.textAlign = "center"),
+                    (S.style.width = "100%"),
+                    t.appendChild(S),
+                    (w.onclick = function () {
                       n.Sound.playSound("click2");
                       for (var e = null, t = 0, i = s; t < i.length; t++) {
                         var a = i[t];
@@ -8640,10 +8649,10 @@
                         }
                       }
                       if (null !== e) {
-                        var o = w.value;
-                        if (o === S.value)
+                        var o = v.value;
+                        if (o === _.value)
                           if (o.length < 3 || o.length > 16)
-                            b.innerText = h.lang.get(
+                            S.innerText = h.lang.get(
                               "account.recover.reset.error.length",
                             );
                           else {
@@ -8668,32 +8677,32 @@
                               .then(function (e) {
                                 (console.log(e),
                                   "valid" === e.recoveryState
-                                    ? (b.innerHTML = h.lang.get(
+                                    ? (S.innerHTML = h.lang.get(
                                         "account.recover.reset.success.reset",
                                       ))
-                                    : (b.innerHTML = e.message));
+                                    : (S.innerHTML = e.message));
                               })
                               .catch(function (e) {
                                 console.error("Error:", e);
                               });
                           }
                         else
-                          b.innerText = h.lang.get(
+                          S.innerText = h.lang.get(
                             "account.recover.reset.error.mismatch",
                           );
                       } else
-                        b.innerText = h.lang.get(
+                        S.innerText = h.lang.get(
                           "account.recover.reset.error.no_account",
                         );
                     }));
                 }
               else {
-                var _ = document.createElement("div");
-                ((_.innerText = e.message),
-                  (_.style.marginTop = "50px"),
-                  (_.style.textAlign = "center"),
-                  (_.style.width = "100%"),
-                  t.appendChild(_));
+                var b = document.createElement("div");
+                ((b.innerText = e.message),
+                  (b.style.marginTop = "50px"),
+                  (b.style.textAlign = "center"),
+                  (b.style.width = "100%"),
+                  t.appendChild(b));
               }
             })
             .catch(function (e) {
@@ -8873,10 +8882,10 @@
                     ((c = this.x), (g = this.y - this.game.SHOT_HEIGHT));
                 var f = c - d,
                   x = g - m,
-                  w = Math.sqrt(f * f + x * x);
+                  v = Math.sqrt(f * f + x * x);
                 if (
-                  ((d += f *= (this.weapon.beamRenderStartOffset || 1) / w),
-                  (m += x *= (this.weapon.beamRenderStartOffset || 1) / w),
+                  ((d += f *= (this.weapon.beamRenderStartOffset || 1) / v),
+                  (m += x *= (this.weapon.beamRenderStartOffset || 1) / v),
                   this.fadeOutAt &&
                     this.fadeOutAt <= e &&
                     (h.globalAlpha =
@@ -8884,11 +8893,11 @@
                       (this.dieAt - this.fadeOutAt)),
                   this.weapon.beamColors && this.weapon.beamWidths)
                 )
-                  for (var v = 2; v >= 0; v--)
-                    this.weapon.beamColors[v] &&
-                      ((h.strokeStyle = this.weapon.beamColors[v]),
+                  for (var w = 2; w >= 0; w--)
+                    this.weapon.beamColors[w] &&
+                      ((h.strokeStyle = this.weapon.beamColors[w]),
                       (h.lineWidth =
-                        this.weapon.beamWidths[v] *
+                        this.weapon.beamWidths[w] *
                         this.game.FIELD_SIZE *
                         (0.8 + (this.game.ticksCounter % 1.2) * 0.2)),
                       h.beginPath(),
@@ -8907,33 +8916,33 @@
                   this.muzzleFlashDisplayTime > e &&
                     this.weapon.muzzleFlashParticle)
                 ) {
-                  var S = n.imgCoords[this.weapon.muzzleFlashParticle];
-                  for (v = 0; v < 15; v++)
-                    ((h.globalAlpha = 0.8 - ((1.7 * (e + v)) % 10) * 0.08),
+                  var _ = n.imgCoords[this.weapon.muzzleFlashParticle];
+                  for (w = 0; w < 15; w++)
+                    ((h.globalAlpha = 0.8 - ((1.7 * (e + w)) % 10) * 0.08),
                       h.drawImage(
                         a.imgs.miscSheet,
-                        S.x,
-                        S.y,
-                        S.w,
-                        S.h,
+                        _.x,
+                        _.y,
+                        _.w,
+                        _.h,
                         (d +
-                          Math.cos(2 * Math.PI * (v / 20)) *
-                            ((1.7 * (e + v)) % 10) *
+                          Math.cos(2 * Math.PI * (w / 20)) *
+                            ((1.7 * (e + w)) % 10) *
                             0.066 -
                           this.game.cameraX) *
                           this.game.FIELD_SIZE,
                         (m +
-                          Math.sin(2 * Math.PI * (v / 20)) *
-                            ((3.9654 * (e + v)) % 10) *
+                          Math.sin(2 * Math.PI * (w / 20)) *
+                            ((3.9654 * (e + w)) % 10) *
                             0.066 -
                           this.game.cameraY) *
                           this.game.FIELD_SIZE,
-                        S.w *
+                        _.w *
                           this.game.SCALE_FACTOR *
-                          (2.2 - ((1.7 * (e + v)) % 10) * 0.1),
-                        S.h *
+                          (2.2 - ((1.7 * (e + w)) % 10) * 0.1),
+                        _.h *
                           this.game.SCALE_FACTOR *
-                          (2.2 - ((1.7 * (e + v)) % 10) * 0.1),
+                          (2.2 - ((1.7 * (e + w)) % 10) * 0.1),
                       ));
                 }
                 if (
@@ -8945,9 +8954,9 @@
                     this.weapon.muzzleFlashLight &&
                       this.weapon.muzzleFlashLight2)
                   )
-                    for (v = 0; v < 5; v++) {
-                      var b = Math.random() * Math.PI * 2,
-                        _ = 0.09 * Math.random(),
+                    for (w = 0; w < 5; w++) {
+                      var S = Math.random() * Math.PI * 2,
+                        b = 0.09 * Math.random(),
                         C = Math.random() * Math.PI * 2,
                         I = 0.34 * Math.random();
                       (new r.Sprite(this.game, {
@@ -8961,9 +8970,9 @@
                           return Math.max(0, 0.5 - 0.025 * e);
                         },
                         age: 20 * (1.7 + Math.random()),
-                        r0: Math.cos(b),
-                        r1: Math.sin(b),
-                        r2: _,
+                        r0: Math.cos(S),
+                        r1: Math.sin(S),
+                        r2: b,
                         xFunction: function (e) {
                           return e * this.r0 * this.r2;
                         },
@@ -8982,9 +8991,9 @@
                             return Math.max(0, 0.5 - 0.025 * e);
                           },
                           age: 20 * (1.7 + Math.random()),
-                          r0: Math.cos(b),
-                          r1: Math.sin(b),
-                          r2: _,
+                          r0: Math.cos(S),
+                          r1: Math.sin(S),
+                          r2: b,
                           xFunction: function (e) {
                             return e * this.r0 * this.r2;
                           },
@@ -8994,9 +9003,9 @@
                         }));
                     }
                   if (this.weapon.hitLight1 && this.weapon.hitLight2)
-                    for (v = 0; v < 5; v++) {
-                      ((b = Math.random() * Math.PI * 2),
-                        (_ = 0.09 * Math.random()),
+                    for (w = 0; w < 5; w++) {
+                      ((S = Math.random() * Math.PI * 2),
+                        (b = 0.09 * Math.random()),
                         (C = Math.random() * Math.PI * 2),
                         (I = 0.34 * Math.random()));
                       (new r.Sprite(this.game, {
@@ -9010,9 +9019,9 @@
                           return Math.max(0, 0.5 - 0.025 * e);
                         },
                         age: 20 * (1.7 + Math.random()),
-                        r0: Math.cos(b),
-                        r1: Math.sin(b),
-                        r2: _,
+                        r0: Math.cos(S),
+                        r1: Math.sin(S),
+                        r2: b,
                         xFunction: function (e) {
                           return e * this.r0 * this.r2;
                         },
@@ -9031,9 +9040,9 @@
                             return Math.max(0, 0.5 - 0.025 * e);
                           },
                           age: 20 * (1.7 + Math.random()),
-                          r0: Math.cos(b),
-                          r1: Math.sin(b),
-                          r2: _,
+                          r0: Math.cos(S),
+                          r1: Math.sin(S),
+                          r2: b,
                           xFunction: function (e) {
                             return e * this.r0 * this.r2;
                           },
@@ -9117,17 +9126,18 @@
           y = i(1799),
           f = i(5572),
           x = i(9085),
-          w = i(9178),
-          v = i(7982),
-          S = i(1337),
-          b = i(2978),
-          _ = i(8117),
+          v = i(9178),
+          w = i(7982),
+          _ = i(1337),
+          S = i(2978),
+          b = i(8117),
           C = i(6214),
-          I = document.getElementById("canvas"),
-          M = I.getContext("2d"),
-          T = document.getElementById("chatDisplayDiv"),
-          E = document.getElementById("optionsWindow");
-        function k(e, t, i, a) {
+          I = i(7604),
+          M = document.getElementById("canvas"),
+          T = M.getContext("2d"),
+          E = document.getElementById("chatDisplayDiv"),
+          k = document.getElementById("optionsWindow");
+        function L(e, t, i, a) {
           var n = Math.atan((a - t) / (i - e));
           return (
             (n -= i - e < 0 ? Math.PI : 0),
@@ -9182,9 +9192,9 @@
                     : 0)
               : 0;
           }),
-          (t.getAngle = k),
+          (t.getAngle = L),
           (t.getDirectionFromAgle = function (e, t, i, a) {
-            var n = k(e, t, i, a);
+            var n = L(e, t, i, a);
             return n >= (3 * Math.PI) / 8 && n <= (5 * Math.PI) / 8
               ? 0
               : n <= (3 * -Math.PI) / 8 && n >= (5 * -Math.PI) / 8
@@ -9203,7 +9213,7 @@
                           : 5;
           }),
           (t.getDirectionFromAgle16 = function (e, t, i, a) {
-            var n = k(e, t, i, a),
+            var n = L(e, t, i, a),
               o = 0;
             return (
               n <= (7 * -Math.PI) / 16 && n >= (9 * -Math.PI) / 16
@@ -9275,12 +9285,12 @@
               t.measureText(i).width > y)
             ) {
               for (
-                var x = i.split(" "), w = x[0], v = void 0, S = 1;
-                t.measureText(w).width <= y && S < x.length;
+                var x = i.split(" "), v = x[0], w = void 0, _ = 1;
+                t.measureText(v).width <= y && _ < x.length;
               )
-                ((v = w), (w = w + " " + x[S]), S++);
-              ((p = v || w),
-                x.splice(0, Math.max(S - 1, 1)),
+                ((w = v), (v = v + " " + x[_]), _++);
+              ((p = w || v),
+                x.splice(0, Math.max(_ - 1, 1)),
                 x.length > 0 &&
                   void 0 !== m &&
                   (f += e(
@@ -9299,22 +9309,22 @@
                     g,
                   )));
             }
-            var b = t.measureText(p).width,
-              _ = Math.floor(o),
+            var S = t.measureText(p).width,
+              b = Math.floor(o),
               C = Math.floor(r);
             if (d && void 0 !== m) {
-              var I = _;
+              var I = b;
               ("center" === l
-                ? (I -= (b + 6) / 2)
-                : "right" === l && (I -= b + 6),
+                ? (I -= (S + 6) / 2)
+                : "right" === l && (I -= S + 6),
                 (t.globalAlpha = h),
                 (t.fillStyle = d),
-                t.fillRect(I, C - 0.9 * m, b + 6, 1.1 * m));
+                t.fillRect(I, C - 0.9 * m, S + 6, 1.1 * m));
             }
             return (
               h && (t.globalAlpha = h),
               (t.fillStyle = a),
-              c ? t.fillText(p, _, C, c) : t.fillText(p, _, C),
+              c ? t.fillText(p, b, C, c) : t.fillText(p, b, C),
               (t.globalAlpha = 1),
               (t.shadowBlur = 0),
               f
@@ -9335,14 +9345,14 @@
           }),
           (t.exitGame = function () {
             (x.Sound.playSound("click"),
-              (E.style.display = "none"),
+              (k.style.display = "none"),
               h.playerData.authLevel >= o.AUTH_LEVEL.PLAYER &&
-                b.resourceBar.show(),
+                S.resourceBar.show(),
               (f.root.game = new c.Game(u.map1)),
-              K(),
+              $(),
               y.rankInGame.hide(),
-              w.UI.refreshMenuButtons(),
-              w.UI.showMainScene());
+              v.UI.refreshMenuButtons(),
+              v.UI.showMainScene());
           }),
           (t.parseChests = function (e) {
             for (var t = {}, i = e.split(";"), a = 0; a < i.length; a++)
@@ -9363,7 +9373,7 @@
             f.root.game
               ? (f.root.game.interface_.addMsg("request sent", "yellow"),
                 p.Network.send(d.NetworkCmd.ClientReqSS + "$" + t))
-              : (0, _.floatTip)("error", "Only works ingame", 2e3);
+              : (0, b.floatTip)("error", "Only works ingame", 2e3);
           }),
           (t.lpd2 = function (e) {
             var t = e.currentTarget.getAttribute("data-playerId"),
@@ -9390,7 +9400,7 @@
               void 0 !== t
                 ? t
                 : "";
-          L(i, "ban");
+          A(i, "ban");
         };
         t.initShadowBan = function (e) {
           var t,
@@ -9399,9 +9409,9 @@
               void 0 !== t
                 ? t
                 : "";
-          L(i, "sban");
+          A(i, "sban");
         };
-        var L = function (e, t) {
+        var A = function (e, t) {
           if (f.root.game && f.root.game.map !== u.map1) {
             var i = document.getElementById("chatInputDiv"),
               a = document.getElementById("chatInput"),
@@ -9418,7 +9428,7 @@
             if (null === r) return;
             var s = parseInt(r.trim(), 10);
             if (isNaN(s) || s <= 0)
-              return void (0, _.floatTip)("error", "Invalid duration", 2e3);
+              return void (0, b.floatTip)("error", "Invalid duration", 2e3);
             var l = prompt("Reason? (optional)");
             if (null === l) return;
             var h = l.trim().replace(/\s+/g, "_"),
@@ -9454,7 +9464,7 @@
                     (document.webkitIsFullScreen
                       ? document.webkitCancelFullScreen()
                       : e.webkitRequestFullScreen(e.ALLOW_KEYBOARD_INPUT)),
-              K());
+              $());
           }),
           (t.acceptAGB = function () {
             (p.Network.send("i-accept-agb"), x.Sound.playSound("click"));
@@ -9464,67 +9474,64 @@
             parseInt(e.target.getAttribute("data-playerId")),
           );
         };
-        var A = document.getElementById("homeUI"),
-          F = document.getElementById("resourceBar"),
-          P = document.getElementById("unlockDivInner"),
-          N = document.getElementById("menuButtonContainer"),
+        var F = document.getElementById("homeUI"),
+          P = document.getElementById("resourceBar"),
+          N = document.getElementById("unlockDivInner"),
+          D = document.getElementById("menuButtonContainer"),
           B = document.getElementById("friendsContainer"),
-          D = document.getElementById("levelUp"),
-          O = document.getElementById("openChest"),
-          R = document.getElementById("ladderDiv"),
-          H = document.getElementById("result"),
-          U = document.getElementById("respawn"),
-          G = document.getElementById("ingameEmotesDiv"),
-          W = document.getElementById("rankInGame"),
-          z = document.getElementById("newGame"),
-          Y = document.getElementById("clanMainCreate"),
-          q = document.getElementById("clanMain"),
-          j = document.getElementById("emotes"),
+          O = document.getElementById("levelUp"),
+          R = document.getElementById("openChest"),
+          H = document.getElementById("ladderDiv"),
+          U = document.getElementById("result"),
+          G = document.getElementById("respawn"),
+          W = document.getElementById("ingameEmotesDiv"),
+          z = document.getElementById("rankInGame"),
+          Y = document.getElementById("newGame"),
+          q = document.getElementById("clanMainCreate"),
+          j = document.getElementById("clanMain"),
+          X = document.getElementById("emotes"),
           Z = document.getElementById("buyEmote"),
-          X = document.getElementById("accDivInner"),
-          V = document.getElementById("realOptionsDiv");
-        function K() {
+          V = document.getElementById("accDivInner"),
+          K = document.getElementById("realOptionsDiv");
+        function $() {
           var e = window.innerWidth,
             t = window.innerHeight;
-          ((I.width = e),
-            (I.height = t),
-            A.style.setProperty(
+          ((M.width = e),
+            (M.height = t),
+            (0, I.resizeWorld)(e, t),
+            F.style.setProperty(
               "--uiScale",
               (Math.min(t, 0.8 * e) / 900).toString(),
             ),
-            (F.style.transform = "scale(".concat(t / 700, ")")),
-            (E.style.transform = "scale(".concat(t / 800, ")")),
-            (P.style.transform = "scale(".concat(t / 600, ")")),
-            (N.style.transform = "scale(".concat(t / 1e3, ")")),
+            (P.style.transform = "scale(".concat(t / 700, ")")),
+            (k.style.transform = "scale(".concat(t / 800, ")")),
+            (N.style.transform = "scale(".concat(t / 600, ")")),
+            (D.style.transform = "scale(".concat(t / 1e3, ")")),
             (B.style.transform = "scale(".concat(t / 700, ")")),
-            (O.style.transform = "scale(".concat(t / 600, ")")),
-            (D.style.transform = "translate(-50%, -50%) scale(".concat(
+            (R.style.transform = "scale(".concat(t / 600, ")")),
+            (O.style.transform = "translate(-50%, -50%) scale(".concat(
               t / 600,
               ")",
             )),
-            (O.style.transform = "scale(".concat(t / 600, ")")),
-            (R.style.transform = "scale(".concat(t / 800, ")")),
-            (R.style.top = N.getBoundingClientRect().bottom + 10 + "px"),
-            (H.style.transform = "translate(-50%, 0%) scale(".concat(
+            (R.style.transform = "scale(".concat(t / 600, ")")),
+            (H.style.transform = "scale(".concat(t / 800, ")")),
+            (H.style.top = D.getBoundingClientRect().bottom + 10 + "px"),
+            (U.style.transform = "translate(-50%, 0%) scale(".concat(
               t / 700,
               ")",
             )),
-            (U.style.transform = "translate(-50%, -50%) scale(".concat(
+            (G.style.transform = "translate(-50%, -50%) scale(".concat(
               t / 700,
               ")",
             )),
-            (G.style.transform = "scale(".concat(t / 700, ")")),
-            (G.style.top = N.getBoundingClientRect().bottom + 10 + "px"),
-            (W.style.transform = "translate(-50%, 0) scale(".concat(
+            (W.style.transform = "scale(".concat(t / 700, ")")),
+            (W.style.top = D.getBoundingClientRect().bottom + 10 + "px"),
+            (z.style.transform = "translate(-50%, 0) scale(".concat(
               t / 800,
-              ")",
-            )),
-            (z.style.transform = "translate(-50%, -50%) scale(".concat(
-              Math.min(t, 0.8 * e) / 800,
               ")",
             )),
             (Y.style.transform = "translate(-50%, -50%) scale(".concat(
-              t / 800,
+              Math.min(t, 0.8 * e) / 800,
               ")",
             )),
             (q.style.transform = "translate(-50%, -50%) scale(".concat(
@@ -9535,15 +9542,19 @@
               t / 800,
               ")",
             )),
+            (X.style.transform = "translate(-50%, -50%) scale(".concat(
+              t / 800,
+              ")",
+            )),
             (Z.style.transform = "translate(-50%, -50%) scale(".concat(
               t / 800,
               ")",
             )),
-            (X.style.transform = "translate(-50%, -50%) scale(".concat(
+            (V.style.transform = "translate(-50%, -50%) scale(".concat(
               Math.min(t, 0.7 * e) / 700,
               ")",
             )),
-            (V.style.transform = "translate(-50%, -50%) scale(".concat(
+            (K.style.transform = "translate(-50%, -50%) scale(".concat(
               t / 800,
               ")",
             )));
@@ -9566,14 +9577,14 @@
               (f.root.game.SCALE_FACTOR = f.root.game.FIELD_SIZE / 16),
               (f.root.game.SCALE_FACTOR_BASE =
                 f.root.game.FIELD_SIZE_BASE / 16),
-              (M.mozImageSmoothingEnabled = !1),
-              (M.msImageSmoothingEnabled = !1),
-              (M.imageSmoothingEnabled = !1),
-              (T.style.left = (f.root.game.FIELD_SIZE / 16) * 87 + "px"),
-              (T.style.right = (f.root.game.FIELD_SIZE / 16) * 70 + "px"),
-              (T.style.bottom = (f.root.game.FIELD_SIZE / 16) * 2 + "px")));
+              (T.mozImageSmoothingEnabled = !1),
+              (T.msImageSmoothingEnabled = !1),
+              (T.imageSmoothingEnabled = !1),
+              (E.style.left = (f.root.game.FIELD_SIZE / 16) * 87 + "px"),
+              (E.style.right = (f.root.game.FIELD_SIZE / 16) * 70 + "px"),
+              (E.style.bottom = (f.root.game.FIELD_SIZE / 16) * 2 + "px")));
         }
-        function $(e) {
+        function J(e) {
           if (
             "string" != typeof e ||
             e.substr(0, d.REPLAY_BINARY_PREFIX.length) !==
@@ -9590,7 +9601,7 @@
             i[a] = t.charCodeAt(a);
           return i;
         }
-        function J(e) {
+        function Q(e) {
           var t = (0, m.readReplayVersion)(e),
             i = t.version,
             a = t.body;
@@ -9600,21 +9611,21 @@
             f.root.game.playingReplayVersion >= 5)
           )
             for (var n = 0; n < f.root.game.playingReplay.length; n++)
-              f.root.game.playingReplay[n] = $(f.root.game.playingReplay[n]);
-          Q();
+              f.root.game.playingReplay[n] = J(f.root.game.playingReplay[n]);
+          ee();
         }
-        function Q() {
+        function ee() {
           var e = f.root.game.playingReplay,
             t = (0, m.detectReplayFormat)(e, f.root.game.playingReplayVersion);
           null !== t
             ? null !== t.map
-              ? ie(t, t.map)
-              : te(t.mapId, t)
-            : (0, _.floatTip)("error", "This replay could not be read.");
+              ? ae(t, t.map)
+              : ie(t.mapId, t)
+            : (0, b.floatTip)("error", "This replay could not be read.");
         }
-        ((t.resize = K),
-          K(),
-          (window.onresize = K),
+        ((t.resize = $),
+          $(),
+          (window.onresize = $),
           (t.ban = function (e) {
             p.Network.send("ban$" + e);
           }),
@@ -9671,12 +9682,12 @@
               (e.onchange = function () {
                 var t = e.files[0];
                 if (t) {
-                  S.optionsScreen.hideWindow();
+                  _.optionsScreen.hideWindow();
                   var i = new FileReader();
                   (i.readAsText(t),
                     (i.onload = function (e) {
                       setTimeout(function () {
-                        J(JSON.parse(e.target.result));
+                        Q(JSON.parse(e.target.result));
                       }, 50);
                     }));
                 }
@@ -9694,31 +9705,31 @@
             }
             return t;
           }),
-          (t.startReplay0 = J),
-          (t.startReplay = Q));
-        var ee = null;
-        function te(e, t) {
-          ((ee = t), p.Network.send(d.NetworkCmd.ReplayMap + "$" + e));
-        }
+          (t.startReplay0 = Q),
+          (t.startReplay = ee));
+        var te = null;
         function ie(e, t) {
+          ((te = t), p.Network.send(d.NetworkCmd.ReplayMap + "$" + e));
+        }
+        function ae(e, t) {
           var i = f.root.game.playingReplay,
             a = e.initRow;
-          ne();
+          oe();
           var n = f.root.game.playingReplayVersion;
           ((f.root.game = new c.Game(t)),
             (f.root.game.playingReplay = i),
             (f.root.game.playingReplayVersion = n),
             (f.root.game.replayFormat = e),
             (f.root.game.replayIndex = e.initIndex + 1),
-            K(),
+            $(),
             (f.root.game.replayMode = !0),
             (f.root.game.iAmSpec = !0),
             f.root.game.init(a.split("$"), a),
             f.root.game.interface_.analyzeReplay(f.root.game.playingReplay),
-            w.UI.refreshMenuButtons(),
-            v.socialService.hideChatWindowAndFriendList());
+            v.UI.refreshMenuButtons(),
+            w.socialService.hideChatWindowAndFriendList());
         }
-        function ae(e) {
+        function ne(e) {
           if (e >= 0) {
             var t = Math.floor(e / 3600),
               i = Math.floor(e / 60) % 60,
@@ -9729,19 +9740,19 @@
           }
           return "--:--";
         }
-        function ne() {
+        function oe() {
           (f.root.searchingLadder &&
             (x.Sound.playSound("click"), p.Network.send("cancelLadder")),
-            oe());
+            re());
         }
-        function oe() {
+        function re() {
           ((f.root.searchingLadder = !1),
             (document.getElementById("ladderDiv").style.display = "none"));
         }
-        ((t.requestReplayMap = te),
+        ((t.requestReplayMap = ie),
           (t.onReplayMap = function (e) {
-            var t = ee;
-            if (((ee = null), null !== t)) {
+            var t = te;
+            if (((te = null), null !== t)) {
               var i = null;
               try {
                 i = JSON.parse(e);
@@ -9755,7 +9766,7 @@
                 );
                 (null !== a &&
                   (i.x < a.x || i.y < a.y) &&
-                  (0, _.floatTip)(
+                  (0, b.floatTip)(
                     "error",
                     "This replay was recorded on a " +
                       Math.ceil(a.x) +
@@ -9769,19 +9780,19 @@
                       i.y +
                       " now. It has been changed since, so this will not look right.",
                   ),
-                  ie(t, i));
+                  ae(t, i));
               } else
-                (0, _.floatTip)(
+                (0, b.floatTip)(
                   "error",
                   "This replay's map is no longer on the server, so it cannot be opened.",
                 );
             }
           }),
-          (t.openReplay = ie),
+          (t.openReplay = ae),
           (t.logout = function () {
             (x.Sound.playSound("click"),
               p.Network.send("logout"),
-              b.resourceBar.hide(),
+              S.resourceBar.hide(),
               (h.playerData.name = ""),
               (h.playerData.authLevel = o.AUTH_LEVEL.GUEST),
               (h.playerData.lvl = 1),
@@ -9805,15 +9816,15 @@
               (h.playerData.name_color_select = 0),
               (h.playerData.favGun = s.weapons[0]),
               localStorage.setItem("autologin", ""),
-              w.UI.showMainScene(),
-              w.UI.refreshMenuButtons(),
-              v.socialService.reset(),
-              v.socialService.hideChatWindowAndFriendList());
+              v.UI.showMainScene(),
+              v.UI.refreshMenuButtons(),
+              w.socialService.reset(),
+              w.socialService.hideChatWindowAndFriendList());
           }),
           (t.ticks2TimeStr = function (e) {
-            return ae(Math.floor(e / 20));
+            return ne(Math.floor(e / 20));
           }),
-          (t.humanizeSeconds = ae),
+          (t.humanizeSeconds = ne),
           (t.replayOptions = [
             { tickTime: 200, loops: 0, display: 0 },
             { tickTime: 200, loops: 1, display: 0.25 },
@@ -9896,16 +9907,16 @@
                 }
             setTimeout(e, t.replaySettings.replayOption.tickTime);
           })(),
-          (document.getElementById("ladderDiv").onclick = ne),
-          (t.hideLadderButton = oe),
+          (document.getElementById("ladderDiv").onclick = oe),
+          (t.hideLadderButton = re),
           (t.copyInput = function (e) {
             e.select();
             try {
               document.execCommand("copy")
-                ? (0, _.floatTip)("success", C.lang.get("msg.copy_ok"), 2e3)
-                : (0, _.floatTip)("error", C.lang.get("msg.copy_fail"));
+                ? (0, b.floatTip)("success", C.lang.get("msg.copy_ok"), 2e3)
+                : (0, b.floatTip)("error", C.lang.get("msg.copy_fail"));
             } catch (e) {
-              (0, _.floatTip)(
+              (0, b.floatTip)(
                 "error",
                 C.lang.get("msg.copy_fail_with_reason", e.toString()),
               );
@@ -10268,104 +10279,104 @@
           f = (function (e) {
             function t(t, i, a, n, r, s, h, d, m, c, u, p, f, x) {
               void 0 === x && (x = 0);
-              var w = e.call(this, t, i) || this;
+              var v = e.call(this, t, i) || this;
               return (
-                (w.isZombie = !0),
-                (w.legFrame = 0),
-                (w.isBug = !1),
-                (w._bugFacingLeft = !1),
-                (w.specialScale = 1),
-                (w.level = x),
-                (w.name = f && "null" !== f && "undefined" !== f ? f : ""),
-                (w.team = -1),
-                (w.isBoss = 7 === c),
-                (w.x = a),
-                (w.y = n),
-                (w.x0 = s || a),
-                (w.y0 = h || n),
-                (w.x00 = s),
-                (w.y00 = h),
-                (w.masterId = p),
-                (w.hp = r),
-                (w.maxHP = d),
-                (w.hpRegeneration = m),
-                (w._nameCanvas = g.NameColorUI.makeCanvasFromColorIndex(
-                  w.name,
+                (v.isZombie = !0),
+                (v.legFrame = 0),
+                (v.isBug = !1),
+                (v._bugFacingLeft = !1),
+                (v.specialScale = 1),
+                (v.level = x),
+                (v.name = f && "null" !== f && "undefined" !== f ? f : ""),
+                (v.team = -1),
+                (v.isBoss = 7 === c),
+                (v.x = a),
+                (v.y = n),
+                (v.x0 = s || a),
+                (v.y0 = h || n),
+                (v.x00 = s),
+                (v.y00 = h),
+                (v.masterId = p),
+                (v.hp = r),
+                (v.maxHP = d),
+                (v.hpRegeneration = m),
+                (v._nameCanvas = g.NameColorUI.makeCanvasFromColorIndex(
+                  v.name,
                   50,
                 )),
                 3 === c
-                  ? ((w.head = 36),
-                    (w.hat = null),
-                    (w.legs = 9),
-                    (w.imgScale = u),
-                    (w.handsOffset = 512),
-                    (w.isDarkZombie = !0))
+                  ? ((v.head = 36),
+                    (v.hat = null),
+                    (v.legs = 9),
+                    (v.imgScale = u),
+                    (v.handsOffset = 512),
+                    (v.isDarkZombie = !0))
                   : 4 === c
-                    ? ((w.head = 23),
-                      (w.hat = null),
-                      (w.legs = 10),
-                      (w.imgScale = u),
-                      (w.handsOffset = 256),
-                      (w.isRangedZombie = !0),
-                      (w._specialImg = o.imgs.rangedZombie),
-                      (w._specialImgWhite = o.imgs.rangedZombieWhite),
-                      (w.frameOffset = 48),
-                      (w.frameW = 24),
-                      (w.moveFrames = 7),
-                      (w.specialScale = 1),
-                      (w.specialHight = 8))
+                    ? ((v.head = 23),
+                      (v.hat = null),
+                      (v.legs = 10),
+                      (v.imgScale = u),
+                      (v.handsOffset = 256),
+                      (v.isRangedZombie = !0),
+                      (v._specialImg = o.imgs.rangedZombie),
+                      (v._specialImgWhite = o.imgs.rangedZombieWhite),
+                      (v.frameOffset = 48),
+                      (v.frameW = 24),
+                      (v.moveFrames = 7),
+                      (v.specialScale = 1),
+                      (v.specialHight = 8))
                     : 5 === c
-                      ? ((w.head = 23),
-                        (w.hat = null),
-                        (w.legs = 10),
-                        (w.imgScale = u),
-                        (w.handsOffset = 256),
-                        (w.isCrawler = !0),
-                        (w.frameOffset = 0),
-                        (w._specialImg = o.imgs.crawler),
-                        (w._specialImgWhite = o.imgs.crawlerWhite),
-                        (w.frameW = 30),
-                        (w.specialHight = 11),
-                        (w.moveFrames = 3),
-                        (w.specialScale = 0.85))
+                      ? ((v.head = 23),
+                        (v.hat = null),
+                        (v.legs = 10),
+                        (v.imgScale = u),
+                        (v.handsOffset = 256),
+                        (v.isCrawler = !0),
+                        (v.frameOffset = 0),
+                        (v._specialImg = o.imgs.crawler),
+                        (v._specialImgWhite = o.imgs.crawlerWhite),
+                        (v.frameW = 30),
+                        (v.specialHight = 11),
+                        (v.moveFrames = 3),
+                        (v.specialScale = 0.85))
                       : 7 === c
-                        ? ((w.head = 23),
-                          (w.hat = null),
-                          (w.legs = 10),
-                          (w.imgScale = u),
-                          (w.handsOffset = 256))
+                        ? ((v.head = 23),
+                          (v.hat = null),
+                          (v.legs = 10),
+                          (v.imgScale = u),
+                          (v.handsOffset = 256))
                         : 6 === c
-                          ? ((w.head = 23),
-                            (w.hat = null),
-                            (w.legs = 10),
-                            (w.imgScale = u),
-                            (w.handsOffset = 256),
-                            (w.isCrawler = !0),
-                            (w.isBug = !0),
-                            (w.frameOffset = 0),
-                            (w._specialImg = o.imgs.bug),
-                            (w._specialImgWhite = o.imgs.bugWhite),
-                            (w.frameW = 32),
-                            (w.specialHight = 16),
-                            (w.moveFrames = 6),
-                            (w.specialScale = 1))
-                          : ((w.head = 23),
-                            (w.hat =
+                          ? ((v.head = 23),
+                            (v.hat = null),
+                            (v.legs = 10),
+                            (v.imgScale = u),
+                            (v.handsOffset = 256),
+                            (v.isCrawler = !0),
+                            (v.isBug = !0),
+                            (v.frameOffset = 0),
+                            (v._specialImg = o.imgs.bug),
+                            (v._specialImgWhite = o.imgs.bugWhite),
+                            (v.frameW = 32),
+                            (v.specialHight = 16),
+                            (v.moveFrames = 6),
+                            (v.specialScale = 1))
+                          : ((v.head = 23),
+                            (v.hat =
                               c < 0.2
                                 ? l.hats[y[Math.floor(5 * c * y.length)]]
                                 : null),
-                            (w.legs = w.hat ? w.hat.legs : 10),
-                            (w.imgScale = u),
-                            (w.handsOffset = 256)),
-                (w.targetX = 0),
-                (w.targetY = 0),
-                (w.playSpawnAnimation = p > 0 && !w.isBug),
-                (w.tickOfSpawn = t.ticksCounter),
-                w.hp <= 0 &&
-                  ((w.dieAt = t.ticksCounter),
-                  (w.finallyRemoveAt = t.ticksCounter + 50)),
-                t.addToObjectsToDraw(w),
-                w
+                            (v.legs = v.hat ? v.hat.legs : 10),
+                            (v.imgScale = u),
+                            (v.handsOffset = 256)),
+                (v.targetX = 0),
+                (v.targetY = 0),
+                (v.playSpawnAnimation = p > 0 && !v.isBug),
+                (v.tickOfSpawn = t.ticksCounter),
+                v.hp <= 0 &&
+                  ((v.dieAt = t.ticksCounter),
+                  (v.finallyRemoveAt = t.ticksCounter + 50)),
+                t.addToObjectsToDraw(v),
+                v
               );
             }
             return (
@@ -10625,13 +10636,13 @@
                       this._game.FIELD_SIZE,
                     f = g - 16 * h,
                     x = u - 20 * h,
-                    w = !1,
-                    v = 0,
-                    S = 0;
+                    v = !1,
+                    w = 0,
+                    _ = 0;
                   if (this.flameDeath && !this.flameDeathAndNowBouncing) {
-                    var b = e - this.dieAt;
-                    ((v = Math.min(b / 50, 0.9)),
-                      b < 10 * (this.path.length - 1) &&
+                    var S = e - this.dieAt;
+                    ((w = Math.min(S / 50, 0.9)),
+                      S < 10 * (this.path.length - 1) &&
                         (m = Math.floor((0.6 * e) % 8)));
                   } else if (this.dieAt || this.bouncePoints.length > 0)
                     (this.x !== this.x0
@@ -10640,9 +10651,9 @@
                         0 !== this.direction &&
                         (this.direction = 2),
                       (m = this.z >= this.z0 || this.z < 0.1 ? 1 : 0),
-                      (w = !0));
+                      (v = !0));
                   else {
-                    var _ = 0,
+                    var b = 0,
                       C = 0;
                     if (this.z <= 0) {
                       var I = this._game.shiftArray[Math.floor(this.x)]
@@ -10650,10 +10661,10 @@
                             Math.floor(this.y)
                           ]
                         : null;
-                      (I && I[0] && (_ = I[0]), I && I[1] && (C = I[1]));
+                      (I && I[0] && (b = I[0]), I && I[1] && (C = I[1]));
                     }
                     if (
-                      Math.abs(this.x0 + _ - this.x) > 0.01 ||
+                      Math.abs(this.x0 + b - this.x) > 0.01 ||
                       Math.abs(this.y0 + C - this.y) > 0.01
                     ) {
                       var M = Math.sqrt(
@@ -10693,12 +10704,12 @@
                           }));
                     } else m = 3;
                   }
-                  (this.flameDeathAndNowBouncing && (v = 0.9),
+                  (this.flameDeathAndNowBouncing && (w = 0.9),
                     this.hitUntil >= e &&
-                      (S = Math.random() < 0.5 ? 0.95 : 0.1));
+                      (_ = Math.random() < 0.5 ? 0.95 : 0.1));
                   var T = this.direction;
                   this.laserHitUntil >= e &&
-                    ((S = 0.95), (T = this.lockDirection));
+                    ((_ = 0.95), (T = this.lockDirection));
                   var E = this.getVanishingAlpha();
                   ((l.globalAlpha = 0.4 * E),
                     l.drawImage(o.imgs.shadow, f, x, 32 * h, 32 * h),
@@ -10713,7 +10724,7 @@
                       var F = A[L];
                       this.updateAndDrawPillar(F, k);
                     }
-                  if (w)
+                  if (v)
                     if (this.isBug);
                     else if (this.isBoss) {
                       var P = Math.floor(
@@ -10754,8 +10765,8 @@
                           this.frameW * h * this.specialScale,
                         ));
                     } else {
-                      var B = this.direction;
-                      B >= 1 && (B = 1);
+                      var D = this.direction;
+                      D >= 1 && (D = 1);
                       P = Math.floor(
                         Math.min(Math.max(0.25 * (e - this.dieAt), 0), 7),
                       );
@@ -10763,7 +10774,7 @@
                         l.drawImage(
                           o.imgs.zombieDeath,
                           32 * P,
-                          32 * B,
+                          32 * D,
                           32,
                           32,
                           f,
@@ -10773,11 +10784,11 @@
                         ),
                         (l.globalAlpha = 1),
                         this.flameDeath &&
-                          ((l.globalAlpha = v * E),
+                          ((l.globalAlpha = w * E),
                           l.drawImage(
                             o.imgs.zombieDeathBlack,
                             32 * P,
-                            32 * B,
+                            32 * D,
                             32,
                             32,
                             f,
@@ -10791,8 +10802,8 @@
                     this.playSpawnAnimation &&
                     this.tickOfSpawn + 30 >= e
                   ) {
-                    var D = this._game.ticksCounter - this.tickOfSpawn,
-                      O = Math.floor(Math.min((D / 30) * 8, 7)),
+                    var B = this._game.ticksCounter - this.tickOfSpawn,
+                      O = Math.floor(Math.min((B / 30) * 8, 7)),
                       R = this.isRangedZombie
                         ? c.imgCoords.zombieSpawn2
                         : c.imgCoords.zombieSpawn1;
@@ -10809,8 +10820,8 @@
                         32 * h * this.specialScale,
                         32 * h * this.specialScale,
                       ),
-                      S > 0 &&
-                        ((l.globalAlpha = S),
+                      _ > 0 &&
+                        ((l.globalAlpha = _),
                         l.drawImage(
                           o.imgs.miscSheetWhite,
                           R.x + 32 * O,
@@ -10865,8 +10876,8 @@
                           this.frameW * h * this.specialScale,
                           this.frameW * h * this.specialScale,
                         ),
-                        S > 0 &&
-                          ((l.globalAlpha = S),
+                        _ > 0 &&
+                          ((l.globalAlpha = _),
                           l.drawImage(
                             this._specialImgWhite,
                             N * this.frameW,
@@ -10900,7 +10911,7 @@
                           u,
                           y,
                           h,
-                          S,
+                          _,
                         ));
                     else {
                       O = H < 4 ? 0 : 256;
@@ -10916,8 +10927,8 @@
                           32 * h,
                           32 * h,
                         ),
-                        S > 0 &&
-                          ((l.globalAlpha = S),
+                        _ > 0 &&
+                          ((l.globalAlpha = _),
                           l.drawImage(
                             o.legsWhite[this.legs],
                             32 * m,
@@ -10953,8 +10964,8 @@
                             32 * h,
                             32 * h,
                           ),
-                        S > 0 &&
-                          ((l.globalAlpha = S),
+                        _ > 0 &&
+                          ((l.globalAlpha = _),
                           l.drawImage(
                             o.headsWhite[this.head + 1],
                             32 * T + O,
@@ -11014,8 +11025,8 @@
                           G,
                           G,
                         ),
-                        S > 0 &&
-                          ((l.globalAlpha = S),
+                        _ > 0 &&
+                          ((l.globalAlpha = _),
                           l.drawImage(
                             this._specialImgWhite,
                             N * this.frameW,
@@ -11041,8 +11052,8 @@
                         this.frameW * h * this.specialScale,
                         this.frameW * h * this.specialScale,
                       ),
-                        S > 0 &&
-                          ((l.globalAlpha = S),
+                        _ > 0 &&
+                          ((l.globalAlpha = _),
                           l.drawImage(
                             this._specialImgWhite,
                             N * this.frameW + this.frameOffset,
@@ -11068,8 +11079,8 @@
                           32 * h,
                           32 * h,
                         ),
-                        S > 0 &&
-                          ((l.globalAlpha = S),
+                        _ > 0 &&
+                          ((l.globalAlpha = _),
                           l.drawImage(
                             o.legsWhite[this.legs],
                             32 * m,
@@ -11090,7 +11101,7 @@
                           u,
                           y + ((m % 2) * h) / 2,
                           h,
-                          S,
+                          _,
                         ))
                       : (l.drawImage(
                           o.legs[this.legs],
@@ -11104,7 +11115,7 @@
                           32 * h,
                         ),
                         this.flameDeath &&
-                          ((l.globalAlpha = v),
+                          ((l.globalAlpha = w),
                           l.drawImage(
                             o.legsBlack[this.legs],
                             32 * m,
@@ -11117,8 +11128,8 @@
                             32 * h,
                           ),
                           (l.globalAlpha = 1)),
-                        S > 0 &&
-                          ((l.globalAlpha = S),
+                        _ > 0 &&
+                          ((l.globalAlpha = _),
                           l.drawImage(
                             o.legsWhite[this.legs],
                             32 * m,
@@ -11155,7 +11166,7 @@
                             32 * h,
                           ),
                         this.flameDeath &&
-                          ((l.globalAlpha = v),
+                          ((l.globalAlpha = w),
                           l.drawImage(
                             o.headsBlack[this.head],
                             32 * T,
@@ -11180,8 +11191,8 @@
                               32 * h,
                             ),
                           (l.globalAlpha = 1)),
-                        S > 0 &&
-                          ((l.globalAlpha = S),
+                        _ > 0 &&
+                          ((l.globalAlpha = _),
                           l.drawImage(
                             o.headsWhite[this.head],
                             32 * T,
@@ -11218,7 +11229,7 @@
                           32 * h,
                         ),
                         this.flameDeath &&
-                          ((l.globalAlpha = v),
+                          ((l.globalAlpha = w),
                           l.drawImage(
                             o.imgs.handsBlack,
                             32 * m,
@@ -11231,8 +11242,8 @@
                             32 * h,
                           ),
                           (l.globalAlpha = 1)),
-                        S > 0 &&
-                          ((l.globalAlpha = S),
+                        _ > 0 &&
+                          ((l.globalAlpha = _),
                           l.drawImage(
                             o.imgs.handsWhite,
                             32 * m,
@@ -11293,21 +11304,21 @@
                             : 0),
                         this.maxHP,
                       ),
-                      Z =
+                      X =
                         this._game.playingPlayer &&
                         this.isAlliedWith(this._game.playingPlayer)
                           ? c.imgCoords.hpBar1
                           : c.imgCoords.hpBar3,
-                      X = 40 * Y * (j / this.maxHP);
+                      Z = 40 * Y * (j / this.maxHP);
                     (l.drawImage(
                       o.imgs.miscSheet,
-                      Z.x,
-                      Z.y,
-                      Z.w,
-                      Z.h,
+                      X.x,
+                      X.y,
+                      X.w,
+                      X.h,
                       a + 1 * Y,
                       n + 1 * Y,
-                      X,
+                      Z,
                       6 * Y,
                     ),
                       (l.strokeStyle = "rgba(0, 0, 0, 1)"),
@@ -12086,7 +12097,7 @@
           y = u.querySelector("button"),
           f = u.querySelector("canvas"),
           x = f.getContext("2d"),
-          w = -1;
+          v = -1;
         ((t.emotesWindow = {
           show: function () {
             (t.emotesWindow.init(), (c.style.display = "block"));
@@ -12095,7 +12106,7 @@
             ((c.style.display = "none"), l.Sound.playSound("click"));
           },
           buyEmote0: function (e) {
-            var i = (w = parseInt(
+            var i = (v = parseInt(
                 e.currentTarget.getAttribute("data-emote-id"),
               )),
               o = n.emotes[i];
@@ -12128,14 +12139,14 @@
               (u.style.display = ""));
           },
           buyEmote: function (e) {
-            (s.Network.send("buyEmote$" + w),
-              r.playerData.emotes.push(w),
-              (r.playerData.gold -= n.emotes[w].gold),
+            (s.Network.send("buyEmote$" + v),
+              r.playerData.emotes.push(v),
+              (r.playerData.gold -= n.emotes[v].gold),
               m.resourceBar.refresh(),
               t.emotesWindow.init(),
               h.unlocks2Show.push({
                 type: h.UnlockType.Emote,
-                emote: n.emotes[w],
+                emote: n.emotes[v],
               }),
               h.UI.showAchivement(),
               l.Sound.playSound("click"),
@@ -12685,11 +12696,11 @@
           y = document.getElementById("inputUserEmail"),
           f = document.getElementById("regSubmit"),
           x = document.getElementById("inputLegacyName"),
-          w = document.getElementById("inputLegacyPass"),
-          v = document.getElementById("inputLegacyNewName"),
-          S = document.getElementById("legacySubmit"),
-          b = document.getElementById("inputUserEmailRecover"),
-          _ = document.getElementById("recSubmit"),
+          v = document.getElementById("inputLegacyPass"),
+          w = document.getElementById("inputLegacyNewName"),
+          _ = document.getElementById("legacySubmit"),
+          S = document.getElementById("inputUserEmailRecover"),
+          b = document.getElementById("recSubmit"),
           C = document.getElementById("recoverTips"),
           I = document.getElementById("recoverIsLegacy"),
           M = document.getElementById("switchLogin"),
@@ -12755,7 +12766,7 @@
               M.classList.remove("labelButtonStandardTabActivated"),
               k.classList.add("labelButtonStandardTab"),
               k.classList.remove("labelButtonStandardTabActivated"),
-              S.classList.remove("disabled"),
+              _.classList.remove("disabled"),
               (N.innerText = ""));
           },
           showRecover: function () {
@@ -12778,10 +12789,10 @@
             ((h.style.display = "none"), l.homeScreen.render());
           },
           commitLegacyLogin: function () {
-            if (!S.classList.contains("disabled")) {
+            if (!_.classList.contains("disabled")) {
               var e = x.value,
-                t = w.value,
-                i = v.value;
+                t = v.value,
+                i = w.value;
               if (e.length <= 0)
                 return (
                   (0, r.floatTip)(
@@ -12798,10 +12809,10 @@
                   ),
                   null
                 );
-              (S.classList.add("disabled"), (N.innerText = ""));
+              (_.classList.add("disabled"), (N.innerText = ""));
               for (var a = 0; a < 36; a++) {
                 var n = document.createElement("span");
-                ((n.innerText = "."), N.appendChild(n), D());
+                ((n.innerText = "."), N.appendChild(n), B());
               }
               return (
                 o.Network.send("legacyLogin$" + e + "$" + t + "$" + i),
@@ -12858,25 +12869,25 @@
             if (
               !C.innerText.includes(s.lang.get("account.recover.processing"))
             ) {
-              var e = b.value,
+              var e = S.value,
                 t = I.checked;
               return (0, a.validateMail)(e)
                 ? (n.api.recoverAccount(e, t),
                   (C.innerText = s.lang.get("account.recover.processing")),
-                  B(),
+                  D(),
                   null)
                 : ((C.innerText = s.lang.get("account.recover.email.invalid")),
                   null);
             }
           },
         };
-        var B = function () {
+        var D = function () {
           if (C.innerText.includes(s.lang.get("account.recover.processing"))) {
             var e = (C.innerText.match(/\./g) || []).length / 2;
             e = (e + 1) % 4;
             for (var t = "", i = 0; i < e; i++) t += ".";
             ((C.innerText = t + s.lang.get("account.recover.processing") + t),
-              setTimeout(B, 200));
+              setTimeout(D, 200));
           }
         };
         ((d.onkeydown = m.onkeydown =
@@ -12884,9 +12895,9 @@
             13 === e.keyCode && t.loginScreen.commitLogin();
           }),
           (x.onsubmit = t.loginScreen.commitLegacyLogin),
-          (w.onsubmit = t.loginScreen.commitLegacyLogin),
           (v.onsubmit = t.loginScreen.commitLegacyLogin),
-          (S.onclick = t.loginScreen.commitLegacyLogin),
+          (w.onsubmit = t.loginScreen.commitLegacyLogin),
+          (_.onclick = t.loginScreen.commitLegacyLogin),
           (d.onsubmit = t.loginScreen.commitLogin),
           (m.onsubmit = t.loginScreen.commitLogin),
           (c.onclick = t.loginScreen.commitLogin),
@@ -12894,15 +12905,15 @@
           (p.onsubmit = t.loginScreen.commitReg),
           (y.onsubmit = t.loginScreen.commitReg),
           (f.onclick = t.loginScreen.commitReg),
-          (b.onsubmit = t.loginScreen.commitRecover),
-          (_.onclick = t.loginScreen.commitRecover),
+          (S.onsubmit = t.loginScreen.commitRecover),
+          (b.onclick = t.loginScreen.commitRecover),
           (M.onclick = t.loginScreen.showLogin),
           (T.onclick = t.loginScreen.showReg),
           (E.onclick = t.loginScreen.showLegacy),
           (k.onclick = t.loginScreen.showRecover),
           (document.getElementById("loginCloseBtn").onclick =
             t.loginScreen.hide));
-        var D = function () {
+        var B = function () {
           var e = N.childNodes;
           if (!(e.length < 5 || null === N.offsetParent)) {
             for (var t = Date.now(), i = 0; i < e.length; i++)
@@ -12910,7 +12921,7 @@
                 0.5 * Math.sin(0.004 * -t + 0.33 * i) + 0.5,
                 2,
               ).toString();
-            setTimeout(D, 100);
+            setTimeout(B, 100);
           }
         };
       },
@@ -13365,23 +13376,23 @@
               var y = h.bounceSpeed / (h.bounceSpeed + 0.25),
                 f = e.x - r.x,
                 x = e.y - r.y;
-              (0 === (w = Math.sqrt(f * f + x * x)) && (w = 0.001),
+              (0 === (v = Math.sqrt(f * f + x * x)) && (v = 0.001),
                 0 ===
-                  (v = Math.sqrt(
+                  (w = Math.sqrt(
                     Math.pow(e.x - e.x0, 2) + Math.pow(e.y - e.y0, 2),
-                  )) && (v = 0.001),
-                (d = (f / w) * y + ((e.x - e.x0) / v) * (1 - y)),
-                (m = (x / w) * y + ((e.y - e.y0) / v) * (1 - y)),
+                  )) && (w = 0.001),
+                (d = (f / v) * y + ((e.x - e.x0) / w) * (1 - y)),
+                (m = (x / v) * y + ((e.y - e.y0) / w) * (1 - y)),
                 (c = h.bouncePower || 0),
                 (g = 1.5 * h.bounceSpeed));
             }
             if (l)
               (0 ===
-                (v = Math.sqrt(
+                (w = Math.sqrt(
                   Math.pow(e.x - e.x0, 2) + Math.pow(e.y - e.y0, 2),
-                )) && (v = 0.001),
-                (d = (e.x - e.x0) / v),
-                (m = (e.y - e.y0) / v),
+                )) && (w = 0.001),
+                (d = (e.x - e.x0) / w),
+                (m = (e.y - e.y0) / w),
                 (c = o.weapons[2].bouncePower || 0),
                 (g = 1.5 * (o.weapons[2].bounceSpeed || 0)));
             else if (t && t.weapon.aoe)
@@ -13416,16 +13427,16 @@
                   (u = "gun_impact"),
                   (p = 0.55));
               else if (t && !t.weapon.aoe && void 0 !== t.weapon.bounceSpeed) {
-                var w, v;
+                var v, w;
                 y = t.weapon.bounceSpeed / (t.weapon.bounceSpeed + 0.25);
-                (0 === (w = Math.sqrt(t.vecX * t.vecX + t.vecY * t.vecY)) &&
-                  (w = 0.001),
+                (0 === (v = Math.sqrt(t.vecX * t.vecX + t.vecY * t.vecY)) &&
+                  (v = 0.001),
                   0 ===
-                    (v = Math.sqrt(
+                    (w = Math.sqrt(
                       Math.pow(e.x - e.x0, 2) + Math.pow(e.y - e.y0, 2),
-                    )) && (v = 0.001),
-                  (d = (t.vecX / w) * y + ((e.x - e.x0) / v) * (1 - y)),
-                  (m = (t.vecY / w) * y + ((e.y - e.y0) / v) * (1 - y)),
+                    )) && (w = 0.001),
+                  (d = (t.vecX / v) * y + ((e.x - e.x0) / w) * (1 - y)),
+                  (m = (t.vecY / v) * y + ((e.y - e.y0) / w) * (1 - y)),
                   (c = t.weapon.bouncePower || 0),
                   (g = 1.5 * t.weapon.bounceSpeed));
               } else
@@ -13452,10 +13463,10 @@
             0 === d &&
               0 === m &&
               ((d = 0.01), (m = 0.01), (c = 0.01), (g = 0.02));
-            var S = Math.sqrt(d * d + m * m);
+            var _ = Math.sqrt(d * d + m * m);
             return {
-              x: (d *= g / S),
-              y: (m *= g / S),
+              x: (d *= g / _),
+              y: (m *= g / _),
               z: c,
               sound: u,
               volume: p,
@@ -13937,8 +13948,8 @@
                   if (y.isAlive) {
                     var f = 1 !== y.team,
                       x = f ? r.imgCoords.light_red : r.imgCoords.light_white,
-                      w = (i * y.cx) / t.map.x,
-                      v = (s * y.cy) / t.map.y;
+                      v = (i * y.cx) / t.map.x,
+                      w = (s * y.cy) / t.map.y;
                     ((c.globalAlpha = 0.9),
                       (c.fillStyle = f ? "#FF0000" : "#FFFFFF"),
                       c.drawImage(
@@ -13947,59 +13958,59 @@
                         x.y,
                         x.w,
                         x.h,
-                        w - 6 * h,
                         v - 6 * h,
+                        w - 6 * h,
                         12 * h,
                         12 * h,
                       ),
-                      c.fillRect(w - 1.5 * h, v - 1.5 * h, 3 * h, 3 * h));
+                      c.fillRect(v - 1.5 * h, w - 1.5 * h, 3 * h, 3 * h));
                   }
                 }
                 c.globalAlpha =
                   1 -
                   0.7 *
                     (Math.cos(this._game.ticksCounter / 100) / Math.PI + 0.5);
-                for (var S = 0, b = t.players; S < b.length; S++) {
-                  var _ = b[S],
+                for (var _ = 0, S = t.players; _ < S.length; _++) {
+                  var b = S[_],
                     C = -1;
                   if (t.type.zombies)
                     for (var I = 0, M = t.interface_.top3; I < M.length; I++) {
                       var T = M[I];
-                      T.name === _.name && (C = T.rank);
+                      T.name === b.name && (C = T.rank);
                     }
                   if (
-                    !_.dieAt &&
+                    !b.dieAt &&
                     (!t.playingPlayer ||
-                      _ === t.playingPlayer ||
+                      b === t.playingPlayer ||
                       C > 0 ||
-                      (_.team === t.playingPlayer.team && 0 !== _.team) ||
+                      (b.team === t.playingPlayer.team && 0 !== b.team) ||
                       t.showEnemiesOnMinimapUntil >= t.ticksCounter ||
-                      (t.playingPlayer.isHumanZombie && _.isBoss))
+                      (t.playingPlayer.isHumanZombie && b.isBoss))
                   ) {
                     x = void 0;
-                    var E = _.x0 + e * (_.x - _.x0),
-                      k = _.y0 + e * (_.y - _.y0),
+                    var E = b.x0 + e * (b.x - b.x0),
+                      k = b.y0 + e * (b.y - b.y0),
                       L = (i * E) / t.map.x,
                       A = (s * k) / t.map.y,
                       F = r.imgCoords.crownYellow,
                       P = r.imgCoords.crosshairRed;
                     if (
-                      _ !== t.playingPlayer &&
+                      b !== t.playingPlayer &&
                       t.showEnemiesOnMinimapUntil > t.ticksCounter + 1e3
                     )
                       return;
-                    (_ instanceof l.Zombie
+                    (b instanceof l.Zombie
                       ? ((c.fillStyle = "#FFFA7D"),
                         (x = r.imgCoords.light_yellow))
-                      : _ === t.playingPlayer
+                      : b === t.playingPlayer
                         ? ((c.fillStyle = "#00FF06"),
                           (x = r.imgCoords.light_green),
                           (F = r.imgCoords.crownGreen),
                           (P = r.imgCoords.crosshairGreen))
                         : (t.playingPlayer &&
-                              _.team === t.playingPlayer.team &&
-                              0 !== _.team) ||
-                            (!t.playingPlayer && !_.isHumanZombie)
+                              b.team === t.playingPlayer.team &&
+                              0 !== b.team) ||
+                            (!t.playingPlayer && !b.isHumanZombie)
                           ? ((c.fillStyle = "#FFFFFF"),
                             (x = r.imgCoords.light_white),
                             (F = r.imgCoords.crownWhite),
@@ -14008,8 +14019,8 @@
                             (x = r.imgCoords.light_red),
                             (F = r.imgCoords.crownRed),
                             (P = r.imgCoords.crosshairRed)),
-                      _.weapon &&
-                      _.weapon.isSniper &&
+                      b.weapon &&
+                      b.weapon.isSniper &&
                       t.showEnemiesOnMinimapUntil >= t.ticksCounter
                         ? c.drawImage(
                             a.imgs.miscSheet,
@@ -14063,12 +14074,12 @@
                 if (((c.globalAlpha = 1), t.type.flag))
                   for (var N = 0; N < 2; N++) {
                     x = 0 === N ? r.imgCoords.redFlag : r.imgCoords.blueFlag;
-                    var B = 0 === N ? t.redFlag : t.blueFlag;
-                    if (B) {
-                      ((E = B.currentX), (k = B.currentY));
-                      if (B.carriedBy)
-                        ((E = (_ = B.carriedBy).x0 + e * (_.x - _.x0)),
-                          (k = _.y0 + e * (_.y - _.y0)));
+                    var D = 0 === N ? t.redFlag : t.blueFlag;
+                    if (D) {
+                      ((E = D.currentX), (k = D.currentY));
+                      if (D.carriedBy)
+                        ((E = (b = D.carriedBy).x0 + e * (b.x - b.x0)),
+                          (k = b.y0 + e * (b.y - b.y0)));
                       ((L = (i * E) / t.map.x), (A = (s * k) / t.map.y));
                       c.drawImage(
                         a.imgs.miscSheet,
@@ -18956,16 +18967,16 @@
           y = i(6214),
           f = i(4055),
           x = 0,
-          w = 0,
           v = 0,
-          S = (function () {
+          w = 0,
+          _ = (function () {
             function e() {}
             return (
               (e.show = function () {
                 if (s.playerData) {
                   (x || (x = s.playerData ? s.playerData.skin.id : 0),
-                    v || (v = x),
-                    (w = 0));
+                    w || (w = x),
+                    (v = 0));
                   var e = this.get();
                   (this.tplHeroList(), (e.style.display = "block"));
                 }
@@ -19025,20 +19036,20 @@
                   (h.className = "bg"),
                   t.appendChild(h),
                   document.body.appendChild(t),
-                  (v = s.playerData ? s.playerData.skin.id : 0),
+                  (w = s.playerData ? s.playerData.skin.id : 0),
                   t
                 );
               }),
               (e.upgradeHero = function (e) {
                 var t = document.getElementById("upgradeHero");
                 (t || (t = this._createUpgrade()),
-                  (w = e),
+                  (v = e),
                   this.refreshUpgrade(),
                   (t.style.display = "block"));
               }),
               (e.refreshUpgrade = function () {
                 var e = this,
-                  t = w,
+                  t = v,
                   i = document.getElementById("upgradeHero");
                 if (i) {
                   var a = i.querySelector(".content");
@@ -19185,7 +19196,7 @@
                               e.clickHeroSelect(e, t, s);
                             }),
                             i.appendChild(s),
-                            v === t.id && s.click());
+                            w === t.id && s.click());
                         },
                         m = this,
                         c = 0,
@@ -19335,7 +19346,7 @@
               }),
               (e.clickHeroSelect = function (e, t, i) {
                 (m.Sound.playSound("click"),
-                  (v = t.id),
+                  (w = t.id),
                   e.prevSelect &&
                     (e.prevSelect.className = e.prevSelect.className.replace(
                       " click",
@@ -19398,7 +19409,7 @@
               e
             );
           })();
-        t.Skin_ = S;
+        t.Skin_ = _;
       },
       5764: (e, t, i) => {
         "use strict";
@@ -19455,10 +19466,10 @@
           y = i(4055),
           f = i(1688),
           x = i(6894),
-          w = i(1893),
-          v = i(9773),
-          S = "playerProfileScreen",
-          b = function (e) {
+          v = i(1893),
+          w = i(9773),
+          _ = "playerProfileScreen",
+          S = function (e) {
             if (!e.online)
               return (function (e) {
                 var t = parseInt(e || "");
@@ -19512,7 +19523,7 @@
         t.playerProfileScreen = {
           renderPlayerMeta_: function (e, i) {
             var n = !(i.pid !== s.playerData.db_id);
-            i.color in v.nameColors || (i.color = 200);
+            i.color in w.nameColors || (i.color = 200);
             var o = l.Dom.createElement(
               "div",
               e,
@@ -19694,24 +19705,24 @@
                 spawnTime: "<span class='highlightedNum'>" + u + "</span>",
               }),
             );
-            var w = b(i),
-              S =
+            var v = S(i),
+              _ =
                 p.lang.get("profile.last_online.label", {
                   lastOnline: i.online
-                    ? w
-                    : "<span class='highlightedNum'>" + w + "</span>",
+                    ? v
+                    : "<span class='highlightedNum'>" + v + "</span>",
                 }) ||
-                "Last online: <span class='highlightedNum'>" + w + "</span>";
-            (l.Dom.createElement("div", e, void 0, "largeHalf", S),
+                "Last online: <span class='highlightedNum'>" + v + "</span>";
+            (l.Dom.createElement("div", e, void 0, "largeHalf", _),
               n &&
                 e
                   .querySelector(".changeNick")
                   .addEventListener("click", function () {
                     f.changeNick.open();
                   }));
-            var _ = e.querySelector(".playerClanName");
-            (_ &&
-              _.addEventListener("click", function () {
+            var b = e.querySelector(".playerClanName");
+            (b &&
+              b.addEventListener("click", function () {
                 (x.clanMain.show(i.clanName), t.playerProfileScreen.hide());
               }),
             i.isLegacy) &&
@@ -19861,7 +19872,7 @@
               t.playerProfileScreen.renderPlayerDescription_(l, o),
               t.playerProfileScreen.renderOperationsButtons_(l, o),
               n.appendChild(l),
-              (0, w.showPopup)(S, {
+              (0, v.showPopup)(_, {
                 theme: "light",
                 content: n,
                 onClose: function () {
@@ -19882,7 +19893,7 @@
               );
           },
           hide: function () {
-            (0, w.hidePopup)(S);
+            (0, v.hidePopup)(_);
           },
         };
         t._refreshFriendStatus = function (e, t, i, a) {
@@ -22601,11 +22612,11 @@
           y = g.querySelector("h2"),
           f = g.querySelector(".gameInfo, .reward"),
           x = g.querySelector(".gameInfo .score"),
-          w = g.querySelector(".gameInfo .score .value"),
-          v = g.querySelector(".gameInfo .souls"),
-          S = g.querySelector(".gameInfo .souls .value"),
-          b = g.querySelector(".gameInfo .kills .value"),
-          _ = g.querySelector(".gameInfo .deaths .value"),
+          v = g.querySelector(".gameInfo .score .value"),
+          w = g.querySelector(".gameInfo .souls"),
+          _ = g.querySelector(".gameInfo .souls .value"),
+          S = g.querySelector(".gameInfo .kills .value"),
+          b = g.querySelector(".gameInfo .deaths .value"),
           C = g.querySelector(".gameInfo .eloDM"),
           I = g.querySelector(".gameInfo .eloDM .value"),
           M = g.querySelector(".levelInfo .current"),
@@ -22617,7 +22628,7 @@
           F = g.querySelector(".chest.reward"),
           P = F.querySelector(".name"),
           N = F.querySelector("img"),
-          B = u.querySelectorAll(".indicator");
+          D = u.querySelectorAll(".indicator");
         ((g.querySelector(".F-Button.save").onclick = function () {
           var e = new Blob(
               [
@@ -22646,7 +22657,7 @@
             show: function (e) {
               if (((g.style.display = ""), d.root.game.type.lives))
                 ((x.style.display = "none"),
-                  (v.style.display = "none"),
+                  (w.style.display = "none"),
                   (F.style.display = "none"),
                   (f.style.display = "none"),
                   (y.style.display = "none"),
@@ -22667,13 +22678,13 @@
                     : (p.innerHTML = c.lang.get("result.desc.noEnd")),
                   d.root.game.type.souls
                     ? ((x.style.display = "none"),
-                      (v.style.display = ""),
-                      (S.innerHTML = e.souls))
+                      (w.style.display = ""),
+                      (_.innerHTML = e.souls))
                     : ((x.style.display = ""),
-                      (v.style.display = "none"),
-                      (w.innerHTML = e.elo)),
-                  (b.innerHTML = e.kills),
-                  (_.innerHTML = e.deaths),
+                      (w.style.display = "none"),
+                      (v.innerHTML = e.elo)),
+                  (S.innerHTML = e.kills),
+                  (b.innerHTML = e.deaths),
                   d.root.game.type.deathmatchElo && !isNaN(e.eloDMChange))
                 ) {
                   var i = Math.round(10 * e.eloDMChange) / 10;
@@ -22700,8 +22711,8 @@
                   (0, n.getTotalXPRequiredForLvl)(o.playerData.lvl),
                 r = (0, n.getXPRequiredForLvl)(o.playerData.lvl + 1);
               ((E.innerHTML = e.xpGained),
-                (B[0].style.width = Math.floor((100 * a) / r) + "%"),
-                (B[1].style.width =
+                (D[0].style.width = Math.floor((100 * a) / r) + "%"),
+                (D[1].style.width =
                   Math.floor((100 * (a - e.xpGained)) / r) + "%"),
                 (t.result.data = e),
                 e.exit ? (L.style.display = "none") : (L.style.display = ""));
@@ -22767,10 +22778,10 @@
                   d.poundSmokeSize))
               ) {
                 e.createPoundSmoke(this.x, this.y, d.poundSmokeSize, 10);
-                var w = Date.now();
-                ((e.rumbleUntil = w + 500),
+                var v = Date.now();
+                ((e.rumbleUntil = v + 500),
                   (e.rumblePower = 0.05 * d.poundSmokeSize),
-                  (e.rumbleStart = w));
+                  (e.rumbleStart = v));
               }
               (0 === g &&
                 d.lastShotSound &&
@@ -22780,12 +22791,12 @@
                 (this.vecY = n),
                 (this.stepVecX = this.vecX),
                 (this.stepVecY = this.vecY));
-              var v =
+              var w =
                 Math.sqrt(this.vecX * this.vecX + this.vecY * this.vecY) /
                 d.projectileSpeed;
               if (
-                ((this.vecX /= v),
-                (this.vecY /= v),
+                ((this.vecX /= w),
+                (this.vecY /= w),
                 (this.dmg = d ? d.dmg : 0),
                 (this.weapon = d),
                 (this.aoe = x || d.aoe),
@@ -22927,15 +22938,15 @@
                   this.weapon === o.weapons[8])
                 ) {
                   for (
-                    var S = this.x + 5.5 * this.drawLenX,
-                      b = this.y + 5.5 * this.drawLenY,
-                      _ = 0;
-                    _ < 5;
-                    _++
+                    var _ = this.x + 5.5 * this.drawLenX,
+                      S = this.y + 5.5 * this.drawLenY,
+                      b = 0;
+                    b < 5;
+                    b++
                   )
                     new f.Sprite(this.game, {
-                      x: S + 0.3 * Math.random() - 0.15,
-                      y: b - this.game.SHOT_HEIGHT + 0.3 * Math.random() - 0.15,
+                      x: _ + 0.3 * Math.random() - 0.15,
+                      y: S - this.game.SHOT_HEIGHT + 0.3 * Math.random() - 0.15,
                       img: m.imgCoords.dust1,
                       scaleFunction: function (e) {
                         return this.r1 - 0.01 * e;
@@ -22947,7 +22958,7 @@
                       age: 20 * (2.7 + Math.random()),
                       r2: 2.25 * this.drawLenX,
                       r3: 2.25 * this.drawLenY,
-                      r4: _ / 5,
+                      r4: b / 5,
                       xFunction: function (e) {
                         return (
                           5 *
@@ -22965,10 +22976,10 @@
                         );
                       },
                     });
-                  for (_ = 1; _ < 3; _++)
+                  for (b = 1; b < 3; b++)
                     new f.Sprite(this.game, {
-                      x: S + 0.3 * Math.random() - 0.15,
-                      y: b - this.game.SHOT_HEIGHT + 0.3 * Math.random() - 0.15,
+                      x: _ + 0.3 * Math.random() - 0.15,
+                      y: S - this.game.SHOT_HEIGHT + 0.3 * Math.random() - 0.15,
                       img: m.imgCoords.dust1,
                       scaleFunction: function (e) {
                         return this.r1 - 0.01 * e;
@@ -22980,7 +22991,7 @@
                       age: 20 * (2.7 + Math.random()),
                       r2: 2.25 * -this.drawLenY,
                       r3: 2.25 * this.drawLenX,
-                      r4: _ / 5,
+                      r4: b / 5,
                       xFunction: function (e) {
                         return (
                           3 *
@@ -22998,10 +23009,10 @@
                         );
                       },
                     });
-                  for (_ = 1; _ < 3; _++)
+                  for (b = 1; b < 3; b++)
                     new f.Sprite(this.game, {
-                      x: S + 0.3 * Math.random() - 0.15,
-                      y: b - this.game.SHOT_HEIGHT + 0.3 * Math.random() - 0.15,
+                      x: _ + 0.3 * Math.random() - 0.15,
+                      y: S - this.game.SHOT_HEIGHT + 0.3 * Math.random() - 0.15,
                       img: m.imgCoords.dust2,
                       scaleFunction: function (e) {
                         return this.r1 - 0.01 * e;
@@ -23013,7 +23024,7 @@
                       age: 20 * (2.7 + Math.random()),
                       r2: 2.25 * this.drawLenY,
                       r3: 2.25 * -this.drawLenX,
-                      r4: _ / 5,
+                      r4: b / 5,
                       xFunction: function (e) {
                         return (
                           3 *
@@ -23032,8 +23043,8 @@
                       },
                     });
                   new f.Sprite(this.game, {
-                    x: S,
-                    y: b - this.game.SHOT_HEIGHT,
+                    x: _,
+                    y: S - this.game.SHOT_HEIGHT,
                     img: m.imgCoords.light_yellow,
                     scaleFunction: function (e) {
                       return 5;
@@ -23042,10 +23053,10 @@
                   });
                 }
                 if (this.weapon.isRocket) {
-                  for (S = this.x, b = this.y, _ = 0; _ < 5; _++)
+                  for (_ = this.x, S = this.y, b = 0; b < 5; b++)
                     new f.Sprite(this.game, {
-                      x: S + 0.3 * Math.random() - 0.15,
-                      y: b - this.game.SHOT_HEIGHT + 0.3 * Math.random() - 0.15,
+                      x: _ + 0.3 * Math.random() - 0.15,
+                      y: S - this.game.SHOT_HEIGHT + 0.3 * Math.random() - 0.15,
                       img: m.imgCoords.dust1,
                       scaleFunction: function (e) {
                         return this.r1 - 0.01 * e;
@@ -23057,7 +23068,7 @@
                       age: 20 * (2.7 + Math.random()),
                       r2: 4.25 * this.drawLenX,
                       r3: 4.25 * this.drawLenY,
-                      r4: _ / 5,
+                      r4: b / 5,
                       xFunction: function (e) {
                         return (
                           2 *
@@ -23076,11 +23087,11 @@
                       },
                     });
                   if (!this.weapon.noRocketEffects)
-                    for (_ = 1; _ < 3; _++)
+                    for (b = 1; b < 3; b++)
                       new f.Sprite(this.game, {
-                        x: S + 0.3 * Math.random() - 0.15,
+                        x: _ + 0.3 * Math.random() - 0.15,
                         y:
-                          b -
+                          S -
                           this.game.SHOT_HEIGHT +
                           0.3 * Math.random() -
                           0.15,
@@ -23095,7 +23106,7 @@
                         age: 20 * (2.7 + Math.random()),
                         r2: 8.25 * -this.drawLenY,
                         r3: 8.25 * this.drawLenX,
-                        r4: _ / 5,
+                        r4: b / 5,
                         xFunction: function (e) {
                           return (
                             2 *
@@ -23114,11 +23125,11 @@
                         },
                       });
                   if (!this.weapon.noRocketEffects)
-                    for (_ = 1; _ < 3; _++)
+                    for (b = 1; b < 3; b++)
                       new f.Sprite(this.game, {
-                        x: S + 0.3 * Math.random() - 0.15,
+                        x: _ + 0.3 * Math.random() - 0.15,
                         y:
-                          b -
+                          S -
                           this.game.SHOT_HEIGHT +
                           0.3 * Math.random() -
                           0.15,
@@ -23133,7 +23144,7 @@
                         age: 20 * (2.7 + Math.random()),
                         r2: 8.25 * this.drawLenY,
                         r3: 8.25 * -this.drawLenX,
-                        r4: _ / 5,
+                        r4: b / 5,
                         xFunction: function (e) {
                           return (
                             2 *
@@ -23152,7 +23163,7 @@
                         },
                       });
                   if (!this.weapon.noRocketEffects)
-                    for (_ = 1; _ < 6; _++)
+                    for (b = 1; b < 6; b++)
                       new f.Sprite(this.game, {
                         x:
                           this.x -
@@ -23176,7 +23187,7 @@
                         age: 20 * (2.7 + Math.random()),
                         r2: 8.25 * -this.drawLenX,
                         r3: 8.25 * -this.drawLenY,
-                        r4: _ / 8,
+                        r4: b / 8,
                         xFunction: function (e) {
                           return (
                             2 *
@@ -23195,8 +23206,8 @@
                         },
                       });
                   new f.Sprite(this.game, {
-                    x: S,
-                    y: b - this.game.SHOT_HEIGHT,
+                    x: _,
+                    y: S - this.game.SHOT_HEIGHT,
                     img: m.imgCoords[
                       this.weapon.spawnLight
                         ? this.weapon.spawnLight
@@ -23707,8 +23718,8 @@
                     g = s + h,
                     u = r + l,
                     x = s - h,
-                    w = r - l,
-                    v = s - h;
+                    v = r - l,
+                    w = s - h;
                   if (this.game.getFieldPath(Math.floor(c), Math.floor(g)) > 5);
                   else if (
                     this.game.getFieldPath(Math.floor(u), Math.floor(x)) > 5
@@ -23716,20 +23727,20 @@
                   else {
                     if (
                       !(
-                        this.game.getFieldPath(Math.floor(w), Math.floor(v)) > 5
+                        this.game.getFieldPath(Math.floor(v), Math.floor(w)) > 5
                       )
                     )
                       return;
                   }
-                  var S = 50 * ((0 + r - l) / 2 - r),
-                    b = 50 * ((0 + s - h) / 2 - s);
+                  var _ = 50 * ((0 + r - l) / 2 - r),
+                    S = 50 * ((0 + s - h) / 2 - s);
                   if (
                     ((l = 50 * (0 - r)),
                     (h = 50 * (0 - s)),
                     this.weapon.normalProjectile)
                   ) {
                     for (
-                      var _ = b > S ? 1 : 0, C = S > b ? 1 : 0, I = 0;
+                      var b = S > _ ? 1 : 0, C = _ > S ? 1 : 0, I = 0;
                       I < 9;
                       I++
                     )
@@ -23742,8 +23753,8 @@
                         },
                         age: 10 + 30 * Math.random(),
                         r1: 0.6 * Math.random() + 0.7,
-                        r2: 0.6 * S + 0.8 * Math.random() - 0.4,
-                        r3: 0.6 * b + 0.8 * Math.random() - 0.4,
+                        r2: 0.6 * _ + 0.8 * Math.random() - 0.4,
+                        r3: 0.6 * S + 0.8 * Math.random() - 0.4,
                         r4: 1 * Math.random() + 0.5,
                         zFunction: function (e) {
                           return (
@@ -23780,9 +23791,9 @@
                         age: 20 + 10 * Math.random(),
                         r1: 0.6 * Math.random() + 0.7,
                         r2:
-                          (0.6 * S + 0.4 * Math.random() - 0.2) * ((M + 1) / 3),
+                          (0.6 * _ + 0.4 * Math.random() - 0.2) * ((M + 1) / 3),
                         r3:
-                          (0.6 * b + 0.4 * Math.random() - 0.2) * ((M + 1) / 3),
+                          (0.6 * S + 0.4 * Math.random() - 0.2) * ((M + 1) / 3),
                         r4: 0.2 * Math.random() + 0.7,
                         xFunction: function (e) {
                           return (-5 / (0.9 * e + 2.5) + 2) * this.r2 * 0.5;
@@ -23807,7 +23818,7 @@
                           return 0.2 * Math.max(0, 1 - e / this.ticksToLive);
                         },
                         age: 20 + 10 * Math.random(),
-                        r1: _ * Math.sin(T) * (0.8 * Math.random() + 0.6),
+                        r1: b * Math.sin(T) * (0.8 * Math.random() + 0.6),
                         r2: C * Math.sin(T) * (0.8 * Math.random() + 0.6),
                         r3: 1 * Math.cos(T) * (0.8 * Math.random() + 0.6),
                         r4: 0.2 * Math.random() + 0.5,
@@ -23950,9 +23961,9 @@
                         f = 0.12 * Math.sin(y * e * 1.5);
                       ((l += (p * f) / y), (d += (u * f) / y));
                       var x = m.imgCoords.fire5,
-                        S = l - 0.7 * this.drawLenX,
-                        b = d - 0.7 * this.drawLenY,
-                        _ =
+                        _ = l - 0.7 * this.drawLenX,
+                        S = d - 0.7 * this.drawLenY,
+                        b =
                           0.9 *
                           this.game.SCALE_FACTOR *
                           (0.6 * Math.random() + 0.6);
@@ -23963,18 +23974,18 @@
                           x.y,
                           x.w,
                           x.h,
-                          (S - this.game.cameraX) * this.game.FIELD_SIZE -
-                            (x.w / 2) * _,
-                          (b - this.game.cameraY) * this.game.FIELD_SIZE -
-                            (x.h / 2) * _,
-                          x.w * _,
-                          x.h * _,
+                          (_ - this.game.cameraX) * this.game.FIELD_SIZE -
+                            (x.w / 2) * b,
+                          (S - this.game.cameraY) * this.game.FIELD_SIZE -
+                            (x.h / 2) * b,
+                          x.w * b,
+                          x.h * b,
                         ),
                         (s.globalAlpha = 1),
                         (x = m.imgCoords.fire4),
-                        (S = l - 1.05 * this.drawLenX),
-                        (b = d - 1.05 * this.drawLenY),
-                        (_ =
+                        (_ = l - 1.05 * this.drawLenX),
+                        (S = d - 1.05 * this.drawLenY),
+                        (b =
                           0.9 *
                           this.game.SCALE_FACTOR *
                           (0.6 * Math.random() + 0.6)),
@@ -23985,12 +23996,12 @@
                           x.y,
                           x.w,
                           x.h,
-                          (S - this.game.cameraX) * this.game.FIELD_SIZE -
-                            (x.w / 2) * _,
-                          (b - this.game.cameraY) * this.game.FIELD_SIZE -
-                            (x.h / 2) * _,
-                          x.w * _,
-                          x.h * _,
+                          (_ - this.game.cameraX) * this.game.FIELD_SIZE -
+                            (x.w / 2) * b,
+                          (S - this.game.cameraY) * this.game.FIELD_SIZE -
+                            (x.h / 2) * b,
+                          x.w * b,
+                          x.h * b,
                         ),
                         (s.globalAlpha = 1));
                     }
@@ -23998,8 +24009,8 @@
                       var C = m.imgCoords[this.weapon.light],
                         I =
                           this.game.FIELD_SIZE *
-                          (this.game, 7.5 + v(this.game, 0, 1));
-                      ((s.globalAlpha = 0.08 + w(this.game, 0, 0.04)),
+                          (this.game, 7.5 + w(this.game, 0, 1));
+                      ((s.globalAlpha = 0.08 + v(this.game, 0, 0.04)),
                         s.drawImage(
                           a.imgs.miscSheet,
                           C.x,
@@ -24015,8 +24026,8 @@
                         ),
                         (s.globalAlpha = 1),
                         (C = m.imgCoords.light_white),
-                        (I = this.game.FIELD_SIZE * (7.5 + w(this.game, 0, 1))),
-                        (s.globalAlpha = 0.08 + v(this.game, 0, 0.04)),
+                        (I = this.game.FIELD_SIZE * (7.5 + v(this.game, 0, 1))),
+                        (s.globalAlpha = 0.08 + w(this.game, 0, 0.04)),
                         s.drawImage(
                           a.imgs.miscSheet,
                           C.x,
@@ -24100,13 +24111,13 @@
               e
             );
           })();
-        function w(e, t, i, a) {
+        function v(e, t, i, a) {
           return (
             void 0 === a && (a = e ? e.ticksCounter : 0),
             t + (((93071 * a + 49297) % 233280) / 233280) * (i - t)
           );
         }
-        function v(e, t, i, a) {
+        function w(e, t, i, a) {
           return (
             void 0 === a && (a = e ? e.ticksCounter : 0),
             t + (((34873 * a + 49297) % 233280) / 233280) * (i - t)
@@ -24250,11 +24261,11 @@
           y = document.getElementById("clanMain"),
           f = document.getElementById("clanMainCreate"),
           x = document.getElementById("clanBG"),
-          w = document.getElementById("clanCreateBG"),
-          v = y.querySelector(".clanTag"),
-          S = y.querySelector(".clanName"),
-          b = y.querySelector(".elo"),
-          _ = y.querySelector(".membersCount"),
+          v = document.getElementById("clanCreateBG"),
+          w = y.querySelector(".clanTag"),
+          _ = y.querySelector(".clanName"),
+          S = y.querySelector(".elo"),
+          b = y.querySelector(".membersCount"),
           C = y.querySelector(".clanDescription"),
           I = document.getElementById("leaveButton"),
           M = document.getElementById("joinButton"),
@@ -24266,11 +24277,11 @@
           F = document.getElementById("clanMainContent"),
           P = document.getElementById("myClan"),
           N = document.getElementById("myClan_memberList"),
-          B = {},
-          D = "";
+          D = {},
+          B = "";
         ((t.clanMain = {
           show0: function () {
-            t.clanMain.show(D);
+            t.clanMain.show(B);
           },
           show: function (e) {
             n.playerData.clanTag || e
@@ -24279,16 +24290,16 @@
           },
           show1: function (e) {
             void 0 !== e &&
-              ((D = e.tag),
-              (w.style.display = "none"),
+              ((B = e.tag),
+              (v.style.display = "none"),
               (P.style.display = "none"),
               (G.style.display = "none"),
               (F.style.display = ""),
               (x.style.display = ""),
-              (v.innerText = e.tag),
-              (S.innerText = e.name),
-              (b.innerText = e.elo.toString()),
-              (_.innerText = e.countMembers.toString()),
+              (w.innerText = e.tag),
+              (_.innerText = e.name),
+              (S.innerText = e.elo.toString()),
+              (b.innerText = e.countMembers.toString()),
               (C.innerText = e.description),
               (T.style.visibility =
                 n.playerData.clanTag === e.tag &&
@@ -24296,7 +24307,7 @@
                   ? "visible"
                   : "hidden"),
               (I.style.display = n.playerData.clanTag == e.tag ? "" : "none"),
-              (M.style.display = n.playerData.clanTag || B[e.id] ? "none" : ""),
+              (M.style.display = n.playerData.clanTag || D[e.id] ? "none" : ""),
               (A.style.visibility =
                 n.playerData.clanTag === e.tag &&
                 n.playerData.clanRole >= a.AUTH_LEVEL.MOD
@@ -24304,7 +24315,7 @@
                   : "hidden"));
           },
           showMembers: function () {
-            s.Network.send("getMemberList$" + D);
+            s.Network.send("getMemberList$" + B);
           },
           showApps: function () {
             s.Network.send("getClanAppsOfPlayer");
@@ -24329,7 +24340,7 @@
                 ((c.innerText = o.role),
                 (c.className = "role"),
                 l.appendChild(c),
-                D === n.playerData.clanTag &&
+                B === n.playerData.clanTag &&
                   o.id !== n.playerData.db_id &&
                   n.playerData.clanRole >= o.roleNumber &&
                   n.playerData.clanRole >= a.AUTH_LEVEL.MOD)
@@ -24346,7 +24357,7 @@
                   s.appendChild(g));
               }
               if (
-                D === n.playerData.clanTag &&
+                B === n.playerData.clanTag &&
                 o.id !== n.playerData.db_id &&
                 n.playerData.clanRole >= o.roleNumber &&
                 o.roleNumber >= a.AUTH_LEVEL.MOD
@@ -24362,7 +24373,7 @@
                   s.appendChild(u));
               }
               if (
-                D === n.playerData.clanTag &&
+                B === n.playerData.clanTag &&
                 o.id !== n.playerData.db_id &&
                 n.playerData.clanRole > o.roleNumber &&
                 o.roleNumber < a.AUTH_LEVEL.ADMIN
@@ -24425,10 +24436,10 @@
             }
           },
           showCreate: function () {
-            w.style.display = "";
+            v.style.display = "";
           },
           hideCreate: function () {
-            w.style.display = "none";
+            v.style.display = "none";
           },
           close: function () {
             x.style.display = "none";
@@ -24505,7 +24516,7 @@
               (l.root.currentClan.name = z.value),
               (l.root.currentClan.description = Y.value),
               (C.innerText = Y.value),
-              (S.innerText = z.value),
+              (_.innerText = z.value),
               t.clanMain_mine.back());
           },
           leave: function () {
@@ -24521,7 +24532,7 @@
               (l.root.currentClan = null),
               (n.playerData.clanTag = ""),
               (n.playerData.clanRole = 0),
-              (w.style.display = "none"),
+              (v.style.display = "none"),
               (x.style.display = "none"),
               (document.getElementById("popUpMainDiv").style.display = "none"),
               u.homeScreen.render());
@@ -24592,6 +24603,7 @@
           friends_1 = __webpack_require__(7982),
           rankInGame_1 = __webpack_require__(1799),
           changeNick_1 = __webpack_require__(1688),
+          glRenderer_1 = __webpack_require__(7604),
           _tr = document.getElementById("canvas"),
           _socket = null,
           _connected = !1,
@@ -24964,12 +24976,15 @@
                     2e3,
                   ),
                     (0, viewHelpers_1.hidePopup)("account"));
-                else if (arr[0] === Protocol_2.NetworkCmd.ServerReqSS) {
-                  var img = _tr.toDataURL("image/jpeg", 0.25);
-                  exports.Network.send(
-                    Protocol_2.NetworkCmd.ClientSendsSS + "$" + img,
-                  );
-                } else if ("openTreasureChestDone" === arr[0]) {
+                else if (arr[0] === Protocol_2.NetworkCmd.ServerReqSS)
+                  (0, glRenderer_1.captureScreen)(function (e) {
+                    return exports.Network.send(
+                      Protocol_2.NetworkCmd.ClientSendsSS +
+                        "$" +
+                        e.toDataURL("image/jpeg", 0.25),
+                    );
+                  });
+                else if ("openTreasureChestDone" === arr[0]) {
                   config_1.playerData.chests = (0, functions_1.parseChests)(
                     arr[1],
                   );
@@ -25308,10 +25323,10 @@
           y = i(4055),
           f = i(4483),
           x = i(1893),
-          w = null,
-          v = -1,
-          S = [],
-          b = [];
+          v = null,
+          w = -1,
+          _ = [],
+          S = [];
         t.roomCreateScreen = {
           renderGameModeSwitcher_: function (e) {
             var i = document.createElement("div");
@@ -25329,7 +25344,7 @@
                 });
             }
             for (var l = 0, h = 0; h < a.length; h++)
-              if (a[h].value === (null == w ? void 0 : w.toString())) {
+              if (a[h].value === (null == v ? void 0 : v.toString())) {
                 l = h;
                 break;
               }
@@ -25345,9 +25360,9 @@
                 "lobby.views.create.mode_filter.tooltip",
               ),
               onSwitch: function (e) {
-                ((w = parseInt(String(e.value))),
+                ((v = parseInt(String(e.value))),
                   t.roomCreateScreen.listClear_(),
-                  localStorage.setItem("defaultCreateMode", w.toString()),
+                  localStorage.setItem("defaultCreateMode", v.toString()),
                   t.roomCreateScreen.refreshParamFields_(),
                   t.roomCreateScreen.refreshList_());
               },
@@ -25378,7 +25393,7 @@
           },
           refreshParamFields_: function () {
             for (
-              var e = w === n.MAP_TYPE.SURVIVAL,
+              var e = v === n.MAP_TYPE.SURVIVAL,
                 i = 0,
                 a = ["paramRowBots", "paramRowRoundTime"];
               i < a.length;
@@ -25423,12 +25438,12 @@
               t.roomCreateScreen.getNumBots());
           },
           getRoundTime: function () {
-            return w === n.MAP_TYPE.ZOMBIE_COOP ? "10" : "15";
+            return v === n.MAP_TYPE.ZOMBIE_COOP ? "10" : "15";
           },
           getNumBots: function () {
             var e = document.getElementById("inputNumBots"),
               t = e.parentNode.parentNode.querySelector("div.staticNum");
-            w === n.MAP_TYPE.ZOMBIE_COOP
+            v === n.MAP_TYPE.ZOMBIE_COOP
               ? ((e.parentNode.style.display = "none"),
                 (t.style.display = ""),
                 (e.value = "18"))
@@ -25478,7 +25493,7 @@
           isFreeMap: function () {
             for (var e = 0, t = a.CREATION_FREE_MAPS; e < t.length; e++) {
               var i = t[e];
-              if (v === i) return !0;
+              if (w === i) return !0;
             }
             return !1;
           },
@@ -25497,14 +25512,14 @@
               e.appendChild(i));
           },
           listInit_: function () {
-            b.length = 0;
-            for (var e = null, i = 0; i < S.length; i++) {
+            S.length = 0;
+            for (var e = null, i = 0; i < _.length; i++) {
               i % 3 == 0 &&
                 ((e = document.createElement("div")).className = "mapListRow");
               var a = document.createElement("div");
               a.className = "mapListCell";
-              var n = t.roomCreateScreen.listCreateOne_(a, S[i]);
-              (b.push(n),
+              var n = t.roomCreateScreen.listCreateOne_(a, _[i]);
+              (S.push(n),
                 e.appendChild(a),
                 i % 3 == 2 &&
                   (document
@@ -25514,11 +25529,11 @@
             }
             (null !== e &&
               document.getElementById("domTableMapListBody").appendChild(e),
-              S.length > 0 && t.roomCreateScreen.selectMap_(S[0].mapId, !0));
+              _.length > 0 && t.roomCreateScreen.selectMap_(_[0].mapId, !0));
           },
           listClear_: function () {
             ((document.getElementById("domTableMapListBody").innerHTML = ""),
-              (b.length = 0));
+              (S.length = 0));
           },
           listCreateOne_: function (e, i) {
             var a,
@@ -25603,27 +25618,27 @@
               document.getElementById("domLoadingIndicator").startAnimation(),
               (document.getElementById("mapListLoading").style.display =
                 "block"),
-              s.Network.send("req-map-list-4-create$" + w));
+              s.Network.send("req-map-list-4-create$" + v));
           },
           setNewMaps: function (e) {
-            ((S = e),
+            ((_ = e),
               (document.getElementById("domTableMapListBody").style.display =
                 "block"),
               (document.getElementById("mapListLoading").style.display =
                 "none"),
               document.getElementById("domLoadingIndicator").stopAnimation(),
-              S.forEach(function (e) {
-                e.mode = w;
+              _.forEach(function (e) {
+                e.mode = v;
               }),
               t.roomCreateScreen.listInit_());
           },
           selectMap_: function (e, i) {
-            if (i || e !== v) {
-              if (null !== v) {
-                var a = t.roomCreateScreen.getMapNodeById_(v);
+            if (i || e !== w) {
+              if (null !== w) {
+                var a = t.roomCreateScreen.getMapNodeById_(w);
                 a && a.setSelected(!1);
               }
-              v = e;
+              w = e;
               var n = t.roomCreateScreen.isFreeMap();
               ((document.getElementById("roomCreationPrice1").style.display = n
                 ? "none"
@@ -25636,7 +25651,7 @@
             }
           },
           getMapNodeById_: function (e) {
-            for (var t = 0, i = b; t < i.length; t++) {
+            for (var t = 0, i = S; t < i.length; t++) {
               var a = i[t];
               if (a.dataset.slayOneMapId == e.toString()) return a;
             }
@@ -25661,13 +25676,13 @@
           createGame_: function () {
             (s.Network.send(
               "create-game$" +
-                v +
+                w +
                 "$" +
                 document.getElementById("inputRoundTime").value +
                 "$" +
                 document.getElementById("inputNumBots").value +
                 "$" +
-                w +
+                v +
                 "$" +
                 (document.getElementById("checkBoxbPrivateGame").getSelected()
                   ? "1"
@@ -25681,7 +25696,7 @@
             var i = document.createElement("div");
             (e.appendChild(i), (i.className = "roomTabView roomCreateView"));
             var a = localStorage.getItem("defaultCreateMode");
-            a && a.length > 0 && (w = parseInt(a));
+            a && a.length > 0 && (v = parseInt(a));
             for (
               var n = [
                   [
@@ -25827,16 +25842,16 @@
                   p = i.lastIndexOf(" ", t - 1) + 1,
                   x = i.substring(p, t).toLowerCase();
                 if ("/" === x.charAt(0)) {
-                  for (var w = [], v = 0; v < n.emotes.length; v++)
-                    (0, o.arrayContains)(r.playerData.emotes, v) &&
-                      n.emotes[v].code.toLowerCase().substring(0, x.length) ===
+                  for (var v = [], w = 0; w < n.emotes.length; w++)
+                    (0, o.arrayContains)(r.playerData.emotes, w) &&
+                      n.emotes[w].code.toLowerCase().substring(0, x.length) ===
                         x &&
-                      w.push(v);
-                  0 !== w.length
+                      v.push(w);
+                  0 !== v.length
                     ? ((h = e),
                       (c = p),
                       (g = t),
-                      (d = w),
+                      (d = v),
                       (m = 0),
                       (function () {
                         l.innerHTML = "";
@@ -25968,9 +25983,9 @@
                     for (
                       var f,
                         x,
-                        w = e - this.tickOfBirth,
-                        v = Math.max(0, Math.min(1, 1 - w / 9)),
-                        S =
+                        v = e - this.tickOfBirth,
+                        w = Math.max(0, Math.min(1, 1 - v / 9)),
+                        _ =
                           ((f = this.seed + Math.floor(2 * e)),
                           (x = (1664525 * f + 1013904223) >>> 0),
                           function () {
@@ -25979,8 +25994,8 @@
                               4294967296
                             );
                           }),
-                        b = v * (0.75 + 0.25 * S()),
-                        _ = -p / y,
+                        S = w * (0.75 + 0.25 * _()),
+                        b = -p / y,
                         C = u / y,
                         I = Math.floor((Math.min(d, c) - a) * i) / i,
                         M = Math.floor((Math.min(m, g) - a) * i) / i,
@@ -26001,26 +26016,26 @@
                     ) {
                       var P = F / L,
                         N = Math.sin(P * Math.PI),
-                        B = 2 * (S() - 0.5) * Math.min(0.55, 0.18 * y) * N;
+                        D = 2 * (_() - 0.5) * Math.min(0.55, 0.18 * y) * N;
                       A.push(
-                        (d + u * P + _ * B - I) * i,
-                        (m + p * P + C * B - M) * i,
+                        (d + u * P + b * D - I) * i,
+                        (m + p * P + C * D - M) * i,
                       );
                     }
                     ((k.globalCompositeOperation = "lighter"),
                       (k.lineCap = "round"),
                       (k.lineJoin = "round"));
                     for (
-                      var D = 0,
+                      var B = 0,
                         O = [
-                          [4.5, "rgba(90, 160, 255, " + 0.18 * b + ")"],
-                          [2, "rgba(150, 210, 255, " + 0.5 * b + ")"],
-                          [1, "rgba(255, 255, 255, " + b + ")"],
+                          [4.5, "rgba(90, 160, 255, " + 0.18 * S + ")"],
+                          [2, "rgba(150, 210, 255, " + 0.5 * S + ")"],
+                          [1, "rgba(255, 255, 255, " + S + ")"],
                         ];
-                      D < O.length;
-                      D++
+                      B < O.length;
+                      B++
                     ) {
-                      var R = O[D];
+                      var R = O[B];
                       ((k.strokeStyle = R[1]),
                         (k.lineWidth = R[0]),
                         k.beginPath(),
@@ -26029,37 +26044,37 @@
                         k.lineTo(A[F], A[F + 1]);
                       k.stroke();
                     }
-                    var H = 1 + Math.floor(2 * S());
+                    var H = 1 + Math.floor(2 * _());
                     ((k.lineWidth = 1),
-                      (k.strokeStyle = "rgba(190, 225, 255, " + 0.6 * b + ")"));
+                      (k.strokeStyle = "rgba(190, 225, 255, " + 0.6 * S + ")"));
                     for (var U = 0; U < H; U++) {
-                      var G = 1 + Math.floor(S() * (L - 1)),
+                      var G = 1 + Math.floor(_() * (L - 1)),
                         W = A[2 * G],
                         z = A[2 * G + 1],
-                        Y = S() < 0.5 ? -1 : 1,
-                        q = (0.3 + 0.5 * S()) * i;
+                        Y = _() < 0.5 ? -1 : 1,
+                        q = (0.3 + 0.5 * _()) * i;
                       (k.beginPath(), k.moveTo(W, z));
                       for (var j = 0; j < 3; j++)
                         ((W +=
-                          (((u / y) * 0.4 + _ * Y) * q) / 3 +
-                          0.15 * (S() - 0.5) * i),
+                          (((u / y) * 0.4 + b * Y) * q) / 3 +
+                          0.15 * (_() - 0.5) * i),
                           (z +=
                             (((p / y) * 0.4 + C * Y) * q) / 3 +
-                            0.15 * (S() - 0.5) * i),
+                            0.15 * (_() - 0.5) * i),
                           k.lineTo(W, z));
                       k.stroke();
                     }
                     for (
-                      var Z = 0,
-                        X = [
+                      var X = 0,
+                        Z = [
                           [A[0], A[1]],
                           [A[A.length - 2], A[A.length - 1]],
                         ];
-                      Z < X.length;
-                      Z++
+                      X < Z.length;
+                      X++
                     ) {
-                      var V = X[Z],
-                        K = 7.2 * (0.8 + 0.3 * S()),
+                      var V = Z[X],
+                        K = 7.2 * (0.8 + 0.3 * _()),
                         $ = k.createRadialGradient(
                           V[0],
                           V[1],
@@ -26070,7 +26085,7 @@
                         );
                       ($.addColorStop(
                         0,
-                        "rgba(200, 230, 255, " + 0.55 * b + ")",
+                        "rgba(200, 230, 255, " + 0.55 * S + ")",
                       ),
                         $.addColorStop(1, "rgba(90, 160, 255, 0)"),
                         (k.fillStyle = $),
@@ -27450,6 +27465,46 @@
               quality: "Common",
               by: "anh",
             },
+            {
+              name: "Pumpkin",
+              offset: 220,
+              hatOnly: !1,
+              legs: 29,
+              quality: "Epic",
+              by: "MC_ZOERINHAA",
+            },
+            {
+              name: "Grinch",
+              offset: 221,
+              hatOnly: !1,
+              legs: 108,
+              quality: "Epic",
+              by: "MC_ZOERINHAA",
+            },
+            {
+              name: "Jason",
+              offset: 222,
+              hatOnly: !1,
+              legs: 47,
+              quality: "Legendary",
+              by: "MC_ZOERINHAA",
+            },
+            {
+              name: "Santa Claus",
+              offset: 223,
+              hatOnly: !1,
+              legs: 16,
+              quality: "Epic",
+              by: "MC_ZOERINHAA",
+            },
+            {
+              name: "Reindeer",
+              offset: 224,
+              hatOnly: !1,
+              legs: 13,
+              quality: "Common",
+              by: "MC_ZOERINHAA",
+            },
           ]));
         for (var i = 0; i < t.hats.length; i++) t.hats[i].id = i;
         t.goldCostBySkinQuality = {
@@ -27458,6 +27513,2751 @@
           Epic: 6500,
           Legendary: 15e3,
         };
+      },
+      7604: (e, t) => {
+        "use strict";
+        (Object.defineProperty(t, "__esModule", { value: !0 }),
+          (t.captureScreen =
+            t.resizeWorld =
+            t.worldSourceCtxSettings =
+            t.clearScreen =
+            t.worldCtx =
+            t.glWorld =
+            t.chooseCanvasRenderer =
+            t.canvasRendererChosen =
+            t.GLCanvas2D =
+              void 0));
+        for (
+          var i = 4096,
+            a = 10,
+            n = (function () {
+              var e;
+              try {
+                return (
+                  "0" !==
+                  (null !==
+                    (e = new URLSearchParams(location.search).get("pixelaa")) &&
+                  void 0 !== e
+                    ? e
+                    : localStorage.getItem("slayPixelAA"))
+                );
+              } catch (e) {
+                return !0;
+              }
+            })(),
+            o = 2048,
+            r = 2 * Math.PI,
+            s = {
+              "source-over": 0,
+              lighter: 1,
+              copy: 2,
+              "destination-out": 3,
+              multiply: 4,
+              screen: 5,
+              lighten: 6,
+              darken: 7,
+            },
+            l = "",
+            h = 0;
+          h < 8;
+          h++
+        )
+          l +=
+            (0 === h ? "" : "\telse ") +
+            (h < 7 ? "if(vTex == " + h + ") " : "") +
+            "c = textureLod(uTex[" +
+            h +
+            "], uv, 0.0);\n";
+        var d =
+            "#version 300 es\nprecision highp float;\nuniform sampler2D uTex["
+              .concat(8, "];\nuniform vec2 uTexSize[")
+              .concat(
+                8,
+                "];\nuniform int uMode; // 0 nearest, as canvas draws with smoothing off; 1 pixel-art antialiasing; 2 bilinear (smoothing on)\nin vec2 vUV;\nin vec4 vColor;\nflat in int vTex;\nflat in int vFlags;\nflat in vec4 vRect;\nout vec4 outColor;\nvoid main()\n{\n\tvec2 ts = uTexSize[vTex];\n\tvec2 t = vUV * ts;\n\tvec2 d = max(fwidth(t), vec2(1e-6)); // texels per screen pixel\n\tvec2 uv = vUV;\n\tfloat cov = 1.0;\n\n\tif(uMode != 0 && (vFlags & ",
+              )
+              .concat(
+                16,
+                ") == 0)\n\t{\n\t\tvec2 lo = vRect.xy * ts;\n\t\tvec2 hi = vRect.zw * ts;\n\n\t\t// the part of the pixel the source rectangle covers: the sprite's outer edge, on a quad grown by a pixel\n\t\tif((vFlags & ",
+              )
+              .concat(
+                32,
+                ") == 0)\n\t\t{\n\t\t\tvec2 ov = clamp((min(t + d * 0.5, hi) - max(t - d * 0.5, lo)) / d, 0.0, 1.0);\n\t\t\tcov = ov.x * ov.y;\n\t\t}\n\n\t\t// inside a texel its own colour; across a texel boundary, the texels mixed by how much of the pixel each covers\n\t\tif(uMode == 1)\n\t\t{\n\t\t\tvec2 s = floor(t + 0.5);\n\t\t\tt = s + clamp((t - s) / d, -0.5, 0.5);\n\t\t}\n\n\t\t// never reach past the rectangle: in a sprite sheet that is another sprite\n\t\tuv = clamp(t, lo + 0.5, max(hi - 0.5, lo + 0.5)) / ts;\n\t}\n\n\tvec4 c;\n\t",
+              )
+              .concat(
+                l,
+                "\n\tc *= vColor * cov;\n\t// a fully transparent texel changes nothing in any blend mode used here; skipping it saves the blend's\n\t// read and write of the framebuffer, which is most of what the big, mostly empty wall strips cost\n\tif(c.a == 0.0 && c.r == 0.0 && c.g == 0.0 && c.b == 0.0)\n\t\tdiscard;\n\toutColor = c;\n}",
+              ),
+          m = {};
+        function c(e) {
+          m[e] || ((m[e] = !0), console.warn("glRenderer: " + e));
+        }
+        function g(e, t, i, a) {
+          return (e | (t << 8) | (i << 16) | (a << 24)) >>> 0;
+        }
+        function u(e, t) {
+          var i = e.a * t;
+          return g(
+            Math.round(e.r * i),
+            Math.round(e.g * i),
+            Math.round(e.b * i),
+            Math.round(255 * i),
+          );
+        }
+        function p(e) {
+          var t = Math.round(255 * e);
+          return g(t, t, t, t);
+        }
+        function y(e) {
+          for (var t = 0; t < e.length; t += 4) {
+            var i = e[t + 3];
+            255 !== i &&
+              (0 === i
+                ? ((e[t] = 0), (e[t + 1] = 0), (e[t + 2] = 0))
+                : ((e[t] = (e[t] * i) / 255),
+                  (e[t + 1] = (e[t + 1] * i) / 255),
+                  (e[t + 2] = (e[t + 2] * i) / 255)));
+          }
+        }
+        var f = document.createElement("canvas").getContext("2d"),
+          x = new Map();
+        function v(e) {
+          var t = x.get(e);
+          if (void 0 !== t) return t;
+          ((f.fillStyle = "#000000"), (f.fillStyle = e));
+          var i = f.fillStyle;
+          "#000000" === i &&
+            ((f.fillStyle = "#ffffff"),
+            (f.fillStyle = e),
+            "#ffffff" === f.fillStyle && (i = ""));
+          var a = null;
+          if ("#" === i.charAt(0) && 7 === i.length)
+            a = {
+              r: parseInt(i.substr(1, 2), 16),
+              g: parseInt(i.substr(3, 2), 16),
+              b: parseInt(i.substr(5, 2), 16),
+              a: 1,
+            };
+          else if (0 === i.indexOf("rgb")) {
+            var n = i.match(/[\d.]+/g);
+            null !== n &&
+              n.length >= 3 &&
+              (a = {
+                r: +n[0],
+                g: +n[1],
+                b: +n[2],
+                a: n.length >= 4 ? +n[3] : 1,
+              });
+          } else "" !== i && c("unparsed colour " + i);
+          return (x.size > 4096 && x.clear(), x.set(e, a), a);
+        }
+        var w = (function () {
+          function e(e, t, i) {
+            ((this.stops = []),
+              (this.native = e),
+              (this.linear = t),
+              (this.coords = i));
+          }
+          return (
+            (e.prototype.addColorStop = function (e, t) {
+              this.native.addColorStop(e, t);
+              var i = v(t);
+              if (null !== i) {
+                for (
+                  var a = this.stops.length;
+                  a > 0 && this.stops[a - 1].o > e;
+                )
+                  a--;
+                this.stops.splice(a, 0, { o: e, c: i });
+              }
+            }),
+            (e.prototype.colorAt = function (e, t) {
+              var i = this.stops;
+              if (0 === i.length) return 0;
+              if (e <= i[0].o) return u(i[0].c, t);
+              if (e >= i[i.length - 1].o) return u(i[i.length - 1].c, t);
+              for (var a = 0; i[a + 1].o < e; ) a++;
+              var n = i[a].c,
+                o = i[a + 1].c,
+                r =
+                  i[a + 1].o > i[a].o
+                    ? (e - i[a].o) / (i[a + 1].o - i[a].o)
+                    : 1,
+                s = n.a,
+                l = o.a,
+                h = s + (l - s) * r,
+                d = h * t;
+              if (h <= 0) return 0;
+              var m = (n.r * s + (o.r * l - n.r * s) * r) * t,
+                c = (n.g * s + (o.g * l - n.g * s) * r) * t,
+                p = (n.b * s + (o.b * l - n.b * s) * r) * t;
+              return g(
+                Math.round(m),
+                Math.round(c),
+                Math.round(p),
+                Math.round(255 * d),
+              );
+            }),
+            e
+          );
+        })();
+        function _(e) {
+          return e instanceof w ? e.native : e;
+        }
+        function S() {
+          for (
+            var e = CanvasRenderingContext2D.prototype,
+              t = function (t) {
+                var i = e[t];
+                if ("function" != typeof i) return "continue";
+                e[t] = function () {
+                  var e = i.apply(this, arguments),
+                    a = this.canvas.__glt;
+                  return (
+                    void 0 !== a &&
+                      (function (e, t, i, a) {
+                        if (t.full || !t.big)
+                          return (t.ver++, void (t.full = !0));
+                        var n = 0,
+                          o = 0,
+                          r = 0,
+                          s = 0,
+                          l = !0;
+                        if ("fillRect" === i || "clearRect" === i)
+                          ((n = a[0]), (o = a[1]), (r = a[2]), (s = a[3]));
+                        else if ("strokeRect" === i) {
+                          var h = e.lineWidth;
+                          ((n = a[0] - h),
+                            (o = a[1] - h),
+                            (r = a[2] + 2 * h),
+                            (s = a[3] + 2 * h));
+                        } else if ("drawImage" === i)
+                          if (a.length >= 9)
+                            ((n = a[5]), (o = a[6]), (r = a[7]), (s = a[8]));
+                          else if (a.length >= 5)
+                            ((n = a[1]), (o = a[2]), (r = a[3]), (s = a[4]));
+                          else {
+                            var d = a[0];
+                            ((n = a[1]),
+                              (o = a[2]),
+                              (r = d.naturalWidth || d.width || 0),
+                              (s = d.naturalHeight || d.height || 0));
+                          }
+                        else {
+                          if ("putImageData" !== i)
+                            return (t.ver++, void (t.full = !0));
+                          var m = a[0];
+                          ((n = a[1]),
+                            (o = a[2]),
+                            (r = m.width),
+                            (s = m.height),
+                            a.length >= 7 &&
+                              ((n += a[3]),
+                              (o += a[4]),
+                              (r = a[5]),
+                              (s = a[6])),
+                            (l = !1));
+                        }
+                        var c = Math.min(n, n + r),
+                          g = Math.min(o, o + s),
+                          u = Math.max(n, n + r),
+                          p = Math.max(o, o + s);
+                        if (l) {
+                          var y = e.getTransform();
+                          if (
+                            0 !== y.b ||
+                            0 !== y.c ||
+                            1 !== y.a ||
+                            1 !== y.d ||
+                            0 !== y.e ||
+                            0 !== y.f
+                          ) {
+                            var f = [
+                                y.a * c + y.c * g + y.e,
+                                y.a * u + y.c * g + y.e,
+                                y.a * u + y.c * p + y.e,
+                                y.a * c + y.c * p + y.e,
+                              ],
+                              x = [
+                                y.b * c + y.d * g + y.f,
+                                y.b * u + y.d * g + y.f,
+                                y.b * u + y.d * p + y.f,
+                                y.b * c + y.d * p + y.f,
+                              ];
+                            ((c = Math.min(f[0], f[1], f[2], f[3])),
+                              (u = Math.max(f[0], f[1], f[2], f[3])),
+                              (g = Math.min(x[0], x[1], x[2], x[3])),
+                              (p = Math.max(x[0], x[1], x[2], x[3])));
+                          }
+                        }
+                        if (!isFinite(c + g + u + p))
+                          return (t.ver++, void (t.full = !0));
+                        var v = e.canvas;
+                        ((c = Math.max(0, Math.floor(c) - 1)),
+                          (g = Math.max(0, Math.floor(g) - 1)),
+                          (u = Math.min(v.width, Math.ceil(u) + 1)),
+                          (p = Math.min(v.height, Math.ceil(p) + 1)),
+                          u <= c ||
+                            p <= g ||
+                            (t.ver++,
+                            t.dirty
+                              ? ((t.x0 = Math.min(t.x0, c)),
+                                (t.y0 = Math.min(t.y0, g)),
+                                (t.x1 = Math.max(t.x1, u)),
+                                (t.y1 = Math.max(t.y1, p)))
+                              : ((t.dirty = !0),
+                                (t.x0 = c),
+                                (t.y0 = g),
+                                (t.x1 = u),
+                                (t.y1 = p))));
+                      })(this, a, t, arguments),
+                    e
+                  );
+                };
+              },
+              i = 0,
+              a = [
+                "clearRect",
+                "fillRect",
+                "strokeRect",
+                "fillText",
+                "strokeText",
+                "drawImage",
+                "putImageData",
+                "fill",
+                "stroke",
+                "reset",
+              ];
+            i < a.length;
+            i++
+          ) {
+            t(a[i]);
+          }
+          for (
+            var n = function (e) {
+                var t = Object.getOwnPropertyDescriptor(
+                  HTMLCanvasElement.prototype,
+                  e,
+                );
+                if (void 0 === t || void 0 === t.set || void 0 === t.get)
+                  return "continue";
+                var i = t.set;
+                Object.defineProperty(HTMLCanvasElement.prototype, e, {
+                  configurable: !0,
+                  enumerable: t.enumerable,
+                  get: t.get,
+                  set: function (e) {
+                    i.call(this, e);
+                    var t = this.__glt;
+                    void 0 !== t && (t.ver++, (t.full = !0));
+                  },
+                });
+              },
+              o = 0,
+              r = ["width", "height"];
+            o < r.length;
+            o++
+          ) {
+            n(r[o]);
+          }
+        }
+        function b(e, t) {
+          for (var i = [], a = 0; a < e.length; a += 2) {
+            var n = i.length;
+            (n >= 2 &&
+              Math.abs(i[n - 2] - e[a]) < 1e-4 &&
+              Math.abs(i[n - 1] - e[a + 1]) < 1e-4) ||
+              i.push(e[a], e[a + 1]);
+          }
+          var o = i.length;
+          return (
+            t &&
+              o >= 4 &&
+              Math.abs(i[0] - i[o - 2]) < 1e-4 &&
+              Math.abs(i[1] - i[o - 1]) < 1e-4 &&
+              (i.length = o - 2),
+            i
+          );
+        }
+        function C(e, t, i) {
+          var a = e.createShader(t);
+          if (
+            (e.shaderSource(a, i),
+            e.compileShader(a),
+            !e.getShaderParameter(a, e.COMPILE_STATUS) && !e.isContextLost())
+          )
+            throw new Error("glRenderer: shader: " + e.getShaderInfoLog(a));
+          return a;
+        }
+        var I = (function () {
+          function e(e, t) {
+            var i = this;
+            ((this._lost = !1),
+              (this._w = 1),
+              (this._h = 1),
+              (this._resDirty = !0),
+              (this._maxTex = 4096),
+              (this._curBlend = -1),
+              (this._pu = {}),
+              (this._f32 = new Float32Array(163840)),
+              (this._u32 = new Uint32Array(this._f32.buffer)),
+              (this._n = 0),
+              (this._bTex = []),
+              (this._bSize = new Float32Array(16)),
+              (this.edgeAA = !0),
+              (this._bBlend = 0),
+              (this._bSmooth = !1),
+              (this._batch = 1),
+              (this._atlasBatch = 0),
+              (this._texMap = new WeakMap()),
+              (this._entries = []),
+              (this._temps = []),
+              (this._shelves = []),
+              (this._shelfY = 0),
+              (this._textCache = new Map()),
+              (this._measKey = ""),
+              (this._scr = null),
+              (this._scrCtx = null),
+              (this._tileCanvas = null),
+              (this._s = {
+                a: 1,
+                b: 0,
+                c: 0,
+                d: 1,
+                e: 0,
+                f: 0,
+                alpha: 1,
+                op: "source-over",
+                blend: 0,
+                fill: "#000000",
+                fillC: { r: 0, g: 0, b: 0, a: 1 },
+                stroke: "#000000",
+                strokeC: { r: 0, g: 0, b: 0, a: 1 },
+                lineWidth: 1,
+                lineCap: "butt",
+                lineJoin: "miter",
+                miterLimit: 10,
+                dash: [],
+                dashOffset: 0,
+                font: "10px sans-serif",
+                textAlign: "start",
+                textBaseline: "alphabetic",
+                direction: "inherit",
+                smooth: !0,
+                smoothQ: "low",
+                shadowColor: "rgba(0, 0, 0, 0)",
+                shadowBlur: 0,
+                shadowOffsetX: 0,
+                shadowOffsetY: 0,
+                filter: "none",
+              }),
+              (this._stack = []),
+              (this._subs = []),
+              (this._sub = null),
+              (this._frame = 0),
+              (this._captures = []),
+              (this.stats = {
+                quads: 0,
+                flushes: 0,
+                uploads: 0,
+                uploadPixels: 0,
+                rasters: 0,
+              }),
+              (this._st = {
+                quads: 0,
+                flushes: 0,
+                uploads: 0,
+                uploadPixels: 0,
+                rasters: 0,
+              }),
+              (this.canvas = e),
+              (this.gl = t),
+              (this._meas = document.createElement("canvas").getContext("2d")),
+              this._initGL(),
+              e.addEventListener("webglcontextlost", function (e) {
+                (e.preventDefault(), (i._lost = !0));
+              }),
+              e.addEventListener("webglcontextrestored", function () {
+                i._texMap = new WeakMap();
+                for (var e = 0, t = i._entries; e < t.length; e++) {
+                  var a = t[e];
+                  a.src instanceof HTMLCanvasElement && (a.src.__glt = void 0);
+                }
+                ((i._entries = []),
+                  (i._temps.length = 0),
+                  i._textCache.clear(),
+                  (i._shelves = []),
+                  (i._shelfY = 0),
+                  (i._n = 0),
+                  (i._bTex.length = 0),
+                  (i._curBlend = -1),
+                  (i._resDirty = !0),
+                  i._initGL(),
+                  (i._lost = !1));
+              }),
+              document.fonts &&
+                document.fonts.addEventListener &&
+                document.fonts.addEventListener("loadingdone", function () {
+                  return i._textCache.clear();
+                }));
+          }
+          return (
+            (e.prototype._initGL = function () {
+              var e = this.gl,
+                t = e.createProgram();
+              if (
+                (e.attachShader(
+                  t,
+                  C(
+                    e,
+                    e.VERTEX_SHADER,
+                    "#version 300 es\nin vec2 aPos;\nin vec2 aUV;\nin vec4 aColor;\nin float aTex;\nin vec4 aRect;\nuniform vec2 uRes;\nout vec2 vUV;\nout vec4 vColor;\nflat out int vTex;\nflat out int vFlags;\nflat out vec4 vRect;\nvoid main()\n{\n\tint t = int(aTex + 0.5);\n\tvUV = aUV;\n\tvColor = aColor;\n\tvTex = t & 15;\n\tvFlags = t & ~15;\n\tvRect = aRect;\n\tgl_Position = vec4(aPos.x / uRes.x * 2.0 - 1.0, 1.0 - aPos.y / uRes.y * 2.0, 0.0, 1.0);\n}",
+                  ),
+                ),
+                e.attachShader(t, C(e, e.FRAGMENT_SHADER, d)),
+                e.bindAttribLocation(t, 0, "aPos"),
+                e.bindAttribLocation(t, 1, "aUV"),
+                e.bindAttribLocation(t, 2, "aColor"),
+                e.bindAttribLocation(t, 3, "aTex"),
+                e.bindAttribLocation(t, 4, "aRect"),
+                e.linkProgram(t),
+                !e.getProgramParameter(t, e.LINK_STATUS) && !e.isContextLost())
+              )
+                throw new Error("glRenderer: link: " + e.getProgramInfoLog(t));
+              ((this._prog = t),
+                e.useProgram(t),
+                (this._uRes = e.getUniformLocation(t, "uRes")),
+                (this._uTexSize = e.getUniformLocation(t, "uTexSize")),
+                (this._uMode = e.getUniformLocation(t, "uMode")));
+              for (var a = [], r = 0; r < 8; r++) a.push(r);
+              (e.uniform1iv(e.getUniformLocation(t, "uTex"), a),
+                (this._vao = e.createVertexArray()),
+                e.bindVertexArray(this._vao),
+                (this._vbo = e.createBuffer()),
+                e.bindBuffer(e.ARRAY_BUFFER, this._vbo),
+                e.bufferData(
+                  e.ARRAY_BUFFER,
+                  this._f32.byteLength,
+                  e.DYNAMIC_DRAW,
+                ),
+                e.enableVertexAttribArray(0),
+                e.vertexAttribPointer(0, 2, e.FLOAT, !1, 40, 0),
+                e.enableVertexAttribArray(1),
+                e.vertexAttribPointer(1, 2, e.FLOAT, !1, 40, 8),
+                e.enableVertexAttribArray(2),
+                e.vertexAttribPointer(2, 4, e.UNSIGNED_BYTE, !0, 40, 16),
+                e.enableVertexAttribArray(3),
+                e.vertexAttribPointer(3, 1, e.FLOAT, !1, 40, 20),
+                e.enableVertexAttribArray(4),
+                e.vertexAttribPointer(4, 4, e.FLOAT, !1, 40, 24));
+              var s = new Uint16Array(24576);
+              for (r = 0; r < i; r++)
+                ((s[6 * r] = 4 * r),
+                  (s[6 * r + 1] = 4 * r + 1),
+                  (s[6 * r + 2] = 4 * r + 2),
+                  (s[6 * r + 3] = 4 * r),
+                  (s[6 * r + 4] = 4 * r + 2),
+                  (s[6 * r + 5] = 4 * r + 3));
+              var l = e.createBuffer();
+              (e.bindBuffer(e.ELEMENT_ARRAY_BUFFER, l),
+                e.bufferData(e.ELEMENT_ARRAY_BUFFER, s, e.STATIC_DRAW),
+                e.activeTexture(e.TEXTURE0),
+                (this._white = this._newTex()),
+                e.texImage2D(
+                  e.TEXTURE_2D,
+                  0,
+                  e.RGBA,
+                  1,
+                  1,
+                  0,
+                  e.RGBA,
+                  e.UNSIGNED_BYTE,
+                  new Uint8Array([255, 255, 255, 255]),
+                ),
+                (this._atlas = this._newTex()),
+                e.texStorage2D(e.TEXTURE_2D, 1, e.RGBA8, o, o),
+                (this._sampNearest = e.createSampler()),
+                (this._sampLinear = e.createSampler()));
+              for (
+                var h = 0,
+                  m = [
+                    [this._sampNearest, e.NEAREST],
+                    [this._sampLinear, e.LINEAR],
+                  ];
+                h < m.length;
+                h++
+              ) {
+                var c = m[h],
+                  g = c[0],
+                  u = c[1];
+                (e.samplerParameteri(g, e.TEXTURE_MIN_FILTER, u),
+                  e.samplerParameteri(g, e.TEXTURE_MAG_FILTER, u),
+                  e.samplerParameteri(g, e.TEXTURE_WRAP_S, e.CLAMP_TO_EDGE),
+                  e.samplerParameteri(g, e.TEXTURE_WRAP_T, e.CLAMP_TO_EDGE));
+              }
+              (e.enable(e.BLEND),
+                e.disable(e.DEPTH_TEST),
+                e.disable(e.CULL_FACE),
+                e.pixelStorei(e.UNPACK_ALIGNMENT, 1),
+                (this._maxTex = Math.min(
+                  e.getParameter(e.MAX_TEXTURE_SIZE) || 4096,
+                  16384,
+                )));
+              var p = e.createProgram();
+              if (
+                (e.attachShader(
+                  p,
+                  C(
+                    e,
+                    e.VERTEX_SHADER,
+                    "#version 300 es\nvoid main()\n{\n\tvec2 p = vec2(float((gl_VertexID << 1) & 2), float(gl_VertexID & 2));\n\tgl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0);\n}",
+                  ),
+                ),
+                e.attachShader(
+                  p,
+                  C(
+                    e,
+                    e.FRAGMENT_SHADER,
+                    "#version 300 es\nprecision highp float;\nuniform int uMode;\nuniform vec2 uRes;\nuniform sampler2D uT0;\nuniform sampler2D uT1;\nuniform vec2 uT0Size;\nuniform vec2 uT1Size;\nuniform vec2 uSrc;\nuniform float uScale;\nuniform vec2 uDraw;\nuniform vec3 uClear;\nuniform vec2 uCam;\nuniform float uFS;\nuniform vec4 uFogRect;\nuniform vec2 uFogOff;\nuniform float uFogP;\nuniform vec2 uMap;\nuniform float uFogA;\nuniform vec2 uF2Origin;\nuniform float uF2Cell;\nuniform vec2 uF2Count;\nuniform float uF2A;\nuniform vec4 uFltRect;\nuniform float uFltA;\nuniform int uAA;\nout vec4 o;\n\n// texel coordinate t (d texels per screen pixel) to the sampling point: pixel-art antialiasing (see PIXEL_AA)\n// or nearest, never outside [lo, hi]\nvec2 sharp(vec2 t, vec2 d, vec2 lo, vec2 hi)\n{\n\tif(uAA == 1)\n\t{\n\t\tvec2 s = floor(t + 0.5);\n\t\tt = s + clamp((t - s) / d, -0.5, 0.5);\n\t}\n\n\treturn clamp(t, lo + 0.5, max(hi - 0.5, lo + 0.5));\n}\n\nvoid main()\n{\n\tvec2 s = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);\n\n\tif(uMode == 0)\n\t{\n\t\tvec3 c = uClear;\n\t\tvec2 t = uSrc + s / uScale;\n\n\t\tif(s.x < uDraw.x && s.y < uDraw.y && t.x >= 0.0 && t.y >= 0.0 && t.x < uT0Size.x && t.y < uT0Size.y)\n\t\t{\n\t\t\tvec4 g = textureLod(uT0, sharp(t, vec2(1.0 / uScale), vec2(0.0), uT0Size) / uT0Size, 0.0);\n\t\t\tc = g.rgb + c * (1.0 - g.a);\n\t\t}\n\n\t\tif(uFogA > 0.0)\n\t\t{\n\t\t\tvec2 w = uCam + s / uFS;\n\n\t\t\tif(w.x >= 0.0 && w.y >= 0.0 && w.x < uMap.x && w.y < uMap.y)\n\t\t\t{\n\t\t\t\tvec2 l = mod(w - uFogOff, uFogP);\n\t\t\t\tvec2 ft = sharp(uFogRect.xy + l * 16.0, vec2(16.0 / uFS), uFogRect.xy, uFogRect.xy + uFogRect.zw);\n\t\t\t\tvec4 f = textureLod(uT1, ft / uT1Size, 0.0) * uFogA;\n\t\t\t\tc = c * (1.0 - f.a) + f.rgb;\n\t\t\t}\n\t\t}\n\n\t\to = vec4(c, 1.0);\n\t}\n\n\telse\n\t{\n\t\tvec4 acc = vec4(0.0);\n\n\t\tif(uF2A > 0.0)\n\t\t{\n\t\t\tvec2 k = (s - uF2Origin) / uF2Cell;\n\n\t\t\tif(k.x >= 0.0 && k.y >= 0.0 && k.x < uF2Count.x && k.y < uF2Count.y)\n\t\t\t{\n\t\t\t\tvec2 ft = sharp(uFogRect.xy + fract(k) * uFogRect.zw, uFogRect.zw / uF2Cell, uFogRect.xy, uFogRect.xy + uFogRect.zw);\n\t\t\t\tacc = textureLod(uT1, ft / uT1Size, 0.0) * uF2A;\n\t\t\t}\n\t\t}\n\n\t\tif(uFltA > 0.0)\n\t\t{\n\t\t\tvec2 ft = sharp(uFltRect.xy + s / uRes * uFltRect.zw, uFltRect.zw / uRes, uFltRect.xy, uFltRect.xy + uFltRect.zw);\n\t\t\tvec4 f = textureLod(uT0, ft / uT0Size, 0.0) * uFltA;\n\t\t\tacc = f + acc * (1.0 - f.a);\n\t\t}\n\n\t\to = acc;\n\t}\n}",
+                  ),
+                ),
+                e.linkProgram(p),
+                !e.getProgramParameter(p, e.LINK_STATUS) && !e.isContextLost())
+              )
+                throw new Error("glRenderer: link: " + e.getProgramInfoLog(p));
+              ((this._passProg = p), e.useProgram(p), (this._pu = {}));
+              for (
+                var y = 0,
+                  f = [
+                    "uMode",
+                    "uRes",
+                    "uT0",
+                    "uT1",
+                    "uT0Size",
+                    "uT1Size",
+                    "uSrc",
+                    "uScale",
+                    "uDraw",
+                    "uClear",
+                    "uCam",
+                    "uFS",
+                    "uFogRect",
+                    "uFogOff",
+                    "uFogP",
+                    "uMap",
+                    "uFogA",
+                    "uF2Origin",
+                    "uF2Cell",
+                    "uF2Count",
+                    "uF2A",
+                    "uFltRect",
+                    "uFltA",
+                    "uAA",
+                  ];
+                y < f.length;
+                y++
+              ) {
+                var x = f[y];
+                this._pu[x] = e.getUniformLocation(p, x);
+              }
+              (e.uniform1i(this._pu.uT0, 0),
+                e.uniform1i(this._pu.uT1, 1),
+                e.uniform1i(this._pu.uAA, n ? 1 : 0),
+                (this._passVao = e.createVertexArray()),
+                e.useProgram(this._prog));
+            }),
+            (e.prototype._passBegin = function (e, t) {
+              var i = this.gl;
+              (this.flush(),
+                i.useProgram(this._passProg),
+                i.bindVertexArray(this._passVao),
+                i.activeTexture(i.TEXTURE0));
+              var a = n ? this._sampLinear : this._sampNearest;
+              (i.bindTexture(i.TEXTURE_2D, e.tiles[0]),
+                i.bindSampler(0, a),
+                i.activeTexture(i.TEXTURE1),
+                i.bindTexture(i.TEXTURE_2D, t.tiles[0]),
+                i.bindSampler(1, a),
+                i.uniform2f(this._pu.uRes, this._w, this._h),
+                i.uniform2f(this._pu.uT0Size, e.w, e.h),
+                i.uniform2f(this._pu.uT1Size, t.w, t.h));
+            }),
+            (e.prototype.groundPass = function (e) {
+              if (this._lost) return !1;
+              var t = this._texFor(e.ground),
+                i = null !== e.fog ? this._texFor(e.fog.sheet) : t,
+                a = v(e.clear);
+              if (
+                null === t ||
+                null === i ||
+                1 !== t.tiles.length ||
+                1 !== i.tiles.length ||
+                null === a
+              )
+                return !1;
+              var n = this.gl,
+                o = this._pu;
+              return (
+                this._passBegin(t, i),
+                n.uniform1i(o.uMode, 0),
+                n.uniform2f(o.uSrc, e.srcX, e.srcY),
+                n.uniform1f(o.uScale, e.scale),
+                n.uniform2f(o.uDraw, e.drawW, e.drawH),
+                n.uniform3f(o.uClear, a.r / 255, a.g / 255, a.b / 255),
+                n.uniform2f(o.uCam, e.camX, e.camY),
+                n.uniform1f(o.uFS, e.fieldSize),
+                n.uniform2f(o.uMap, e.mapX, e.mapY),
+                null !== e.fog
+                  ? (n.uniform4f(
+                      o.uFogRect,
+                      e.fog.x,
+                      e.fog.y,
+                      e.fog.w,
+                      e.fog.h,
+                    ),
+                    n.uniform2f(o.uFogOff, e.fog.offX, e.fog.offY),
+                    n.uniform1f(o.uFogP, e.fog.w / 16),
+                    n.uniform1f(o.uFogA, e.fog.alpha))
+                  : n.uniform1f(o.uFogA, 0),
+                n.disable(n.BLEND),
+                n.drawArrays(n.TRIANGLES, 0, 3),
+                n.enable(n.BLEND),
+                this._st.flushes++,
+                !0
+              );
+            }),
+            (e.prototype.overlayPass = function (e) {
+              if (this._lost || (null === e.fog && null === e.filter))
+                return !1;
+              var t = null !== e.filter ? this._texFor(e.filter.sheet) : null,
+                i = null !== e.fog ? this._texFor(e.fog.sheet) : null,
+                a = t || i,
+                n = i || t;
+              if (
+                null === a ||
+                null === n ||
+                1 !== a.tiles.length ||
+                1 !== n.tiles.length ||
+                (null !== e.filter && null === t) ||
+                (null !== e.fog && null === i)
+              )
+                return !1;
+              var o = this.gl,
+                r = this._pu;
+              return (
+                this._passBegin(a, n),
+                o.uniform1i(r.uMode, 1),
+                null !== e.fog
+                  ? (o.uniform4f(
+                      r.uFogRect,
+                      e.fog.x,
+                      e.fog.y,
+                      e.fog.w,
+                      e.fog.h,
+                    ),
+                    o.uniform2f(r.uF2Origin, e.fog.originX, e.fog.originY),
+                    o.uniform1f(r.uF2Cell, e.fog.cell),
+                    o.uniform2f(r.uF2Count, e.fog.countX, e.fog.countY),
+                    o.uniform1f(r.uF2A, e.fog.alpha))
+                  : o.uniform1f(r.uF2A, 0),
+                null !== e.filter
+                  ? (o.uniform4f(
+                      r.uFltRect,
+                      e.filter.x,
+                      e.filter.y,
+                      e.filter.w,
+                      e.filter.h,
+                    ),
+                    o.uniform1f(r.uFltA, e.filter.alpha))
+                  : o.uniform1f(r.uFltA, 0),
+                0 !== this._curBlend &&
+                  (this._applyBlend(0), (this._curBlend = 0)),
+                o.drawArrays(o.TRIANGLES, 0, 3),
+                this._st.flushes++,
+                !0
+              );
+            }),
+            (e.prototype._newTex = function () {
+              var e = this.gl,
+                t = e.createTexture();
+              return (
+                e.bindTexture(e.TEXTURE_2D, t),
+                e.texParameteri(e.TEXTURE_2D, e.TEXTURE_MIN_FILTER, e.NEAREST),
+                e.texParameteri(e.TEXTURE_2D, e.TEXTURE_MAG_FILTER, e.NEAREST),
+                e.texParameteri(
+                  e.TEXTURE_2D,
+                  e.TEXTURE_WRAP_S,
+                  e.CLAMP_TO_EDGE,
+                ),
+                e.texParameteri(
+                  e.TEXTURE_2D,
+                  e.TEXTURE_WRAP_T,
+                  e.CLAMP_TO_EDGE,
+                ),
+                t
+              );
+            }),
+            (e.prototype._applyBlend = function (e) {
+              var t = this.gl;
+              switch (
+                (t.blendEquation(
+                  6 === e ? t.MAX : 7 === e ? t.MIN : t.FUNC_ADD,
+                ),
+                e)
+              ) {
+                case 1:
+                case 6:
+                case 7:
+                  t.blendFunc(t.ONE, t.ONE);
+                  break;
+                case 2:
+                  t.blendFunc(t.ONE, t.ZERO);
+                  break;
+                case 3:
+                  t.blendFunc(t.ZERO, t.ONE_MINUS_SRC_ALPHA);
+                  break;
+                case 4:
+                  t.blendFunc(t.DST_COLOR, t.ONE_MINUS_SRC_ALPHA);
+                  break;
+                case 5:
+                  t.blendFunc(t.ONE, t.ONE_MINUS_SRC_COLOR);
+                  break;
+                case 8:
+                  t.blendFunc(t.ZERO, t.ZERO);
+                  break;
+                default:
+                  t.blendFunc(t.ONE, t.ONE_MINUS_SRC_ALPHA);
+              }
+            }),
+            (e.prototype.resize = function (e, t) {
+              (this.flush(),
+                (this.canvas.width = e),
+                (this.canvas.height = t),
+                (this._w = e),
+                (this._h = t),
+                this.gl.viewport(0, 0, e, t),
+                (this._resDirty = !0));
+            }),
+            (e.prototype.beginFrame = function () {
+              this._frame++;
+            }),
+            (e.prototype.endFrame = function () {
+              this.flush();
+              for (var e = this.gl, t = 0, i = this._temps; t < i.length; t++) {
+                var a = i[t];
+                e.deleteTexture(a);
+              }
+              if (
+                ((this._temps.length = 0),
+                this._frame % 120 == 0 && this._sweep(),
+                this._captures.length > 0)
+              )
+                for (
+                  var n = this.compose(),
+                    o = 0,
+                    r = this._captures.splice(0, this._captures.length);
+                  o < r.length;
+                  o++
+                ) {
+                  (0, r[o])(n);
+                }
+              var s = this._st;
+              ((this.stats = {
+                quads: s.quads,
+                flushes: s.flushes,
+                uploads: s.uploads,
+                uploadPixels: s.uploadPixels,
+                rasters: s.rasters,
+              }),
+                (s.quads = 0),
+                (s.flushes = 0),
+                (s.uploads = 0),
+                (s.uploadPixels = 0),
+                (s.rasters = 0));
+            }),
+            (e.prototype.compose = function () {
+              this.flush();
+              var e = document.createElement("canvas");
+              return (
+                (e.width = this.canvas.width),
+                (e.height = this.canvas.height),
+                e.getContext("2d").drawImage(this.canvas, 0, 0),
+                e
+              );
+            }),
+            (e.prototype.captureNextFrame = function (e) {
+              this._captures.push(e);
+            }),
+            (e.prototype.flush = function () {
+              var e = this._n;
+              if (0 !== e) {
+                var t = this.gl;
+                if (!this._lost) {
+                  (t.useProgram(this._prog),
+                    t.bindVertexArray(this._vao),
+                    this._resDirty &&
+                      (t.uniform2f(this._uRes, this._w, this._h),
+                      (this._resDirty = !1)));
+                  var i = this._bSmooth ? 2 : n ? 1 : 0,
+                    o = 0 === i ? this._sampNearest : this._sampLinear,
+                    r = this._bTex;
+                  (t.uniform1i(this._uMode, i),
+                    t.uniform2fv(this._uTexSize, this._bSize));
+                  for (var s = 0; s < r.length; s++)
+                    (t.activeTexture(t.TEXTURE0 + s),
+                      t.bindTexture(t.TEXTURE_2D, r[s]),
+                      t.bindSampler(s, o));
+                  (this._bBlend !== this._curBlend &&
+                    (this._applyBlend(this._bBlend),
+                    (this._curBlend = this._bBlend)),
+                    t.bindBuffer(t.ARRAY_BUFFER, this._vbo),
+                    t.bufferData(
+                      t.ARRAY_BUFFER,
+                      this._f32,
+                      t.DYNAMIC_DRAW,
+                      0,
+                      4 * e * a,
+                    ),
+                    t.drawElements(t.TRIANGLES, 6 * e, t.UNSIGNED_SHORT, 0));
+                }
+                ((this._st.quads += e),
+                  this._st.flushes++,
+                  (this._n = 0),
+                  (this._bTex.length = 0),
+                  this._batch++);
+              }
+            }),
+            (e.prototype._sweep = function () {
+              var e = this,
+                t = this.gl,
+                i = this._frame - 600;
+              this._entries = this._entries.filter(function (a) {
+                if (a.used >= i) return !0;
+                for (var n = 0, o = a.tiles; n < o.length; n++) {
+                  var r = o[n];
+                  t.deleteTexture(r);
+                }
+                return (
+                  e._texMap.delete(a.src),
+                  a.src instanceof HTMLCanvasElement && (a.src.__glt = void 0),
+                  !1
+                );
+              });
+            }),
+            (e.prototype._prep = function (e, t) {
+              (this._n > 0 &&
+                (e !== this._bBlend || t !== this._bSmooth) &&
+                this.flush(),
+                (this._bBlend = e),
+                (this._bSmooth = t));
+            }),
+            (e.prototype._slot = function (e, t, i) {
+              for (var a = this._bTex, n = 0; n < a.length; n++)
+                if (a[n] === e) return n;
+              return (
+                8 === a.length && this.flush(),
+                (this._bSize[2 * a.length] = t),
+                (this._bSize[2 * a.length + 1] = i),
+                a.push(e),
+                a.length - 1
+              );
+            }),
+            (e.prototype._push = function (
+              e,
+              t,
+              n,
+              o,
+              r,
+              s,
+              l,
+              h,
+              d,
+              m,
+              c,
+              g,
+              u,
+              p,
+              y,
+              f,
+              x,
+              v,
+              w,
+              _,
+              S,
+              b,
+              C,
+              I,
+            ) {
+              this._n >= i && this.flush();
+              for (
+                var M = this._slot(e, t, n) + o,
+                  T = this._f32,
+                  E = this._u32,
+                  k = 4 * this._n * a,
+                  L = 0;
+                L < 4;
+                L++
+              )
+                ((T[k] = 0 === L ? r : 1 === L ? l : 2 === L ? d : c),
+                  (T[k + 1] = 0 === L ? s : 1 === L ? h : 2 === L ? m : g),
+                  (T[k + 2] = 0 === L || 3 === L ? u : y),
+                  (T[k + 3] = L < 2 ? p : f),
+                  (E[k + 4] = 0 === L ? S : 1 === L ? b : 2 === L ? C : I),
+                  (T[k + 5] = M),
+                  (T[k + 6] = x),
+                  (T[k + 7] = v),
+                  (T[k + 8] = w),
+                  (T[k + 9] = _),
+                  (k += a));
+              this._n++;
+            }),
+            (e.prototype._geo = function (e, t, i, a, n, o, r, s, l) {
+              "number" == typeof l
+                ? this._push(
+                    this._white,
+                    1,
+                    1,
+                    16,
+                    e,
+                    t,
+                    i,
+                    a,
+                    n,
+                    o,
+                    r,
+                    s,
+                    0.5,
+                    0.5,
+                    0.5,
+                    0.5,
+                    0,
+                    0,
+                    1,
+                    1,
+                    l,
+                    l,
+                    l,
+                    l,
+                  )
+                : this._push(
+                    this._white,
+                    1,
+                    1,
+                    16,
+                    e,
+                    t,
+                    i,
+                    a,
+                    n,
+                    o,
+                    r,
+                    s,
+                    0.5,
+                    0.5,
+                    0.5,
+                    0.5,
+                    0,
+                    0,
+                    1,
+                    1,
+                    l(e, t),
+                    l(i, a),
+                    l(n, o),
+                    l(r, s),
+                  );
+            }),
+            (e.prototype._texQuad = function (
+              e,
+              t,
+              i,
+              a,
+              o,
+              r,
+              s,
+              l,
+              h,
+              d,
+              m,
+              c,
+              g,
+            ) {
+              var u = this._s,
+                p = u.a * l + u.c * h + u.e,
+                y = u.b * l + u.d * h + u.f,
+                f = u.a * d,
+                x = u.b * d,
+                v = u.c * m,
+                w = u.d * m,
+                _ = a / t,
+                S = o / i,
+                b = (a + r) / t,
+                C = (o + s) / i,
+                I = _,
+                M = S,
+                T = b,
+                E = C;
+              if (n && 0 === g) {
+                var k = Math.abs(f * w - x * v);
+                if (k > 1e-9) {
+                  var L = Math.sqrt(v * v + w * w) / k,
+                    A = Math.sqrt(f * f + x * x) / k;
+                  ((p -= L * f + A * v),
+                    (y -= L * x + A * w),
+                    (f *= 1 + 2 * L),
+                    (x *= 1 + 2 * L),
+                    (v *= 1 + 2 * A),
+                    (w *= 1 + 2 * A));
+                  var F = (b - _) * L,
+                    P = (C - S) * A;
+                  ((I -= F), (T += F), (M -= P), (E += P));
+                }
+              }
+              this._push(
+                e,
+                t,
+                i,
+                g,
+                p,
+                y,
+                p + f,
+                y + x,
+                p + f + v,
+                y + x + w,
+                p + v,
+                y + w,
+                I,
+                M,
+                T,
+                E,
+                _,
+                S,
+                b,
+                C,
+                c,
+                c,
+                c,
+                c,
+              );
+            }),
+            (e.prototype._texFor = function (e) {
+              var t,
+                i,
+                a,
+                n = "";
+              if (e instanceof HTMLImageElement) {
+                if (!e.complete) return null;
+                ((t = e.naturalWidth), (i = e.naturalHeight), (n = e.src));
+              } else ((t = e.width), (i = e.height));
+              if (!(t > 0 && i > 0)) return null;
+              e instanceof HTMLCanvasElement &&
+                void 0 === (a = e.__glt) &&
+                ((a = {
+                  ver: 0,
+                  full: !1,
+                  dirty: !1,
+                  big: t * i > 65536,
+                  x0: 0,
+                  y0: 0,
+                  x1: 0,
+                  y1: 0,
+                }),
+                (e.__glt = a));
+              var o = this._texMap.get(e);
+              return (
+                void 0 === o
+                  ? ((o = {
+                      src: e,
+                      tiles: [],
+                      tilesX: 0,
+                      tilesY: 0,
+                      tile: 0,
+                      w: t,
+                      h: i,
+                      ver: -1,
+                      url: n,
+                      used: 0,
+                      batch: 0,
+                    }),
+                    this._texMap.set(e, o),
+                    this._entries.push(o),
+                    this._uploadFull(o, t, i))
+                  : (o.w !== t ||
+                      o.h !== i ||
+                      o.url !== n ||
+                      (void 0 !== a && a.ver !== o.ver)) &&
+                    (o.batch === this._batch && this.flush(),
+                    o.w !== t ||
+                    o.h !== i ||
+                    o.url !== n ||
+                    void 0 === a ||
+                    a.full ||
+                    !a.dirty
+                      ? this._uploadFull(o, t, i)
+                      : this._uploadDirty(o, a)),
+                void 0 !== a &&
+                  ((o.ver = a.ver), (a.full = !1), (a.dirty = !1)),
+                (o.used = this._frame),
+                (o.url = n),
+                o
+              );
+            }),
+            (e.prototype._uploadFull = function (e, t, i) {
+              var a = this.gl,
+                n = this._maxTex,
+                o = Math.ceil(t / n),
+                r = Math.ceil(i / n);
+              if (e.tilesX !== o || e.tilesY !== r) {
+                for (var s = 0, l = e.tiles; s < l.length; s++) {
+                  var h = l[s];
+                  a.deleteTexture(h);
+                }
+                e.tiles = [];
+                for (var d = 0; d < o * r; d++) e.tiles.push(this._newTex());
+              }
+              if (
+                ((e.tilesX = o),
+                (e.tilesY = r),
+                (e.tile = n),
+                (e.w = t),
+                (e.h = i),
+                a.activeTexture(a.TEXTURE0),
+                a.pixelStorei(a.UNPACK_PREMULTIPLY_ALPHA_WEBGL, !0),
+                1 === o && 1 === r)
+              )
+                (a.bindTexture(a.TEXTURE_2D, e.tiles[0]),
+                  a.texImage2D(
+                    a.TEXTURE_2D,
+                    0,
+                    a.RGBA,
+                    a.RGBA,
+                    a.UNSIGNED_BYTE,
+                    e.src,
+                  ));
+              else {
+                null === this._tileCanvas &&
+                  (this._tileCanvas = document.createElement("canvas"));
+                for (var m = this._tileCanvas, c = 0; c < r; c++)
+                  for (var g = 0; g < o; g++) {
+                    ((m.width = Math.min(n, t - g * n)),
+                      (m.height = Math.min(n, i - c * n)));
+                    var u = m.getContext("2d");
+                    (u.clearRect(0, 0, m.width, m.height),
+                      u.drawImage(e.src, -g * n, -c * n),
+                      a.bindTexture(a.TEXTURE_2D, e.tiles[c * o + g]),
+                      a.texImage2D(
+                        a.TEXTURE_2D,
+                        0,
+                        a.RGBA,
+                        a.RGBA,
+                        a.UNSIGNED_BYTE,
+                        m,
+                      ));
+                  }
+                ((m.width = 1), (m.height = 1));
+              }
+              (a.pixelStorei(a.UNPACK_PREMULTIPLY_ALPHA_WEBGL, !1),
+                this._st.uploads++,
+                (this._st.uploadPixels += t * i));
+            }),
+            (e.prototype._uploadDirty = function (e, t) {
+              var i = e.src.getContext("2d");
+              if (null !== i) {
+                var a = this.gl,
+                  n = e.tile;
+                a.activeTexture(a.TEXTURE0);
+                for (
+                  var o = Math.floor(t.y0 / n);
+                  o <= Math.floor((t.y1 - 1) / n);
+                  o++
+                )
+                  for (
+                    var r = Math.floor(t.x0 / n);
+                    r <= Math.floor((t.x1 - 1) / n);
+                    r++
+                  ) {
+                    var s = Math.max(t.x0, r * n),
+                      l = Math.max(t.y0, o * n),
+                      h = Math.min(t.x1, (r + 1) * n, e.w),
+                      d = Math.min(t.y1, (o + 1) * n, e.h);
+                    if (!(h <= s || d <= l)) {
+                      var m = i.getImageData(s, l, h - s, d - l);
+                      (y(m.data),
+                        a.bindTexture(a.TEXTURE_2D, e.tiles[o * e.tilesX + r]),
+                        a.texSubImage2D(
+                          a.TEXTURE_2D,
+                          0,
+                          s - r * n,
+                          l - o * n,
+                          h - s,
+                          d - l,
+                          a.RGBA,
+                          a.UNSIGNED_BYTE,
+                          m.data,
+                        ),
+                        (this._st.uploadPixels += (h - s) * (d - l)));
+                    }
+                  }
+                this._st.uploads++;
+              } else this._uploadFull(e, e.w, e.h);
+            }),
+            (e.prototype._scratch = function (e, t) {
+              if (
+                null === this._scr ||
+                this._scr.width < e ||
+                this._scr.height < t
+              ) {
+                for (
+                  var i = 256;
+                  i < Math.max(e, t, null !== this._scr ? this._scr.width : 0);
+                )
+                  i *= 2;
+                ((this._scr = document.createElement("canvas")),
+                  (this._scr.width = i),
+                  (this._scr.height = i),
+                  (this._scrCtx = this._scr.getContext("2d", {
+                    willReadFrequently: !0,
+                  })));
+              }
+              return this._scrCtx;
+            }),
+            (e.prototype._raster = function (e, t, i) {
+              if (e <= 0 || t <= 0 || e > 4096 || t > 4096) return null;
+              var a = this._scratch(e, t);
+              (a.setTransform(1, 0, 0, 1, 0, 0),
+                (a.globalAlpha = 1),
+                (a.globalCompositeOperation = "source-over"),
+                a.clearRect(0, 0, e, t),
+                a.save(),
+                i(a),
+                a.restore());
+              var n = a.getImageData(0, 0, e, t);
+              y(n.data);
+              var r = this.gl;
+              (r.activeTexture(r.TEXTURE0), this._st.rasters++);
+              var s = e <= 1024 && t <= 256 ? this._atlasAlloc(e, t) : null;
+              if (null !== s)
+                return (
+                  r.bindTexture(r.TEXTURE_2D, this._atlas),
+                  r.texSubImage2D(
+                    r.TEXTURE_2D,
+                    0,
+                    s.x,
+                    s.y,
+                    e,
+                    t,
+                    r.RGBA,
+                    r.UNSIGNED_BYTE,
+                    n.data,
+                  ),
+                  {
+                    tex: this._atlas,
+                    x: s.x,
+                    y: s.y,
+                    w: e,
+                    h: t,
+                    texW: o,
+                    texH: o,
+                    atlas: !0,
+                  }
+                );
+              var l = this._newTex();
+              return (
+                r.texImage2D(
+                  r.TEXTURE_2D,
+                  0,
+                  r.RGBA,
+                  e,
+                  t,
+                  0,
+                  r.RGBA,
+                  r.UNSIGNED_BYTE,
+                  n.data,
+                ),
+                this._temps.push(l),
+                { tex: l, x: 0, y: 0, w: e, h: t, texW: e, texH: t, atlas: !1 }
+              );
+            }),
+            (e.prototype._atlasAlloc = function (e, t) {
+              for (var i = e + 1, a = t + 1, n = 0; n < 2; n++) {
+                for (var r = 0, s = this._shelves; r < s.length; r++) {
+                  if (a <= (h = s[r]).h && 1.6 * a >= h.h && h.x + i <= o) {
+                    var l = { x: h.x, y: h.y };
+                    return ((h.x += i), l);
+                  }
+                }
+                if (this._shelfY + a <= o) {
+                  var h = { y: this._shelfY, h: a, x: i };
+                  return (
+                    this._shelves.push(h),
+                    (this._shelfY += a),
+                    { x: 0, y: h.y }
+                  );
+                }
+                (this._atlasBatch === this._batch && this.flush(),
+                  (this._shelves = []),
+                  (this._shelfY = 0),
+                  this._textCache.clear());
+              }
+              return null;
+            }),
+            (e.prototype._drawRegion = function (e, t, i, a, n) {
+              this._prep(n, this._s.smooth);
+              var o = e.x / e.texW,
+                r = e.y / e.texH,
+                s = (e.x + e.w) / e.texW,
+                l = (e.y + e.h) / e.texH;
+              (this._push(
+                e.tex,
+                e.texW,
+                e.texH,
+                32,
+                t,
+                i,
+                t + e.w,
+                i,
+                t + e.w,
+                i + e.h,
+                t,
+                i + e.h,
+                o,
+                r,
+                s,
+                l,
+                o,
+                r,
+                s,
+                l,
+                a,
+                a,
+                a,
+                a,
+              ),
+                e.atlas && (this._atlasBatch = this._batch));
+            }),
+            Object.defineProperty(e.prototype, "globalAlpha", {
+              get: function () {
+                return this._s.alpha;
+              },
+              set: function (e) {
+                e >= 0 && e <= 1 && (this._s.alpha = e);
+              },
+              enumerable: !1,
+              configurable: !0,
+            }),
+            Object.defineProperty(e.prototype, "globalCompositeOperation", {
+              get: function () {
+                return this._s.op;
+              },
+              set: function (e) {
+                var t = s[e];
+                void 0 !== t
+                  ? ((this._s.op = e), (this._s.blend = t))
+                  : c("unsupported composite operation " + e);
+              },
+              enumerable: !1,
+              configurable: !0,
+            }),
+            Object.defineProperty(e.prototype, "fillStyle", {
+              get: function () {
+                return this._s.fill;
+              },
+              set: function (e) {
+                if ("string" == typeof e) {
+                  var t = v(e);
+                  if (null === t) return;
+                  ((this._s.fill = e), (this._s.fillC = t));
+                } else
+                  null !== e &&
+                    "object" == typeof e &&
+                    ((this._s.fill = e), (this._s.fillC = null));
+              },
+              enumerable: !1,
+              configurable: !0,
+            }),
+            Object.defineProperty(e.prototype, "strokeStyle", {
+              get: function () {
+                return this._s.stroke;
+              },
+              set: function (e) {
+                if ("string" == typeof e) {
+                  var t = v(e);
+                  if (null === t) return;
+                  ((this._s.stroke = e), (this._s.strokeC = t));
+                } else
+                  null !== e &&
+                    "object" == typeof e &&
+                    ((this._s.stroke = e), (this._s.strokeC = null));
+              },
+              enumerable: !1,
+              configurable: !0,
+            }),
+            Object.defineProperty(e.prototype, "lineWidth", {
+              get: function () {
+                return this._s.lineWidth;
+              },
+              set: function (e) {
+                e > 0 && isFinite(e) && (this._s.lineWidth = e);
+              },
+              enumerable: !1,
+              configurable: !0,
+            }),
+            Object.defineProperty(e.prototype, "lineCap", {
+              get: function () {
+                return this._s.lineCap;
+              },
+              set: function (e) {
+                ("butt" !== e && "round" !== e && "square" !== e) ||
+                  (this._s.lineCap = e);
+              },
+              enumerable: !1,
+              configurable: !0,
+            }),
+            Object.defineProperty(e.prototype, "lineJoin", {
+              get: function () {
+                return this._s.lineJoin;
+              },
+              set: function (e) {
+                ("miter" !== e && "round" !== e && "bevel" !== e) ||
+                  (this._s.lineJoin = e);
+              },
+              enumerable: !1,
+              configurable: !0,
+            }),
+            Object.defineProperty(e.prototype, "miterLimit", {
+              get: function () {
+                return this._s.miterLimit;
+              },
+              set: function (e) {
+                e > 0 && isFinite(e) && (this._s.miterLimit = e);
+              },
+              enumerable: !1,
+              configurable: !0,
+            }),
+            Object.defineProperty(e.prototype, "lineDashOffset", {
+              get: function () {
+                return this._s.dashOffset;
+              },
+              set: function (e) {
+                isFinite(e) && (this._s.dashOffset = e);
+              },
+              enumerable: !1,
+              configurable: !0,
+            }),
+            (e.prototype.setLineDash = function (e) {
+              this._s.dash = e.slice();
+            }),
+            (e.prototype.getLineDash = function () {
+              return this._s.dash.slice();
+            }),
+            Object.defineProperty(e.prototype, "font", {
+              get: function () {
+                return this._s.font;
+              },
+              set: function (e) {
+                this._s.font = e;
+              },
+              enumerable: !1,
+              configurable: !0,
+            }),
+            Object.defineProperty(e.prototype, "textAlign", {
+              get: function () {
+                return this._s.textAlign;
+              },
+              set: function (e) {
+                this._s.textAlign = e;
+              },
+              enumerable: !1,
+              configurable: !0,
+            }),
+            Object.defineProperty(e.prototype, "textBaseline", {
+              get: function () {
+                return this._s.textBaseline;
+              },
+              set: function (e) {
+                this._s.textBaseline = e;
+              },
+              enumerable: !1,
+              configurable: !0,
+            }),
+            Object.defineProperty(e.prototype, "direction", {
+              get: function () {
+                return this._s.direction;
+              },
+              set: function (e) {
+                this._s.direction = e;
+              },
+              enumerable: !1,
+              configurable: !0,
+            }),
+            Object.defineProperty(e.prototype, "imageSmoothingEnabled", {
+              get: function () {
+                return this._s.smooth;
+              },
+              set: function (e) {
+                this._s.smooth = !!e;
+              },
+              enumerable: !1,
+              configurable: !0,
+            }),
+            Object.defineProperty(e.prototype, "imageSmoothingQuality", {
+              get: function () {
+                return this._s.smoothQ;
+              },
+              set: function (e) {
+                this._s.smoothQ = e;
+              },
+              enumerable: !1,
+              configurable: !0,
+            }),
+            Object.defineProperty(e.prototype, "shadowColor", {
+              get: function () {
+                return this._s.shadowColor;
+              },
+              set: function (e) {
+                this._s.shadowColor = e;
+              },
+              enumerable: !1,
+              configurable: !0,
+            }),
+            Object.defineProperty(e.prototype, "shadowBlur", {
+              get: function () {
+                return this._s.shadowBlur;
+              },
+              set: function (e) {
+                (e >= 0 && isFinite(e) && (this._s.shadowBlur = e),
+                  e > 0 && c("shadows are not drawn"));
+              },
+              enumerable: !1,
+              configurable: !0,
+            }),
+            Object.defineProperty(e.prototype, "shadowOffsetX", {
+              get: function () {
+                return this._s.shadowOffsetX;
+              },
+              set: function (e) {
+                isFinite(e) && (this._s.shadowOffsetX = e);
+              },
+              enumerable: !1,
+              configurable: !0,
+            }),
+            Object.defineProperty(e.prototype, "shadowOffsetY", {
+              get: function () {
+                return this._s.shadowOffsetY;
+              },
+              set: function (e) {
+                isFinite(e) && (this._s.shadowOffsetY = e);
+              },
+              enumerable: !1,
+              configurable: !0,
+            }),
+            Object.defineProperty(e.prototype, "filter", {
+              get: function () {
+                return this._s.filter;
+              },
+              set: function (e) {
+                ((this._s.filter = e),
+                  "none" !== e && c("filters are not applied"));
+              },
+              enumerable: !1,
+              configurable: !0,
+            }),
+            (e.prototype.save = function () {
+              this._stack.push(
+                (function (e) {
+                  var t = {};
+                  for (var i in e) t[i] = e[i];
+                  return ((t.dash = e.dash.slice()), t);
+                })(this._s),
+              );
+            }),
+            (e.prototype.restore = function () {
+              var e = this._stack.pop();
+              void 0 !== e && (this._s = e);
+            }),
+            (e.prototype.transform = function (e, t, i, a, n, o) {
+              if (isFinite(e + t + i + a + n + o)) {
+                var r = this._s,
+                  s = r.a * e + r.c * t,
+                  l = r.b * e + r.d * t,
+                  h = r.a * i + r.c * a,
+                  d = r.b * i + r.d * a,
+                  m = r.a * n + r.c * o + r.e,
+                  c = r.b * n + r.d * o + r.f;
+                ((r.a = s),
+                  (r.b = l),
+                  (r.c = h),
+                  (r.d = d),
+                  (r.e = m),
+                  (r.f = c));
+              }
+            }),
+            (e.prototype.translate = function (e, t) {
+              this.transform(1, 0, 0, 1, e, t);
+            }),
+            (e.prototype.scale = function (e, t) {
+              this.transform(e, 0, 0, t, 0, 0);
+            }),
+            (e.prototype.rotate = function (e) {
+              var t = Math.cos(e),
+                i = Math.sin(e);
+              this.transform(t, i, -i, t, 0, 0);
+            }),
+            (e.prototype.setTransform = function (e, t, i, a, n, o) {
+              var r,
+                s,
+                l,
+                h,
+                d,
+                m,
+                c,
+                g,
+                u,
+                p,
+                y,
+                f,
+                x = this._s;
+              if (void 0 === e || "object" == typeof e) {
+                var v = e || {},
+                  w = [
+                    null !==
+                      (s = null !== (r = v.a) && void 0 !== r ? r : v.m11) &&
+                    void 0 !== s
+                      ? s
+                      : 1,
+                    null !==
+                      (h = null !== (l = v.b) && void 0 !== l ? l : v.m12) &&
+                    void 0 !== h
+                      ? h
+                      : 0,
+                    null !==
+                      (m = null !== (d = v.c) && void 0 !== d ? d : v.m21) &&
+                    void 0 !== m
+                      ? m
+                      : 0,
+                    null !==
+                      (g = null !== (c = v.d) && void 0 !== c ? c : v.m22) &&
+                    void 0 !== g
+                      ? g
+                      : 1,
+                    null !==
+                      (p = null !== (u = v.e) && void 0 !== u ? u : v.m41) &&
+                    void 0 !== p
+                      ? p
+                      : 0,
+                    null !==
+                      (f = null !== (y = v.f) && void 0 !== y ? y : v.m42) &&
+                    void 0 !== f
+                      ? f
+                      : 0,
+                  ];
+                return (
+                  (x.a = w[0]),
+                  (x.b = w[1]),
+                  (x.c = w[2]),
+                  (x.d = w[3]),
+                  (x.e = w[4]),
+                  void (x.f = w[5])
+                );
+              }
+              isFinite(e + t + i + a + n + o) &&
+                ((x.a = e),
+                (x.b = t),
+                (x.c = i),
+                (x.d = a),
+                (x.e = n),
+                (x.f = o));
+            }),
+            (e.prototype.resetTransform = function () {
+              this.setTransform(1, 0, 0, 1, 0, 0);
+            }),
+            (e.prototype.getTransform = function () {
+              var e = this._s;
+              return new DOMMatrix([e.a, e.b, e.c, e.d, e.e, e.f]);
+            }),
+            (e.prototype.drawImage = function (e, t, i, a, n, o, r, s, l) {
+              var h = this._s;
+              if (!(h.alpha <= 0)) {
+                var d = this._texFor(e);
+                if (null !== d) {
+                  var m,
+                    c,
+                    g,
+                    u,
+                    y = 0,
+                    f = 0,
+                    x = d.w,
+                    v = d.h,
+                    w = arguments.length;
+                  if (
+                    (w >= 9
+                      ? ((y = t),
+                        (f = i),
+                        (x = a),
+                        (v = n),
+                        (m = o),
+                        (c = r),
+                        (g = s),
+                        (u = l))
+                      : w >= 5
+                        ? ((m = t), (c = i), (g = a), (u = n))
+                        : ((m = t), (c = i), (g = d.w), (u = d.h)),
+                    isFinite(y + f + x + v + m + c + g + u) &&
+                      0 !== x &&
+                      0 !== v &&
+                      0 !== g &&
+                      0 !== u)
+                  ) {
+                    (x < 0 && ((y += x), (x = -x)),
+                      v < 0 && ((f += v), (v = -v)),
+                      g < 0 && ((m += g), (g = -g)),
+                      u < 0 && ((c += u), (u = -u)));
+                    var _,
+                      S = g / x,
+                      b = u / v;
+                    if (
+                      (y < 0 && ((m -= y * S), (g += y * S), (x += y), (y = 0)),
+                      f < 0 && ((c -= f * b), (u += f * b), (v += f), (f = 0)),
+                      y + x > d.w)
+                    )
+                      ((x -= _ = y + x - d.w), (g -= _ * S));
+                    if (f + v > d.h) ((v -= _ = f + v - d.h), (u -= _ * b));
+                    if (!(x <= 0 || v <= 0)) {
+                      this._prep(h.blend, h.smooth);
+                      var C = p(h.alpha);
+                      if (1 === d.tiles.length)
+                        this._texQuad(
+                          d.tiles[0],
+                          d.w,
+                          d.h,
+                          y,
+                          f,
+                          x,
+                          v,
+                          m,
+                          c,
+                          g,
+                          u,
+                          C,
+                          this.edgeAA ? 0 : 32,
+                        );
+                      else
+                        for (
+                          var I = d.tile, M = Math.floor(f / I);
+                          M * I < f + v && M < d.tilesY;
+                          M++
+                        )
+                          for (
+                            var T = Math.floor(y / I);
+                            T * I < y + x && T < d.tilesX;
+                            T++
+                          ) {
+                            var E = Math.max(y, T * I),
+                              k = Math.max(f, M * I),
+                              L = Math.min(y + x, (T + 1) * I),
+                              A = Math.min(f + v, (M + 1) * I),
+                              F = Math.min(I, d.w - T * I),
+                              P = Math.min(I, d.h - M * I);
+                            this._texQuad(
+                              d.tiles[M * d.tilesX + T],
+                              F,
+                              P,
+                              E - T * I,
+                              k - M * I,
+                              L - E,
+                              A - k,
+                              m + (E - y) * S,
+                              c + (k - f) * b,
+                              (L - E) * S,
+                              (A - k) * b,
+                              C,
+                              32,
+                            );
+                          }
+                      d.batch = this._batch;
+                    }
+                  }
+                }
+              }
+            }),
+            (e.prototype.fillRect = function (e, t, i, a) {
+              var n = this._s;
+              if (
+                isFinite(e + t + i + a) &&
+                0 !== i &&
+                0 !== a &&
+                !(n.alpha <= 0)
+              ) {
+                var o = n.fillC;
+                if (null === o) {
+                  var r = this._subs,
+                    s = this._sub;
+                  return (
+                    this.beginPath(),
+                    this.rect(e, t, i, a),
+                    this.fill(),
+                    (this._subs = r),
+                    void (this._sub = s)
+                  );
+                }
+                if (!(o.a <= 0)) {
+                  if (
+                    0 === this._n &&
+                    0 === n.blend &&
+                    n.alpha >= 1 &&
+                    o.a >= 1 &&
+                    0 === n.b &&
+                    0 === n.c
+                  ) {
+                    var l = Math.min(n.a * e, n.a * (e + i)) + n.e,
+                      h = Math.max(n.a * e, n.a * (e + i)) + n.e,
+                      d = Math.min(n.d * t, n.d * (t + a)) + n.f,
+                      m = Math.max(n.d * t, n.d * (t + a)) + n.f;
+                    if (l <= 0 && d <= 0 && h >= this._w && m >= this._h) {
+                      var c = this.gl;
+                      return (
+                        c.clearColor(o.r / 255, o.g / 255, o.b / 255, 1),
+                        void c.clear(c.COLOR_BUFFER_BIT)
+                      );
+                    }
+                  }
+                  (this._prep(n.blend, n.smooth),
+                    this._texQuad(
+                      this._white,
+                      1,
+                      1,
+                      0,
+                      0,
+                      1,
+                      1,
+                      e,
+                      t,
+                      i,
+                      a,
+                      u(o, n.alpha),
+                      this.edgeAA ? 0 : 32,
+                    ));
+                }
+              }
+            }),
+            (e.prototype.strokeRect = function (e, t, i, a) {
+              if (isFinite(e + t + i + a)) {
+                var n = this._subs,
+                  o = this._sub;
+                (this.beginPath(),
+                  this.rect(e, t, i, a),
+                  this.stroke(),
+                  (this._subs = n),
+                  (this._sub = o));
+              }
+            }),
+            (e.prototype.clearRect = function (e, t, i, a) {
+              isFinite(e + t + i + a) &&
+                0 !== i &&
+                0 !== a &&
+                (this._prep(8, this._s.smooth),
+                this._texQuad(
+                  this._white,
+                  1,
+                  1,
+                  0.5,
+                  0.5,
+                  0,
+                  0,
+                  e,
+                  t,
+                  i,
+                  a,
+                  g(0, 0, 0, 255),
+                  16,
+                ));
+            }),
+            (e.prototype.beginPath = function () {
+              ((this._subs = []), (this._sub = null));
+            }),
+            (e.prototype._devPush = function (e, t, i) {
+              var a = this._s,
+                n = a.a * e + a.c * t + a.e,
+                o = a.b * e + a.d * t + a.f;
+              i || null === this._sub
+                ? ((this._sub = { p: [n, o], closed: !1 }),
+                  this._subs.push(this._sub))
+                : this._sub.p.push(n, o);
+            }),
+            (e.prototype.moveTo = function (e, t) {
+              isFinite(e + t) && this._devPush(e, t, !0);
+            }),
+            (e.prototype.lineTo = function (e, t) {
+              isFinite(e + t) && this._devPush(e, t, !1);
+            }),
+            (e.prototype.closePath = function () {
+              var e = this._sub;
+              null !== e &&
+                ((e.closed = !0),
+                (this._sub = { p: [e.p[0], e.p[1]], closed: !1 }),
+                this._subs.push(this._sub));
+            }),
+            (e.prototype.rect = function (e, t, i, a) {
+              isFinite(e + t + i + a) &&
+                (this._devPush(e, t, !0),
+                this._devPush(e + i, t, !1),
+                this._devPush(e + i, t + a, !1),
+                this._devPush(e, t + a, !1),
+                this.closePath());
+            }),
+            (e.prototype.arc = function (e, t, i, a, n, o) {
+              this.ellipse(e, t, i, i, 0, a, n, o);
+            }),
+            (e.prototype.ellipse = function (e, t, i, a, n, o, s, l) {
+              if (!(!isFinite(e + t + i + a + n + o + s) || i < 0 || a < 0)) {
+                var h;
+                l
+                  ? o - s >= r
+                    ? (h = -r)
+                    : ((h = (o - s) % r) < 0 && (h += r), (h = -h))
+                  : s - o >= r
+                    ? (h = r)
+                    : (h = (s - o) % r) < 0 && (h += r);
+                for (
+                  var d = this._s,
+                    m = Math.sqrt(
+                      Math.max(d.a * d.a + d.b * d.b, d.c * d.c + d.d * d.d),
+                    ),
+                    c = Math.max(i, a) * m,
+                    g = Math.abs(h) / r,
+                    u = Math.min(
+                      720,
+                      Math.max(
+                        1,
+                        Math.ceil((Math.abs(h) * c) / 3),
+                        Math.ceil(16 * g),
+                      ),
+                    ),
+                    p = Math.cos(n),
+                    y = Math.sin(n),
+                    f = 0;
+                  f <= u;
+                  f++
+                ) {
+                  var x = o + (h * f) / u,
+                    v = i * Math.cos(x),
+                    w = a * Math.sin(x);
+                  this._devPush(e + v * p - w * y, t + v * y + w * p, !1);
+                }
+              }
+            }),
+            (e.prototype.quadraticCurveTo = function (e, t, i, a) {
+              if (isFinite(e + t + i + a)) {
+                null === this._sub && this._devPush(e, t, !0);
+                for (
+                  var n = this._sub.p,
+                    o = this._s,
+                    r = n[n.length - 2],
+                    s = n[n.length - 1],
+                    l = o.a * e + o.c * t + o.e,
+                    h = o.b * e + o.d * t + o.f,
+                    d = o.a * i + o.c * a + o.e,
+                    m = o.b * i + o.d * a + o.f,
+                    c = 1;
+                  c <= 12;
+                  c++
+                ) {
+                  var g = c / 12,
+                    u = 1 - g;
+                  n.push(
+                    u * u * r + 2 * u * g * l + g * g * d,
+                    u * u * s + 2 * u * g * h + g * g * m,
+                  );
+                }
+              }
+            }),
+            (e.prototype.bezierCurveTo = function (e, t, i, a, n, o) {
+              if (isFinite(e + t + i + a + n + o)) {
+                null === this._sub && this._devPush(e, t, !0);
+                for (
+                  var r = this._sub.p,
+                    s = this._s,
+                    l = r[r.length - 2],
+                    h = r[r.length - 1],
+                    d = s.a * e + s.c * t + s.e,
+                    m = s.b * e + s.d * t + s.f,
+                    c = s.a * i + s.c * a + s.e,
+                    g = s.b * i + s.d * a + s.f,
+                    u = s.a * n + s.c * o + s.e,
+                    p = s.b * n + s.d * o + s.f,
+                    y = 1;
+                  y <= 16;
+                  y++
+                ) {
+                  var f = y / 16,
+                    x = 1 - f;
+                  r.push(
+                    x * x * x * l +
+                      3 * x * x * f * d +
+                      3 * x * f * f * c +
+                      f * f * f * u,
+                    x * x * x * h +
+                      3 * x * x * f * m +
+                      3 * x * f * f * g +
+                      f * f * f * p,
+                  );
+                }
+              }
+            }),
+            (e.prototype.arcTo = function (e, t, i, a, n) {
+              (c("arcTo is drawn as a corner"), this.lineTo(e, t));
+            }),
+            (e.prototype.clip = function () {
+              c("clip is not supported");
+            }),
+            (e.prototype.isPointInPath = function () {
+              return !1;
+            }),
+            (e.prototype.isPointInStroke = function () {
+              return !1;
+            }),
+            (e.prototype._gradT = function (e) {
+              var t = this._s,
+                i = t.a * t.d - t.b * t.c;
+              if (0 === i)
+                return function () {
+                  return 0;
+                };
+              var a = t.d / i,
+                n = -t.b / i,
+                o = -t.c / i,
+                r = t.a / i,
+                s = (t.c * t.f - t.d * t.e) / i,
+                l = (t.b * t.e - t.a * t.f) / i,
+                h = e.coords[0],
+                d = e.coords[1],
+                m = e.coords[2] - h,
+                c = e.coords[3] - d,
+                g = m * m + c * c;
+              return function (e, t) {
+                return 0 === g
+                  ? 0
+                  : ((a * e + o * t + s - h) * m +
+                      (n * e + r * t + l - d) * c) /
+                      g;
+              };
+            }),
+            (e.prototype._gradColor = function (e) {
+              var t = this._gradT(e),
+                i = this._s.alpha,
+                a = e.coords;
+              return a[0] === a[2] && a[1] === a[3]
+                ? function () {
+                    return 0;
+                  }
+                : function (a, n) {
+                    return e.colorAt(t(a, n), i);
+                  };
+            }),
+            (e.prototype.fill = function (e) {
+              if (void 0 === e || "string" == typeof e) {
+                var t = this._s,
+                  i = t.fillC;
+                if (!(t.alpha <= 0 || (null !== i && i.a <= 0))) {
+                  for (var a = [], n = 0, o = this._subs; n < o.length; n++) {
+                    (l = b(o[n].p, !0)).length >= 6 && a.push(l);
+                  }
+                  if (0 !== a.length) {
+                    var s =
+                      t.fill instanceof w && t.fill.linear ? t.fill : null;
+                    if (
+                      (null === i && null === s) ||
+                      1 !== a.length ||
+                      !(function (e) {
+                        for (
+                          var t = e.length / 2, i = 0, a = 0, n = 0;
+                          n < t;
+                          n++
+                        ) {
+                          var o = (n + 1) % t,
+                            s = (n + 2) % t,
+                            l = e[2 * o] - e[2 * n],
+                            h = e[2 * o + 1] - e[2 * n + 1],
+                            d = e[2 * s] - e[2 * o],
+                            m = e[2 * s + 1] - e[2 * o + 1],
+                            c = l * m - h * d;
+                          if (
+                            ((a += Math.atan2(c, l * d + h * m)),
+                            !(Math.abs(c) < 1e-9))
+                          ) {
+                            var g = c > 0 ? 1 : -1;
+                            if (0 === i) i = g;
+                            else if (g !== i) return !1;
+                          }
+                        }
+                        return Math.abs(a) < r + 0.1;
+                      })(a[0])
+                    )
+                      this._rasterPath(
+                        !1,
+                        "string" == typeof e ? e : "nonzero",
+                      );
+                    else {
+                      var l = a[0],
+                        h = null !== i ? u(i, t.alpha) : this._gradColor(s);
+                      this._prep(t.blend, t.smooth);
+                      for (var d = 2; d + 3 < l.length; d += 2)
+                        this._geo(
+                          l[0],
+                          l[1],
+                          l[d],
+                          l[d + 1],
+                          l[d + 2],
+                          l[d + 3],
+                          l[d + 2],
+                          l[d + 3],
+                          h,
+                        );
+                    }
+                  }
+                }
+              } else c("Path2D is not supported");
+            }),
+            (e.prototype.stroke = function (e) {
+              if (void 0 === e) {
+                var t = this._s,
+                  i = t.strokeC;
+                if (!(t.alpha <= 0 || (null !== i && i.a <= 0))) {
+                  t.dash.length > 0 && c("dashed lines are drawn solid");
+                  var a =
+                    t.stroke instanceof w && t.stroke.linear ? t.stroke : null;
+                  if (null !== i || null !== a) {
+                    var n =
+                      (t.lineWidth *
+                        Math.sqrt(Math.abs(t.a * t.d - t.b * t.c))) /
+                      2;
+                    if (n > 0) {
+                      for (
+                        var o = [], r = 0, s = this._subs;
+                        r < s.length;
+                        r++
+                      ) {
+                        var l = b((g = s[r]).p, g.closed);
+                        l.length >= 4 && o.push({ p: l, closed: g.closed });
+                      }
+                      var h = null === i || i.a * t.alpha < 1;
+                      if (h && o.length > 1) this._rasterPath(!0, "nonzero");
+                      else {
+                        for (var d = 0, m = o; d < m.length; d++) {
+                          var g = m[d];
+                          if (!this._joinsExact(g.p, g.closed, h))
+                            return void this._rasterPath(!0, "nonzero");
+                        }
+                        var p = null !== i ? u(i, t.alpha) : this._gradColor(a),
+                          y = null !== a ? this._gradT(a) : null;
+                        this._prep(t.blend, t.smooth);
+                        for (var f = 0, x = o; f < x.length; f++) {
+                          g = x[f];
+                          this._strokePoly(
+                            null !== a
+                              ? this._splitAtStops(g.p, g.closed, a, y)
+                              : g.p,
+                            g.closed,
+                            n,
+                            t.lineCap,
+                            p,
+                          );
+                        }
+                      }
+                    }
+                  } else this._rasterPath(!0, "nonzero");
+                }
+              } else c("Path2D is not supported");
+            }),
+            (e.prototype._joinsExact = function (e, t, i) {
+              for (
+                var a = this._s,
+                  n = e.length / 2,
+                  o = t ? n : n - 2,
+                  r =
+                    "miter" !== a.lineJoin || i ? 0 : Math.min(a.miterLimit, 4),
+                  s = 0;
+                s < o;
+                s++
+              ) {
+                var l = t ? (s - 1 + n) % n : s,
+                  h = (l + 1) % n,
+                  d = (l + 2) % n,
+                  m = e[2 * h] - e[2 * l],
+                  c = e[2 * h + 1] - e[2 * l + 1],
+                  g = e[2 * d] - e[2 * h],
+                  u = e[2 * d + 1] - e[2 * h + 1],
+                  p = Math.sqrt(m * m + c * c),
+                  y = Math.sqrt(g * g + u * u);
+                if (0 !== p && 0 !== y) {
+                  var f = (m * g + c * u) / (p * y);
+                  if (
+                    !(f >= 0.866) &&
+                    (0 === r || 1 / Math.sqrt((1 + f) / 2) > r)
+                  )
+                    return !1;
+                }
+              }
+              return !0;
+            }),
+            (e.prototype._splitAtStops = function (e, t, i, a) {
+              for (
+                var n = [], o = e.length / 2, r = t ? o : o - 1, s = 0;
+                s < o;
+                s++
+              )
+                if ((n.push(e[2 * s], e[2 * s + 1]), !(s >= r))) {
+                  var l = (s + 1) % o,
+                    h = a(e[2 * s], e[2 * s + 1]),
+                    d = a(e[2 * l], e[2 * l + 1]);
+                  if (h !== d) {
+                    for (var m = [], c = 0, g = i.stops; c < g.length; c++) {
+                      var u = g[c];
+                      u.o > Math.min(h, d) &&
+                        u.o < Math.max(h, d) &&
+                        m.push((u.o - h) / (d - h));
+                    }
+                    m.sort(function (e, t) {
+                      return e - t;
+                    });
+                    for (var p = 0, y = m; p < y.length; p++) {
+                      var f = y[p];
+                      n.push(
+                        e[2 * s] + (e[2 * l] - e[2 * s]) * f,
+                        e[2 * s + 1] + (e[2 * l + 1] - e[2 * s + 1]) * f,
+                      );
+                    }
+                  }
+                }
+              return n;
+            }),
+            (e.prototype._strokePoly = function (e, t, i, a, n) {
+              var o = e.length / 2,
+                r = t ? o : o - 1;
+              if (!(r < 1 || (t && o < 3))) {
+                for (
+                  var s = new Float64Array(r), l = new Float64Array(r), h = 0;
+                  h < r;
+                  h++
+                ) {
+                  var d = e[2 * (M = (h + 1) % o)] - e[2 * h],
+                    m = e[2 * M + 1] - e[2 * h + 1],
+                    c = Math.sqrt(d * d + m * m) || 1;
+                  ((s[h] = d / c), (l[h] = m / c));
+                }
+                var g = new Float64Array(2 * o),
+                  u = new Float64Array(2 * o);
+                for (h = 0; h < o; h++) {
+                  var p = void 0,
+                    y = void 0,
+                    f = i,
+                    x = e[2 * h],
+                    v = e[2 * h + 1];
+                  if (t || (0 !== h && h !== o - 1)) {
+                    var w = (h - 1 + r) % r,
+                      _ = h % r;
+                    ((p = -l[w] - l[_]), (y = s[w] + s[_]));
+                    var S = Math.sqrt(p * p + y * y);
+                    if (S < 1e-6) ((p = -l[_]), (y = s[_]));
+                    else {
+                      y /= S;
+                      var b = (p /= S) * -l[_] + y * s[_];
+                      f = i / Math.max(b, 1 / 4);
+                    }
+                  } else {
+                    var C = 0 === h ? 0 : r - 1;
+                    if (((p = -l[C]), (y = s[C]), "square" === a)) {
+                      var I = 0 === h ? -1 : 1;
+                      ((x += s[C] * i * I), (v += l[C] * i * I));
+                    }
+                  }
+                  ((g[2 * h] = x + p * f),
+                    (g[2 * h + 1] = v + y * f),
+                    (u[2 * h] = x - p * f),
+                    (u[2 * h + 1] = v - y * f));
+                }
+                for (h = 0; h < r; h++) {
+                  var M = (h + 1) % o;
+                  this._geo(
+                    g[2 * h],
+                    g[2 * h + 1],
+                    g[2 * M],
+                    g[2 * M + 1],
+                    u[2 * M],
+                    u[2 * M + 1],
+                    u[2 * h],
+                    u[2 * h + 1],
+                    n,
+                  );
+                }
+                t ||
+                  "round" !== a ||
+                  (this._capFan(e[0], e[1], -s[0], -l[0], i, n),
+                  this._capFan(
+                    e[2 * (o - 1)],
+                    e[2 * (o - 1) + 1],
+                    s[r - 1],
+                    l[r - 1],
+                    i,
+                    n,
+                  ));
+              }
+            }),
+            (e.prototype._capFan = function (e, t, i, a, n, o) {
+              for (
+                var r = Math.min(64, Math.max(4, Math.ceil((Math.PI * n) / 3))),
+                  s = -a,
+                  l = i,
+                  h = e - s * n,
+                  d = t - l * n,
+                  m = 1;
+                m <= r;
+                m++
+              ) {
+                var c = -Math.PI / 2 + (Math.PI * m) / r,
+                  g = Math.cos(c),
+                  u = Math.sin(c),
+                  p = e + (i * g + s * u) * n,
+                  y = t + (a * g + l * u) * n;
+                (this._geo(e, t, h, d, p, y, p, y, o), (h = p), (d = y));
+              }
+            }),
+            (e.prototype._rasterPath = function (e, t) {
+              for (
+                var i = this._s,
+                  a = e ? i.strokeC : i.fillC,
+                  n = e ? i.stroke : i.fill,
+                  o = Math.sqrt(
+                    Math.max(i.a * i.a + i.b * i.b, i.c * i.c + i.d * i.d),
+                  ),
+                  r = e
+                    ? (i.lineWidth *
+                        o *
+                        ("miter" === i.lineJoin
+                          ? Math.max(1, Math.min(i.miterLimit, 10))
+                          : 1)) /
+                        2 +
+                      2
+                    : 2,
+                  s = 1 / 0,
+                  l = 1 / 0,
+                  h = -1 / 0,
+                  d = -1 / 0,
+                  m = 0,
+                  c = this._subs;
+                m < c.length;
+                m++
+              )
+                for (var g = c[m], y = 0; y < g.p.length; y += 2)
+                  ((s = Math.min(s, g.p[y])),
+                    (h = Math.max(h, g.p[y])),
+                    (l = Math.min(l, g.p[y + 1])),
+                    (d = Math.max(d, g.p[y + 1])));
+              var f = Math.max(0, Math.floor(s - r)),
+                x = Math.max(0, Math.floor(l - r)),
+                v = Math.min(this._w, Math.ceil(h + r)) - f,
+                w = Math.min(this._h, Math.ceil(d + r)) - x;
+              if (v > 0 && w > 0) {
+                var S = this._subs,
+                  b = this._raster(v, w, function (o) {
+                    (o.setTransform(1, 0, 0, 1, -f, -x), o.beginPath());
+                    for (var r = 0, s = S; r < s.length; r++) {
+                      var l = s[r];
+                      if (!(l.p.length < 2)) {
+                        o.moveTo(l.p[0], l.p[1]);
+                        for (var h = 2; h < l.p.length; h += 2)
+                          o.lineTo(l.p[h], l.p[h + 1]);
+                        l.closed && o.closePath();
+                      }
+                    }
+                    (o.setTransform(i.a, i.b, i.c, i.d, i.e - f, i.f - x),
+                      e
+                        ? ((o.strokeStyle = null !== a ? "#fff" : _(n)),
+                          (o.lineWidth = i.lineWidth),
+                          (o.lineCap = i.lineCap),
+                          (o.lineJoin = i.lineJoin),
+                          (o.miterLimit = i.miterLimit),
+                          o.setLineDash(i.dash),
+                          (o.lineDashOffset = i.dashOffset),
+                          o.stroke())
+                        : ((o.fillStyle = null !== a ? "#fff" : _(n)),
+                          o.fill(t)));
+                  });
+                null !== b &&
+                  this._drawRegion(
+                    b,
+                    f,
+                    x,
+                    null !== a ? u(a, i.alpha) : p(i.alpha),
+                    i.blend,
+                  );
+              }
+            }),
+            (e.prototype._measSync = function () {
+              var e = this._s,
+                t =
+                  e.font +
+                  "|" +
+                  e.textAlign +
+                  "|" +
+                  e.textBaseline +
+                  "|" +
+                  e.direction;
+              if (t !== this._measKey) {
+                var i = this._meas;
+                ((i.font = e.font),
+                  (i.textAlign = e.textAlign),
+                  (i.textBaseline = e.textBaseline),
+                  (i.direction = e.direction),
+                  (this._measKey = t));
+              }
+              return this._meas;
+            }),
+            (e.prototype.measureText = function (e) {
+              return this._measSync().measureText(e);
+            }),
+            (e.prototype.fillText = function (e, t, i, a) {
+              this._text(!1, e, t, i, arguments.length >= 4 ? a : void 0);
+            }),
+            (e.prototype.strokeText = function (e, t, i, a) {
+              this._text(!0, e, t, i, arguments.length >= 4 ? a : void 0);
+            }),
+            (e.prototype._text = function (e, t, i, a, n) {
+              var o = this._s,
+                r = e ? o.strokeC : o.fillC,
+                s = e ? o.stroke : o.fill;
+              if (
+                ((t = String(t)),
+                !(
+                  o.alpha <= 0 ||
+                  0 === t.length ||
+                  !isFinite(i + a) ||
+                  (null !== r && r.a <= 0)
+                ) &&
+                  (void 0 === n || n > 0))
+              ) {
+                var l,
+                  h = o.a * i + o.c * a + o.e,
+                  d = o.b * i + o.d * a + o.f,
+                  m = Math.floor(h),
+                  c = Math.floor(d),
+                  g = Math.round(4 * (h - m)) / 4,
+                  y = Math.round(4 * (d - c)) / 4,
+                  f = e ? o.lineWidth : 0,
+                  x = "";
+                if (
+                  (null !== r &&
+                    ((x =
+                      (e ? "S" + f + o.lineJoin : "F") +
+                      "|" +
+                      o.font +
+                      "|" +
+                      o.textAlign +
+                      "|" +
+                      o.textBaseline +
+                      "|" +
+                      o.direction +
+                      "|" +
+                      n +
+                      "|" +
+                      o.a.toFixed(3) +
+                      "," +
+                      o.b.toFixed(3) +
+                      "," +
+                      o.c.toFixed(3) +
+                      "," +
+                      o.d.toFixed(3) +
+                      "|" +
+                      g +
+                      "," +
+                      y +
+                      "|" +
+                      t),
+                    (l = this._textCache.get(x))),
+                  void 0 === l)
+                ) {
+                  var v = this._measSync().measureText(t),
+                    w = 2 + f,
+                    S = -(v.actualBoundingBoxLeft + w),
+                    b = v.actualBoundingBoxRight + w,
+                    C = -(v.actualBoundingBoxAscent + w),
+                    I = v.actualBoundingBoxDescent + w,
+                    M = [
+                      o.a * S + o.c * C,
+                      o.a * b + o.c * C,
+                      o.a * b + o.c * I,
+                      o.a * S + o.c * I,
+                    ],
+                    T = [
+                      o.b * S + o.d * C,
+                      o.b * b + o.d * C,
+                      o.b * b + o.d * I,
+                      o.b * S + o.d * I,
+                    ],
+                    E = Math.floor(g + Math.min(M[0], M[1], M[2], M[3])),
+                    k = Math.floor(y + Math.min(T[0], T[1], T[2], T[3])),
+                    L = Math.ceil(g + Math.max(M[0], M[1], M[2], M[3])) - E,
+                    A = Math.ceil(y + Math.max(T[0], T[1], T[2], T[3])) - k;
+                  if (
+                    m + E > this._w ||
+                    c + k > this._h ||
+                    m + E + L < 0 ||
+                    c + k + A < 0
+                  )
+                    return;
+                  var F = this._raster(L, A, function (i) {
+                    (i.setTransform(o.a, o.b, o.c, o.d, g - E, y - k),
+                      (i.font = o.font),
+                      (i.textAlign = o.textAlign),
+                      (i.textBaseline = o.textBaseline),
+                      (i.direction = o.direction),
+                      e
+                        ? ((i.strokeStyle = null !== r ? "#fff" : _(s)),
+                          (i.lineWidth = o.lineWidth),
+                          (i.lineJoin = o.lineJoin),
+                          (i.lineCap = o.lineCap),
+                          (i.miterLimit = o.miterLimit),
+                          void 0 !== n
+                            ? i.strokeText(t, 0, 0, n)
+                            : i.strokeText(t, 0, 0))
+                        : ((i.fillStyle = null !== r ? "#fff" : _(s)),
+                          void 0 !== n
+                            ? i.fillText(t, 0, 0, n)
+                            : i.fillText(t, 0, 0)));
+                  });
+                  if (null === F) return;
+                  ((l = { reg: F, left: E, top: k }),
+                    "" !== x && F.atlas && this._textCache.set(x, l));
+                }
+                this._drawRegion(
+                  l.reg,
+                  m + l.left,
+                  c + l.top,
+                  null !== r ? u(r, o.alpha) : p(o.alpha),
+                  o.blend,
+                );
+              }
+            }),
+            (e.prototype.createLinearGradient = function (e, t, i, a) {
+              return new w(this._meas.createLinearGradient(e, t, i, a), !0, [
+                e,
+                t,
+                i,
+                a,
+              ]);
+            }),
+            (e.prototype.createRadialGradient = function (e, t, i, a, n, o) {
+              return new w(
+                this._meas.createRadialGradient(e, t, i, a, n, o),
+                !1,
+                [e, t, i, a, n, o],
+              );
+            }),
+            (e.prototype.createPattern = function (e, t) {
+              return this._meas.createPattern(e, t);
+            }),
+            (e.prototype.createImageData = function (e, t) {
+              return this._meas.createImageData(e, t);
+            }),
+            (e.prototype.getImageData = function (e, t, i, a) {
+              return (
+                c("getImageData on the world returns nothing"),
+                this._meas.createImageData(i, a)
+              );
+            }),
+            (e.prototype.putImageData = function () {
+              c("putImageData on the world is not supported");
+            }),
+            (e.prototype.getContextAttributes = function () {
+              return { alpha: !1, desynchronized: !1 };
+            }),
+            (e.prototype.isContextLost = function () {
+              return this._lost;
+            }),
+            e
+          );
+        })();
+        t.GLCanvas2D = I;
+        var M = document.getElementById("canvas"),
+          T = M.getContext("2d");
+        function E() {
+          try {
+            return "2d" === localStorage.getItem("slayRenderer");
+          } catch (e) {
+            return !1;
+          }
+        }
+        ((t.canvasRendererChosen = E),
+          (t.chooseCanvasRenderer = function (e) {
+            try {
+              e
+                ? localStorage.setItem("slayRenderer", "2d")
+                : localStorage.removeItem("slayRenderer");
+            } catch (e) {}
+          }),
+          (t.glWorld = (function () {
+            var e = (function () {
+              var e = "";
+              try {
+                e = new URLSearchParams(location.search).get("renderer") || "";
+              } catch (e) {}
+              return "" !== e ? e : E() ? "2d" : "";
+            })();
+            if ("2d" === e || "undefined" == typeof WebGL2RenderingContext)
+              return null;
+            var t = document.createElement("canvas");
+            ((t.id = "worldCanvas"),
+              t.setAttribute("oncontextmenu", "return false;"),
+              (t.style.cssText =
+                "position: absolute; top: 0; left: 0; margin: 0; padding: 0; display: block; pointer-events: none;"));
+            var i = t.getContext("webgl2", {
+              alpha: !1,
+              antialias: !1,
+              depth: !1,
+              stencil: !1,
+              premultipliedAlpha: !0,
+              preserveDrawingBuffer: !1,
+              powerPreference: "high-performance",
+              failIfMajorPerformanceCaveat: "webgl" !== e,
+            });
+            if (null === i) return null;
+            try {
+              var a = new I(t, i);
+              return (
+                M.parentNode.insertBefore(t, M),
+                (M.style.opacity = "0"),
+                S(),
+                a
+              );
+            } catch (e) {
+              return (console.error(e), null);
+            }
+          })()),
+          (t.worldCtx = null !== t.glWorld ? t.glWorld : T),
+          (t.clearScreen = function () {
+            (null !== t.glWorld && t.glWorld.beginFrame(),
+              (t.worldCtx.fillStyle = "black"),
+              t.worldCtx.fillRect(0, 0, window.innerWidth, window.innerHeight),
+              null !== t.glWorld && t.glWorld.endFrame());
+          }),
+          (window.__slayRenderer = null !== t.glWorld ? t.glWorld : "2d"),
+          (t.worldSourceCtxSettings = function () {
+            return null !== t.glWorld ? { willReadFrequently: !0 } : void 0;
+          }),
+          (t.resizeWorld = function (e, i) {
+            (null !== t.glWorld && t.glWorld.resize(e, i),
+              (t.worldCtx.imageSmoothingEnabled = !1));
+          }),
+          (t.captureScreen = function (e) {
+            if (null !== t.glWorld) {
+              var i = t.glWorld,
+                a = !1;
+              (i.captureNextFrame(function (t) {
+                a || ((a = !0), e(t));
+              }),
+                setTimeout(function () {
+                  a || ((a = !0), e(i.compose()));
+                }, 1500));
+            } else e(M);
+          }));
       },
       7899: (e, t, i) => {
         "use strict";
@@ -27575,15 +30375,15 @@
                   (this.y = l),
                   (this.vecX = p - this.x),
                   (this.vecY = y - this.y));
-                var w = Math.sqrt(
+                var v = Math.sqrt(
                   this.vecX * this.vecX + this.vecY * this.vecY,
                 );
-                (0 === w && (w = 0.01),
+                (0 === v && (v = 0.01),
                   (this.z = 0.6),
-                  (this.vecH = 0.12 * Math.pow(w, 0.25)));
-                var v = 0.065 * w;
-                ((this.vecX *= v / w),
-                  (this.vecY *= v / w),
+                  (this.vecH = 0.12 * Math.pow(v, 0.25)));
+                var w = 0.065 * v;
+                ((this.vecX *= w / v),
+                  (this.vecY *= w / v),
                   (this.groundBounceCounter = 0),
                   (this.lastBlockHeight = 0),
                   (this.tickOfDeath = e.ticksCounter + 999999),
@@ -28220,8 +31020,8 @@
                       );
                     }
                     var x = (this.x - this.game.cameraX) * this.game.FIELD_SIZE,
-                      w = (this.y - this.game.cameraY) * this.game.FIELD_SIZE,
-                      v = s.imgCoords[this.object.img[0]];
+                      v = (this.y - this.game.cameraY) * this.game.FIELD_SIZE,
+                      w = s.imgCoords[this.object.img[0]];
                     return (
                       this.object &&
                         this.object.emitsPoison &&
@@ -28231,28 +31031,28 @@
                         )),
                       c.drawImage(
                         u.imgs.miscSheet,
-                        v.x,
-                        v.y,
-                        v.w,
-                        v.h,
-                        x - (v.w * this.game.SCALE_FACTOR) / 2,
-                        w - (v.h * this.game.SCALE_FACTOR) / 2 - 0,
-                        v.w * this.game.SCALE_FACTOR,
-                        v.h * this.game.SCALE_FACTOR,
+                        w.x,
+                        w.y,
+                        w.w,
+                        w.h,
+                        x - (w.w * this.game.SCALE_FACTOR) / 2,
+                        v - (w.h * this.game.SCALE_FACTOR) / 2 - 0,
+                        w.w * this.game.SCALE_FACTOR,
+                        w.h * this.game.SCALE_FACTOR,
                       ),
                       (c.globalAlpha = 1),
-                      void (this.isMine && this._drawBlink(e, x, w))
+                      void (this.isMine && this._drawBlink(e, x, v))
                     );
                   }
-                  var S = e - this.tickOfBirth;
-                  if (S < 25)
+                  var _ = e - this.tickOfBirth;
+                  if (_ < 25)
                     for (
-                      var b = 0, _ = this.lightPillarsTop;
-                      b < _.length;
-                      b++
+                      var S = 0, b = this.lightPillarsTop;
+                      S < b.length;
+                      S++
                     ) {
-                      var C = _[b];
-                      this.updateAndDrawPillar(C, S);
+                      var C = b[S];
+                      this.updateAndDrawPillar(C, _);
                     }
                   c.globalAlpha = 1;
                   var I = this.game.SCALE_FACTOR * this.imgScale,
@@ -28285,7 +31085,7 @@
                       (this.y + this.yOffset / 16 - 0.2 - this.game.cameraY) *
                         this.game.FIELD_SIZE +
                       (8 - M.h) * I;
-                  ((c.globalAlpha = S < 8 ? Math.max(S / 8, 0) : 1),
+                  ((c.globalAlpha = _ < 8 ? Math.max(_ / 8, 0) : 1),
                     c.drawImage(
                       u.imgs.miscSheet,
                       M.x,
@@ -28387,8 +31187,8 @@
                         (c.globalAlpha = 1)),
                       this.animation.muzzleFlash && this.lastTickFire >= e - 2)
                     ) {
-                      var B = this.animation.muzzleFlash,
-                        D = Math.floor(0.5 * e) % 2;
+                      var D = this.animation.muzzleFlash,
+                        B = Math.floor(0.5 * e) % 2;
                       ((o =
                         (this.x - this.game.cameraX) * this.game.FIELD_SIZE -
                         22 * I),
@@ -28398,8 +31198,8 @@
                           22 * I),
                         c.drawImage(
                           u.imgs.miscSheet,
-                          B.x + 44 * this.direction,
-                          B.y + 44 * D,
+                          D.x + 44 * this.direction,
+                          D.y + 44 * B,
                           44,
                           44,
                           o - 0 * I + L,
@@ -28409,14 +31209,14 @@
                         ));
                     }
                   }
-                  if (S < 25)
+                  if (_ < 25)
                     for (
                       var O = 0, R = this.lightPillarsBottom;
                       O < R.length;
                       O++
                     ) {
                       C = R[O];
-                      this.updateAndDrawPillar(C, S);
+                      this.updateAndDrawPillar(C, _);
                     }
                   if (((c.globalAlpha = 1), this.ability === a.abilities[0])) {
                     for (
@@ -28463,20 +31263,20 @@
                             (G.y - 1 - this.game.cameraY) *
                             this.game.FIELD_SIZE,
                           j = q - G.speed * W * this.game.FIELD_SIZE,
-                          Z =
+                          X =
                             q -
                             (G.speed * W * 1.5 - 1.2) * this.game.FIELD_SIZE;
                         (W < 500 && (c.globalAlpha = W / 500),
                           G.tickOfDeath - e < 10 &&
                             (c.globalAlpha = (G.tickOfDeath - e) / 10));
-                        var X = c.createLinearGradient(Y, Z, z, j);
-                        (X.addColorStop(0, "rgba(180, 255, 170, 0.0)"),
-                          X.addColorStop(0.5, "rgba(180, 255, 170, 0.3)"),
-                          X.addColorStop(1, "rgba(180, 255, 170, 0.0)"),
-                          (c.strokeStyle = X),
+                        var Z = c.createLinearGradient(Y, X, z, j);
+                        (Z.addColorStop(0, "rgba(180, 255, 170, 0.0)"),
+                          Z.addColorStop(0.5, "rgba(180, 255, 170, 0.3)"),
+                          Z.addColorStop(1, "rgba(180, 255, 170, 0.0)"),
+                          (c.strokeStyle = Z),
                           c.beginPath(),
                           c.moveTo(z, j),
-                          c.lineTo(Y, Z),
+                          c.lineTo(Y, X),
                           c.stroke(),
                           (c.globalAlpha = 1));
                       }
@@ -28650,15 +31450,15 @@
               y,
               f = document.createElement("div");
             for (var x in ((f.className = "hotkeysWrapper"), r.commandNames)) {
-              var w = document.createElement("div");
-              ((w.className = "hotkeySubDiv"), f.appendChild(w));
-              var v = l.lang.get(t.commandNameLabels[x]);
+              var v = document.createElement("div");
+              ((v.className = "hotkeySubDiv"), f.appendChild(v));
+              var w = l.lang.get(t.commandNameLabels[x]);
               if (
-                ("" === v && (v = t.commandNameLabels[x]),
-                (w.innerText = v),
+                ("" === w && (w = t.commandNameLabels[x]),
+                (v.innerText = w),
                 void 0 !== d[x])
               ) {
-                var S =
+                var _ =
                   ((o = d[x].x),
                   (m = d[x].y),
                   (c = d[x].w),
@@ -28669,15 +31469,15 @@
                   (y.height = g),
                   y.getContext("2d").drawImage(u, o, m, c, g, 0, 0, c, g),
                   y);
-                ((S.className = "hotkeyImg"), w.appendChild(S));
+                ((_.className = "hotkeyImg"), v.appendChild(_));
               }
-              var b = document.createElement("button");
-              (b.setAttribute("data-key", x),
-                (b.className = "hotkey_button withClickSound"),
-                (b.id = "hotkey_" + x),
-                (b.innerText = (0, r.getKeyName)(r.commandKeys[x])),
-                (b.onclick = s.UI.changeHotkey1),
-                w.appendChild(b));
+              var S = document.createElement("button");
+              (S.setAttribute("data-key", x),
+                (S.className = "hotkey_button withClickSound"),
+                (S.id = "hotkey_" + x),
+                (S.innerText = (0, r.getKeyName)(r.commandKeys[x])),
+                (S.onclick = s.UI.changeHotkey1),
+                v.appendChild(S));
             }
             (i.appendChild(f),
               (0, h.showPopup)(p, {
@@ -28711,14 +31511,14 @@
           y = m.querySelector(".rewards .icon"),
           f = m.querySelector(".rewards .frame .label"),
           x = 0,
-          w = [];
+          v = [];
         ((t.openChest = {
           show0: function (e, i, a) {
-            (w.push({ chestId: e, gold: i, loot: a }), t.openChest.show());
+            (v.push({ chestId: e, gold: i, loot: a }), t.openChest.show());
           },
           show: function () {
-            if (!("none" !== d.style.display || w.length <= 0)) {
-              var e = w.splice(0, 1)[0];
+            if (!("none" !== d.style.display || v.length <= 0)) {
+              var e = v.splice(0, 1)[0];
               if (
                 (s.Skin_.close(),
                 l.Sound.playSound("open_chest"),
@@ -28778,11 +31578,11 @@
           y = document.getElementById("friendsList"),
           f = document.getElementById("friendsListContent"),
           x = document.getElementById("chatDiv"),
-          w = document.getElementById("chatDivContentInner"),
-          v = document.getElementById("chatDivInput"),
-          S = document.getElementById("chatDivTitle"),
-          b = document.getElementById("friendListFriendsButton"),
-          _ = document.getElementById("friendListPendingButton"),
+          v = document.getElementById("chatDivContentInner"),
+          w = document.getElementById("chatDivInput"),
+          _ = document.getElementById("chatDivTitle"),
+          S = document.getElementById("friendListFriendsButton"),
+          b = document.getElementById("friendListPendingButton"),
           C = document.getElementById("friendListFriendsButtonCount"),
           I = document.getElementById("friendListPendingButtonCount"),
           M = null,
@@ -28800,7 +31600,7 @@
           F = null,
           P = null,
           N = null,
-          B = function (e, t) {
+          D = function (e, t) {
             null === A || A.readyState !== WebSocket.OPEN
               ? t &&
                 R(function () {
@@ -28808,8 +31608,8 @@
                 })
               : A.send(JSON.stringify(e));
           },
-          D = function () {
-            B({ gcHistory: { channel: "global", limit: 25 } });
+          B = function () {
+            D({ gcHistory: { channel: "global", limit: 25 } });
           },
           O = function (e) {
             var t,
@@ -28820,7 +31620,7 @@
                 var l = s[r];
                 K(l);
               }
-              X();
+              Z();
             }
             if (
               (void 0 !== i.id && (P = i.id),
@@ -28845,9 +31645,9 @@
               var h = k.find(function (e) {
                 return e.chatParticipant.id === i.fUpd.id;
               });
-              if (void 0 === h) return (K(i.fUpd), void X());
+              if (void 0 === h) return (K(i.fUpd), void Z());
               if (i.fUpd.status === n.FriendStatus.NotFriends)
-                return (h.div.remove(), k.splice(k.indexOf(h), 1), void X());
+                return (h.div.remove(), k.splice(k.indexOf(h), 1), void Z());
               (void 0 !== i.fUpd.name &&
                 h.chatParticipant.name !== i.fUpd.name &&
                 ((h.chatParticipant.name = i.fUpd.name),
@@ -28876,7 +31676,7 @@
                     ? "imgs/friend/online.png"
                     : "imgs/friend/offline.png"),
                   (h.div.className = V(h)),
-                  X()),
+                  Z()),
                 void 0 !== i.fUpd.status &&
                   h.status !== i.fUpd.status &&
                   ((h.status =
@@ -28884,7 +31684,7 @@
                       ? t
                       : n.FriendStatus.NotFriends),
                   (h.div.className = V(h)),
-                  X()));
+                  Z()));
             }
           },
           R = function (e) {
@@ -28910,12 +31710,12 @@
           var t = e.detail;
           if (null !== t && "object" == typeof t) {
             var i = { gc: t.message, gcChannel: t.channel };
-            B(i);
+            D(i);
           }
         }),
           window.addEventListener("globalChatHistoryRequest", function (e) {
             var t = e.detail;
-            B({ gcHistory: t }, !0);
+            D({ gcHistory: t }, !0);
           }),
           window.addEventListener("globalChatModerate", function (e) {
             var t = e.detail;
@@ -28923,7 +31723,7 @@
               var i = {
                 gcMod: { channel: t.channel, id: t.id, action: t.action },
               };
-              B(i);
+              D(i);
             }
           }),
           window.addEventListener("friendChatSend", function (e) {
@@ -28937,7 +31737,7 @@
               var i = (t.message || "").trim();
               if (0 !== i.length) {
                 var a = { m: i, p: t.id };
-                B(a);
+                D(a);
               }
             }
           }),
@@ -28979,15 +31779,15 @@
                 null !== A && (A.close(), (A = null)),
                 (F = null),
                 (N = null),
-                (S.innerHTML = ""),
-                (w.innerHTML = ""),
-                X(),
+                (_.innerHTML = ""),
+                (v.innerHTML = ""),
+                Z(),
                 H(),
                 window.dispatchEvent(new CustomEvent("chatAuthReset")),
                 t.socialService.connectGuest());
             },
             connectGuest: function () {
-              R(D);
+              R(B);
             },
             login: function (e, t, i) {
               (window.dispatchEvent(new CustomEvent("chatAuthReset")),
@@ -29081,7 +31881,7 @@
                 })(e.s);
               if (void 0 !== t && null !== i) {
                 var n = q(t);
-                (e.h && !e.u) || Z(n, !1);
+                (e.h && !e.u) || X(n, !1);
                 var o =
                     n.div.scrollTop + n.div.clientHeight === n.div.scrollHeight,
                   r = document.createElement("div");
@@ -29166,8 +31966,8 @@
               (a.onclick = function () {
                 (r.Sound.playSound("click"),
                   j(h, !0),
-                  v.focus(),
-                  (w.scrollTop = w.scrollHeight),
+                  w.focus(),
+                  (v.scrollTop = v.scrollHeight),
                   H());
               }),
               L.push(h),
@@ -29185,10 +31985,10 @@
               (N = e),
               (e.countUnreadMessages = 0),
               z(e),
-              Z(e, !0),
-              t || S.prepend(e.titleDiv));
+              X(e, !0),
+              t || _.prepend(e.titleDiv));
           },
-          Z = function (e, t) {
+          X = function (e, t) {
             window.dispatchEvent(
               new CustomEvent("friendChatOpen", {
                 detail: {
@@ -29200,33 +32000,33 @@
               }),
             );
           };
-        ((0, g.attachEmoteAutocomplete)(v),
-          (v.onkeydown = function (e) {
+        ((0, g.attachEmoteAutocomplete)(w),
+          (w.onkeydown = function (e) {
             if (13 === e.keyCode) {
               if (null === A || null === N) return;
-              var t = v.value.trim();
+              var t = w.value.trim();
               if (0 === t.length) return;
               var i = { m: t, p: N.friend.chatParticipant.id };
-              (A.send(JSON.stringify(i)), (v.value = ""));
+              (A.send(JSON.stringify(i)), (w.value = ""));
             }
+          }),
+          (S.onclick = function () {
+            S.classList.contains("background") &&
+              (r.Sound.playSound("click"),
+              S.classList.remove("background"),
+              b.classList.add("background"),
+              Z());
           }),
           (b.onclick = function () {
             b.classList.contains("background") &&
               (r.Sound.playSound("click"),
               b.classList.remove("background"),
-              _.classList.add("background"),
-              X());
-          }),
-          (_.onclick = function () {
-            _.classList.contains("background") &&
-              (r.Sound.playSound("click"),
-              _.classList.remove("background"),
-              b.classList.add("background"),
-              X());
+              S.classList.add("background"),
+              Z());
           }));
-        var X = function () {
+        var Z = function () {
             f.innerHTML = "";
-            var e = !_.classList.contains("background");
+            var e = !b.classList.contains("background");
             if (((f.className = e ? "listPending" : "listFriends"), e)) {
               var t,
                 i = k.filter(function (e) {
@@ -29280,17 +32080,17 @@
                 f.appendChild(g.div);
               }
             }
-            for (var x = 0, w = 0, v = 0, S = k; v < S.length; v++) {
-              var b = S[v];
-              b.chatParticipant.isOnline && b.status === n.FriendStatus.Friends
+            for (var x = 0, v = 0, w = 0, _ = k; w < _.length; w++) {
+              var S = _[w];
+              S.chatParticipant.isOnline && S.status === n.FriendStatus.Friends
                 ? x++
-                : b.status === n.FriendStatus.RequestReceived && w++;
+                : S.status === n.FriendStatus.RequestReceived && v++;
             }
             if (
               ((C.innerText = x.toString()),
-              (I.innerText = w.toString()),
+              (I.innerText = v.toString()),
               (C.style.display = x > 0 ? "" : "none"),
-              (I.style.display = w > 0 ? "" : "none"),
+              (I.style.display = v > 0 ? "" : "none"),
               null === M)
             ) {
               var T = document.getElementById("btnFriends");
@@ -29336,18 +32136,18 @@
             ((p.className = "friendWholeNameSpan"), g.appendChild(p));
             var f = G(null !== (t = e.clan_tag) && void 0 !== t ? t : ""),
               x = f[0],
-              w = f[1];
+              v = f[1];
             (p.appendChild(x),
               (x.style.display =
                 void 0 !== e.clan_tag && e.clan_tag.length > 0 ? "" : "none"));
-            var v = W(
+            var w = W(
               e.id,
               null !== (i = e.name) && void 0 !== i ? i : "",
               a.nameColors[null !== (o = e.color) && void 0 !== o ? o : 200] ||
                 a.nameColors[200],
             );
-            p.appendChild(v);
-            var S = (function (e) {
+            p.appendChild(w);
+            var _ = (function (e) {
                 var t = document.createElement("span");
                 t.className = "friendServer";
                 var i = document.createElement("span");
@@ -29364,9 +32164,9 @@
                   [t, n]
                 );
               })(null !== (s = e.serverIndex) && void 0 !== s ? s : 0),
-              b = S[0],
-              _ = S[1];
-            g.appendChild(b);
+              S = _[0],
+              b = _[1];
+            g.appendChild(S);
             var C = {
               chatParticipant: {
                 id: e.id,
@@ -29380,10 +32180,10 @@
               },
               div: g,
               clanSpan: x,
-              clanTextSpan: w,
-              nameSpan: v,
-              serverSpan: b,
-              serverTextSpan: _,
+              clanTextSpan: v,
+              nameSpan: w,
+              serverSpan: S,
+              serverTextSpan: b,
               onlineImg: u,
               status:
                 null !== (c = e.status) && void 0 !== c
@@ -29521,11 +32321,11 @@
           y = i(9384),
           f = i(262),
           x = i(4092),
-          w = i(1671),
-          v = i(212),
-          S = i(4949),
-          b = i(6543),
-          _ = i(518),
+          v = i(1671),
+          w = i(212),
+          _ = i(4949),
+          S = i(6543),
+          b = i(518),
           C = i(3625),
           I = i(614),
           M = i(7540),
@@ -29537,8 +32337,8 @@
           F = i(1626),
           P = i(8265),
           N = i(6409),
-          B = i(4829),
-          D = i(9319),
+          D = i(4829),
+          B = i(9319),
           O = i(7028),
           R = i(7899),
           H = i(217),
@@ -29549,8 +32349,8 @@
           Y = i(9463),
           q = i(9085),
           j = i(2677),
-          Z = i(3512),
-          X = i(9178),
+          X = i(3512),
+          Z = i(9178),
           V = i(8231),
           K = i(7982),
           $ = i(9216),
@@ -29562,16 +32362,17 @@
           ae = i(6214),
           ne = i(2750),
           oe = i(772),
-          re = document.createElement("canvas"),
-          se = re.getContext("2d"),
-          le = document.getElementById("emotesTimerDiv"),
-          he = document.createElement("canvas"),
-          de = he.getContext("2d"),
-          me = !1,
-          ce = 1 / 4,
-          ge = new TextDecoder(),
-          ue = [],
-          pe = {
+          re = i(7604),
+          se = document.createElement("canvas"),
+          le = se.getContext("2d"),
+          he = document.getElementById("emotesTimerDiv"),
+          de = document.createElement("canvas"),
+          me = de.getContext("2d"),
+          ce = !1,
+          ge = 1 / 4,
+          ue = new TextDecoder(),
+          pe = [],
+          ye = {
             wC: 2,
             bZ: 7,
             trn: 2,
@@ -29609,7 +32410,7 @@
             grD: 3,
             oPU: 4,
           },
-          ye = (function () {
+          fe = (function () {
             function e(e) {
               var t;
               ((this.FIELD_SIZE =
@@ -29691,7 +32492,7 @@
                 (this._groundLightCanvasses = []),
                 (this._percentageOfCurrentTickPassed = 0),
                 (this.canvas = document.getElementById("canvas")),
-                (this.ctx = document.getElementById("canvas").getContext("2d")),
+                (this.ctx = re.worldCtx),
                 (this.tiles = []),
                 (this.camFlyX = 0),
                 (this.camFlyY = 0),
@@ -29725,7 +32526,7 @@
                 (this.buildings = []),
                 (this._nextMaps = {}),
                 (this.canvas = document.getElementById("canvas")),
-                (this.ctx = this.canvas.getContext("2d")),
+                (this.ctx = re.worldCtx),
                 (this.map = e),
                 (this.type =
                   void 0 !== e.type && l.MAP_TYPE_SETTINGS[e.type]
@@ -29776,12 +32577,12 @@
                   e.x / 2 - window.innerWidth / 2 / this.FIELD_SIZE),
                 (this.specY =
                   e.y / 2 - window.innerHeight / 2 / this.FIELD_SIZE),
-                (this.miniMap = new B.Minimap(this)),
+                (this.miniMap = new D.Minimap(this)),
                 this.map === N.map1 && this.miniMap.hide(),
                 (this.SCALE_CONST = 0.06),
                 this.interface_.killAllMsgs(),
                 o.CONST.ENABLE_LIGHTMAP &&
-                  ((re.width = 4 * (e.x + 8)), (re.height = 4 * (e.y + 8))),
+                  ((se.width = 4 * (e.x + 8)), (se.height = 4 * (e.y + 8))),
                 ee.respawn.hide(),
                 (E.replaySettings.replayOptionsIndex = 3),
                 (E.replaySettings.replayOption =
@@ -29895,7 +32696,7 @@
                       (this.rumbleStart = r));
                   }
                   for (
-                    var s = new _.Field(e, t), l = 0;
+                    var s = new b.Field(e, t), l = 0;
                     l <
                     0.5 *
                       f.graphics[f.options.graphicSettings].exposionParticles;
@@ -29947,7 +32748,7 @@
                     });
                   }
                   for (l = 0; l < 2 * Math.PI; l += 1 * Math.random()) {
-                    h = new _.Field(e, t).add2(
+                    h = new b.Field(e, t).add2(
                       Math.random() * Math.PI * 2,
                       0.25 * Math.random() * i,
                     );
@@ -30067,7 +32868,7 @@
                       (this.rumblePower = 0.1 * i * c),
                       (this.rumbleStart = g));
                   }
-                  var u = new _.Field(e, t);
+                  var u = new b.Field(e, t);
                   if (void 0 === o)
                     for (
                       var p = 0;
@@ -30124,7 +32925,7 @@
                       });
                     }
                   for (p = 0; p < 2 * Math.PI; p += 3.5 + 1 * Math.random()) {
-                    y = new _.Field(e, t).add2(
+                    y = new b.Field(e, t).add2(
                       p,
                       (0.5 * Math.random() + 0.1) * i,
                     );
@@ -30294,13 +33095,13 @@
                       n > 0)
                   )
                     for (
-                      var w = 0, v = this.groundCanvasses;
-                      w < v.length;
-                      w++
+                      var v = 0, w = this.groundCanvasses;
+                      v < w.length;
+                      v++
                     ) {
-                      var S = v[w].getContext("2d");
-                      ((S.globalAlpha = n),
-                        S.drawImage(
+                      var _ = w[v].getContext("2d");
+                      ((_.globalAlpha = n),
+                        _.drawImage(
                           a.imgs.miscSheet,
                           A.imgCoords.soot.x,
                           A.imgCoords.soot.y,
@@ -30315,7 +33116,7 @@
                           A.imgCoords.soot.w,
                           A.imgCoords.soot.h,
                         ),
-                        (S.globalAlpha = 1));
+                        (_.globalAlpha = 1));
                     }
                 }
               }),
@@ -31002,17 +33803,36 @@
                               Math.floor(e / 2) % this.lightMaps.length
                             ].canvas
                           : null;
-                    i < this.y_ + 2 &&
-                      n > this.y_ - 3 &&
-                      o.height > 1 &&
-                      (this.game.ctx.drawImage(
-                        o,
-                        -(t + 12) * this.game.FIELD_SIZE,
-                        (this.y_ + 1 - i + 0.25) * this.game.FIELD_SIZE -
-                          o.height * this.game.SCALE_FACTOR,
-                        o.width * this.game.SCALE_FACTOR,
-                        o.height * this.game.SCALE_FACTOR,
-                      ),
+                    if (i < this.y_ + 2 && n > this.y_ - 3 && o.height > 1) {
+                      for (
+                        var s = this.game.SCALE_FACTOR,
+                          l = -(t + 12) * this.game.FIELD_SIZE,
+                          h =
+                            (this.y_ + 1 - i + 0.25) * this.game.FIELD_SIZE -
+                            o.height * s,
+                          d = window.innerWidth,
+                          m = 0,
+                          c = this.spans;
+                        m < c.length;
+                        m++
+                      ) {
+                        var g = c[m],
+                          u = l + g.x0 * s,
+                          p = (g.x1 - g.x0) * s;
+                        u + p < 0 ||
+                          u > d ||
+                          this.game.ctx.drawImage(
+                            o,
+                            g.x0,
+                            g.top,
+                            g.x1 - g.x0,
+                            o.height - g.top,
+                            u,
+                            h + g.top * s,
+                            p,
+                            (o.height - g.top) * s,
+                          );
+                      }
                       null !== r &&
                         this.game.ctx.drawImage(
                           r,
@@ -31021,9 +33841,11 @@
                             r.height * this.game.SCALE_FACTOR,
                           r.width * this.game.SCALE_FACTOR,
                           r.height * this.game.SCALE_FACTOR,
-                        ));
+                        );
+                    }
                   },
                   canvasses: [],
+                  spans: [],
                   normalMap: d,
                   lightMaps: l,
                   game: this,
@@ -31041,36 +33863,53 @@
                       f.canvas.height,
                     )));
                 }
-                for (var x = 1; x <= r; x++) {
+                for (var x = [], v = 1; v <= r; v++) {
                   var w = document.createElement("canvas"),
-                    v = w.getContext("2d");
+                    _ = w.getContext("2d", (0, re.worldSourceCtxSettings)());
                   ((w.width = 16 * (this.map.x + 24)), (w.height = o));
                   for (h = 0; h < n.length; h++) {
                     var S,
                       b =
-                        "img" + x in (g = (S = n[h]).type)
-                          ? g["img" + x]
+                        "img" + v in (g = (S = n[h]).type)
+                          ? g["img" + v]
                           : g.img,
-                      _ = Math.floor(
+                      C = Math.floor(
                         16 * (S.x + 12) +
                           (16 * (null !== (i = g.w) && void 0 !== i ? i : 0) -
                             b.w) /
                             2,
                       ),
-                      C = Math.floor(o - b.h);
-                    v.drawImage(
+                      I = Math.floor(o - b.h);
+                    (_.drawImage(
                       a.imgs.tileSheet,
                       b.x,
                       b.y,
                       b.w,
                       b.h,
-                      _,
                       C,
+                      I,
                       b.w,
                       b.h,
-                    );
+                    ),
+                      x.push({
+                        x0: Math.max(0, C),
+                        x1: Math.min(w.width, C + b.w),
+                        top: Math.max(0, I),
+                      }));
                   }
                   u.canvasses.push(w);
+                }
+                x.sort(function (e, t) {
+                  return e.x0 - t.x0;
+                });
+                for (var M = 0, T = x; M < T.length; M++) {
+                  var E = T[M],
+                    k = u.spans[u.spans.length - 1];
+                  void 0 !== k && E.x0 <= k.x1
+                    ? ((k.x1 = Math.max(k.x1, E.x1)),
+                      (k.top = Math.min(k.top, E.top)))
+                    : E.x1 > E.x0 &&
+                      u.spans.push({ x0: E.x0, x1: E.x1, top: E.top });
                 }
               }),
               (e.prototype._createLightMaps = function () {}),
@@ -31177,11 +34016,11 @@
                   (m = o[n]).type.img2 && (i = 2);
                 }
                 ((this.groundCanvasses.length = 0),
-                  (he.width = 16 * (this.groundMaxX - this.groundMinX)),
-                  (he.height = 16 * (this.groundMaxY - this.groundMinY)));
+                  (de.width = 16 * (this.groundMaxX - this.groundMinX)),
+                  (de.height = 16 * (this.groundMaxY - this.groundMinY)));
                 for (var r = 1; r <= i; r++) {
                   var s = document.createElement("canvas"),
-                    l = s.getContext("2d");
+                    l = s.getContext("2d", (0, re.worldSourceCtxSettings)());
                   if (
                     (this.groundCanvasses.push(s),
                     (s.width = 16 * (this.groundMaxX - this.groundMinX)),
@@ -31202,7 +34041,7 @@
                           16,
                           16,
                         ),
-                          de.drawImage(
+                          me.drawImage(
                             a.imgs.normalMap,
                             m.img.x,
                             m.img.y,
@@ -31238,7 +34077,7 @@
                             16,
                             16,
                           ),
-                            de.drawImage(
+                            me.drawImage(
                               a.imgs.normalMap,
                               m.img.x,
                               m.img.y,
@@ -31272,7 +34111,7 @@
                       u.w,
                       u.h,
                     ),
-                      de.drawImage(
+                      me.drawImage(
                         a.imgs.normalMap,
                         u.x,
                         u.y,
@@ -31370,12 +34209,12 @@
                 if (
                   ((0, ie.hidePopup)("account"),
                   z.Skin_.close(),
-                  w.CustomBuild.close(),
+                  v.CustomBuild.close(),
                   $.homeScreen.hideWindow(),
                   (0, ie.hideAd)(),
                   V.bottomBar.hide(),
                   Q.resourceBar.hide(),
-                  X.UI.refreshMenuButtons(),
+                  Z.UI.refreshMenuButtons(),
                   K.socialService.hideChatWindowAndFriendList(),
                   null !== i && i.layout === m.ReplayLayout.MapAtThree)
                 ) {
@@ -31419,18 +34258,18 @@
                   );
                 if (y[f.corpses])
                   for (
-                    var v = this._initSegment(y, f.corpses), S = 0;
-                    S < v.length - 2;
-                    S += 3
+                    var w = this._initSegment(y, f.corpses), _ = 0;
+                    _ < w.length - 2;
+                    _ += 3
                   ) {
-                    var b = parseFloat(v[S]) / o.CONST.TRANSMUL,
-                      _ = parseFloat(v[S + 1]) / o.CONST.TRANSMUL;
+                    var S = parseFloat(w[_]) / o.CONST.TRANSMUL,
+                      b = parseFloat(w[_ + 1]) / o.CONST.TRANSMUL;
                     this.addCorpses(
                       new x.Corpse(
                         this,
-                        parseInt(v[S + 2]),
+                        parseInt(w[_ + 2]),
+                        S,
                         b,
-                        _,
                         0,
                         !1,
                         Math.random() > 0.5 ? 1 : 0,
@@ -31440,101 +34279,101 @@
                 ((this.players.length = 0), (this.zombies.length = 0));
                 var C = this._initSegment(y, f.players);
                 "" === C[0] && C.shift();
-                for (S = 0; S < C.length - 5; S += a) {
-                  ((b = parseFloat(C[S + 1]) / o.CONST.TRANSMUL),
-                    (_ = parseFloat(C[S + 2]) / o.CONST.TRANSMUL));
-                  var I = parseFloat(C[S + 9]) / o.CONST.TRANSMUL,
-                    M = parseFloat(C[S + 10]) / o.CONST.TRANSMUL,
-                    T = "1" === C[S + 22],
-                    E = "1" === C[S + 23],
-                    k = "1" === C[S + 24],
-                    L = parseInt(C[S + 17]),
-                    A = parseInt(C[S + 27]);
+                for (_ = 0; _ < C.length - 5; _ += a) {
+                  ((S = parseFloat(C[_ + 1]) / o.CONST.TRANSMUL),
+                    (b = parseFloat(C[_ + 2]) / o.CONST.TRANSMUL));
+                  var I = parseFloat(C[_ + 9]) / o.CONST.TRANSMUL,
+                    M = parseFloat(C[_ + 10]) / o.CONST.TRANSMUL,
+                    T = "1" === C[_ + 22],
+                    E = "1" === C[_ + 23],
+                    k = "1" === C[_ + 24],
+                    L = parseInt(C[_ + 17]),
+                    A = parseInt(C[_ + 27]);
                   (a <= 26 &&
                     ((A = 2), 4 === L ? (A = 100) : L >= 6 && (A = 200)),
                     this.players.push(
                       new H.Player(
                         this,
-                        parseInt(C[S]),
+                        parseInt(C[_]),
+                        S,
                         b,
-                        _,
-                        C[S + 3],
-                        parseFloat(C[S + 4]),
-                        parseFloat(C[S + 5]),
-                        parseInt(C[S + 6]),
-                        parseInt(C[S + 7]),
-                        parseInt(C[S + 8]),
+                        C[_ + 3],
+                        parseFloat(C[_ + 4]),
+                        parseFloat(C[_ + 5]),
+                        parseInt(C[_ + 6]),
+                        parseInt(C[_ + 7]),
+                        parseInt(C[_ + 8]),
                         I,
                         M,
-                        parseInt(C[S + 11]),
-                        parseInt(C[S + 12]),
-                        "1" === C[S + 13],
-                        parseFloat(C[S + 14]),
-                        parseFloat(C[S + 15]),
-                        C[S + 16],
+                        parseInt(C[_ + 11]),
+                        parseInt(C[_ + 12]),
+                        "1" === C[_ + 13],
+                        parseFloat(C[_ + 14]),
+                        parseFloat(C[_ + 15]),
+                        C[_ + 16],
                         L,
-                        parseFloat(C[S + 18]),
-                        parseFloat(C[S + 19]),
-                        parseFloat(C[S + 20]),
-                        parseInt(C[S + 21]),
+                        parseFloat(C[_ + 18]),
+                        parseFloat(C[_ + 19]),
+                        parseFloat(C[_ + 20]),
+                        parseInt(C[_ + 21]),
                         T,
                         E,
                         k,
-                        parseInt(C[S + 25]),
+                        parseInt(C[_ + 25]),
                         A,
                       ),
                     ));
                 }
                 var F = this._initSegment(y, f.zombies);
-                for (S = 0; S + 11 < F.length; S += 12) {
-                  ((b = parseFloat(F[S + 1]) / o.CONST.TRANSMUL),
-                    (_ = parseFloat(F[S + 2]) / o.CONST.TRANSMUL),
-                    (I = parseFloat(F[S + 4]) / o.CONST.TRANSMUL),
-                    (M = parseFloat(F[S + 5]) / o.CONST.TRANSMUL));
+                for (_ = 0; _ + 11 < F.length; _ += 12) {
+                  ((S = parseFloat(F[_ + 1]) / o.CONST.TRANSMUL),
+                    (b = parseFloat(F[_ + 2]) / o.CONST.TRANSMUL),
+                    (I = parseFloat(F[_ + 4]) / o.CONST.TRANSMUL),
+                    (M = parseFloat(F[_ + 5]) / o.CONST.TRANSMUL));
                   this.zombies.push(
                     new ne.Zombie(
                       this,
-                      parseInt(F[S]),
+                      parseInt(F[_]),
+                      S,
                       b,
-                      _,
-                      parseFloat(F[S + 3]),
+                      parseFloat(F[_ + 3]),
                       I,
                       M,
-                      parseFloat(F[S + 6]),
-                      parseFloat(F[S + 7]),
-                      parseFloat(F[S + 8]),
-                      parseFloat(F[S + 9]),
+                      parseFloat(F[_ + 6]),
+                      parseFloat(F[_ + 7]),
+                      parseFloat(F[_ + 8]),
+                      parseFloat(F[_ + 9]),
                       0,
-                      F[S + 10],
-                      parseInt(F[S + 11]) || 0,
+                      F[_ + 10],
+                      parseInt(F[_ + 11]) || 0,
                     ),
                   );
                 }
                 var P = this._initSegment(y, f.items);
-                for (S = 0; S < P.length - 1; S += 2)
+                for (_ = 0; _ < P.length - 1; _ += 2)
                   for (d = 0; d < h.length; d++)
-                    h[d].id === parseInt(P[S]) &&
+                    h[d].id === parseInt(P[_]) &&
                       ((h[d].isActive = !1),
                       (h[d].respawnAt =
-                        this.ticksCounter + parseInt(P[S + 1]) - 2),
+                        this.ticksCounter + parseInt(P[_ + 1]) - 2),
                       (d = h.length));
-                var B = this._initSegment(y, f.objects);
-                for (S = 0; S < B.length - 5; S += 10) {
-                  var O = B[S + 9].split("_"),
+                var D = this._initSegment(y, f.objects);
+                for (_ = 0; _ < D.length - 5; _ += 10) {
+                  var O = D[_ + 9].split("_"),
                     U = parseInt(O[0]),
                     Y = O.length > 1 ? parseInt(O[1]) : void 0;
                   this.objects.push(
                     new R.Object_(
                       this,
-                      parseInt(B[S]),
-                      this.getPlayerFromID(parseInt(B[S + 4])),
-                      n.abilities[parseInt(B[S + 3])],
-                      parseFloat(B[S + 1]),
-                      parseFloat(B[S + 2]),
-                      parseFloat(B[S + 5]),
-                      parseFloat(B[S + 6]),
-                      parseInt(B[S + 7]),
-                      parseFloat(B[S + 8]),
+                      parseInt(D[_]),
+                      this.getPlayerFromID(parseInt(D[_ + 4])),
+                      n.abilities[parseInt(D[_ + 3])],
+                      parseFloat(D[_ + 1]),
+                      parseFloat(D[_ + 2]),
+                      parseFloat(D[_ + 5]),
+                      parseFloat(D[_ + 6]),
+                      parseInt(D[_ + 7]),
+                      parseFloat(D[_ + 8]),
                       U,
                       0,
                       0,
@@ -31544,22 +34383,22 @@
                 }
                 if (y[5]) {
                   var j = this._initSegment(y, f.movable);
-                  for (S = 0; S < j.length - 5; S += 7) {
-                    ((b = parseFloat(j[S + 1]) / o.CONST.TRANSMUL),
-                      (_ = parseFloat(j[S + 2]) / o.CONST.TRANSMUL),
-                      (I = parseFloat(j[S + 3]) / o.CONST.TRANSMUL),
-                      (M = parseFloat(j[S + 4]) / o.CONST.TRANSMUL));
-                    var Z = parseFloat(j[S + 6]);
+                  for (_ = 0; _ < j.length - 5; _ += 7) {
+                    ((S = parseFloat(j[_ + 1]) / o.CONST.TRANSMUL),
+                      (b = parseFloat(j[_ + 2]) / o.CONST.TRANSMUL),
+                      (I = parseFloat(j[_ + 3]) / o.CONST.TRANSMUL),
+                      (M = parseFloat(j[_ + 4]) / o.CONST.TRANSMUL));
+                    var X = parseFloat(j[_ + 6]);
                     this.movableObjects.push(
-                      new D.MovableObject(
+                      new B.MovableObject(
                         this,
-                        parseInt(j[S]),
+                        parseInt(j[_]),
+                        S,
                         b,
-                        _,
                         I,
                         M,
-                        c.tileTypes[parseInt(j[S + 5])],
-                        Z,
+                        c.tileTypes[parseInt(j[_ + 5])],
+                        X,
                       ),
                     );
                   }
@@ -31578,12 +34417,12 @@
                 W.root.preStore.pid &&
                   W.root.preStore.pid.time + 5e3 > ee &&
                   this.setPlayingPlayerID(W.root.preStore.pid.value);
-                for (S = 0; W.root.preStore.newPlayers.length; S++)
-                  W.root.preStore.newPlayers[S].time + 5e3 > ee &&
-                    this.newPlayer(W.root.preStore.newPlayers[S].value);
-                for (S = 0; W.root.preStore.newZombies.length; S++)
-                  W.root.preStore.newZombies[S].time + 5e3 > ee &&
-                    this.newZombie(W.root.preStore.newZombies[S].value);
+                for (_ = 0; W.root.preStore.newPlayers.length; _++)
+                  W.root.preStore.newPlayers[_].time + 5e3 > ee &&
+                    this.newPlayer(W.root.preStore.newPlayers[_].value);
+                for (_ = 0; W.root.preStore.newZombies.length; _++)
+                  W.root.preStore.newZombies[_].time + 5e3 > ee &&
+                    this.newZombie(W.root.preStore.newZombies[_].value);
                 ((W.root.preStore = {
                   newPlayers: [],
                   newZombies: [],
@@ -31634,27 +34473,27 @@
                 return e;
               }),
               (e.prototype.updateVisionCanvas = function (e) {
-                ((re.width = re.width),
-                  (se.fillStyle = "rgba(0, 0, 0, .2)"),
-                  se.fillRect(0, 0, re.width, re.height),
-                  (se.globalCompositeOperation = "lighten"),
-                  se.beginPath());
+                ((se.width = se.width),
+                  (le.fillStyle = "rgba(0, 0, 0, .2)"),
+                  le.fillRect(0, 0, se.width, se.height),
+                  (le.globalCompositeOperation = "lighten"),
+                  le.beginPath());
                 for (var t = 0, i = e; t < i.length; t++) {
                   var a = i[t],
                     n = a.fields;
-                  se.moveTo(4 * (n[0].x + 4), 4 * (n[0].y + 4));
+                  le.moveTo(4 * (n[0].x + 4), 4 * (n[0].y + 4));
                   for (var o = 1; o < n.length; o++)
                     n[o].m && n[o - 1].m
-                      ? se.arc(
+                      ? le.arc(
                           4 * (a.unit.x + 4),
                           4 * (a.unit.y + 4),
                           4 * a.unit.v,
                           n[o - 1].a,
                           n[o].a,
                         )
-                      : se.lineTo(4 * (n[o].x + 4), 4 * (n[o].y + 4));
-                  se.closePath();
-                  var r = se.createRadialGradient(
+                      : le.lineTo(4 * (n[o].x + 4), 4 * (n[o].y + 4));
+                  le.closePath();
+                  var r = le.createRadialGradient(
                     4 * (a.unit.x + 4),
                     4 * (a.unit.y + 4),
                     4,
@@ -31664,10 +34503,10 @@
                   );
                   (r.addColorStop(0, a.unit.c1),
                     r.addColorStop(1, a.unit.c2),
-                    (se.fillStyle = r),
-                    se.fill());
+                    (le.fillStyle = r),
+                    le.fill());
                 }
-                se.globalCompositeOperation = "source-over";
+                le.globalCompositeOperation = "source-over";
               }),
               (e.prototype.emote = function (e, t) {
                 var i = this.getHumanoidFromID(e),
@@ -31720,9 +34559,9 @@
                 ) {
                   var r = e[n];
                   (!Number.isInteger(r) &&
-                    r in pe &&
-                    (n++, (i = r), (a = pe[r])),
-                    i in fe && fe[i](this, parseInt(e[n]), e, n));
+                    r in ye &&
+                    (n++, (i = r), (a = ye[r])),
+                    i in xe && xe[i](this, parseInt(e[n]), e, n));
                 }
               }),
               (e.prototype._applyUpdPositions = function (e, t) {
@@ -31744,7 +34583,7 @@
                 return i;
               }),
               (e.prototype.receiveUpdateBinary = function (e) {
-                this.receiveUpdate(ue, e);
+                this.receiveUpdate(pe, e);
               }),
               (e.prototype.receiveUpdate = function (e, t) {
                 var i =
@@ -31770,7 +34609,7 @@
                   var l = this._applyUpdPositions(r, r.getUint16(6, !0));
                   l < t.byteLength &&
                     this._applyUpdChannels(
-                      ge.decode(t.subarray(l)).split("$"),
+                      ue.decode(t.subarray(l)).split("$"),
                       1,
                     );
                 } else this._applyUpdChannels(e, 2);
@@ -31804,9 +34643,9 @@
                       y = this.type.zombies_souls_per_sec;
                     if (p || y)
                       for (var f = 0, x = this.players; f < x.length; f++) {
-                        var w = x[f];
-                        w.dieAt ||
-                          w.setSouls(w.souls + (w.isHumanZombie ? p : y));
+                        var v = x[f];
+                        v.dieAt ||
+                          v.setSouls(v.souls + (v.isHumanZombie ? p : y));
                       }
                   }
                 }
@@ -31839,14 +34678,14 @@
                         !this.fire2DownSent &&
                         this.playingPlayer.isShootable() &&
                         this._fire2Down()));
-                  for (var v = 0; v < this._slowFieldDrawingObjs.length; v++)
-                    this._slowFieldDrawingObjs[v].tickOfDeath <= i &&
+                  for (var w = 0; w < this._slowFieldDrawingObjs.length; w++)
+                    this._slowFieldDrawingObjs[w].tickOfDeath <= i &&
                       ((0, s.deleteFromArray)(
                         this.objectsToDraw,
-                        this._slowFieldDrawingObjs[v],
+                        this._slowFieldDrawingObjs[w],
                       ),
-                      this._slowFieldDrawingObjs.splice(v, 1),
-                      v--);
+                      this._slowFieldDrawingObjs.splice(w, 1),
+                      w--);
                 }
                 ((this.ticksCounter =
                   void 0 !== t
@@ -31904,16 +34743,16 @@
                 )
                   for (var s = 0, l = e.noGridTiles; s < l.length; s++) {
                     ((a = l[s]), (n = this.createTile(a)));
-                    new Z.Tile(n.x, n.y, n.type, this);
+                    new X.Tile(n.x, n.y, n.type, this);
                   }
                 if (((this.buildings.length = 0), e.buildings))
                   for (var h = 0; h < e.buildings.length; h++) {
-                    var d = S.buildingTypes[e.buildings[h].type];
+                    var d = _.buildingTypes[e.buildings[h].type];
                     d &&
                       this.buildings.push(
-                        new v.Building(
+                        new w.Building(
                           this,
-                          S.BUILDING_ID_BASE + h,
+                          _.BUILDING_ID_BASE + h,
                           e.buildings[h],
                           d,
                         ),
@@ -31981,7 +34820,7 @@
                     this._fairies.length < i;
                   )
                     this._fairies.push(
-                      new b.Fairy(
+                      new S.Fairy(
                         this,
                         Math.random() * this.map.x,
                         Math.random() * this.map.y,
@@ -32154,23 +34993,23 @@
                   (this.movableObjects.length = 0),
                   (this.corpses.length = 0));
                 for (
-                  var f = 9e4, x = 0, w = this.map.tiles;
-                  x < w.length;
+                  var f = 9e4, x = 0, v = this.map.tiles;
+                  x < v.length;
                   x++
                 ) {
-                  var v = w[x],
-                    S = c.tileTypes[v.id];
-                  S &&
-                    S.movable &&
+                  var w = v[x],
+                    _ = c.tileTypes[w.id];
+                  _ &&
+                    _.movable &&
                     this.movableObjects.push(
-                      new D.MovableObject(
+                      new B.MovableObject(
                         this,
                         f++,
-                        v.x + 0.5,
-                        v.y + 0.5,
-                        v.x + 0.5,
-                        v.y + 0.5,
-                        S,
+                        w.x + 0.5,
+                        w.y + 0.5,
+                        w.x + 0.5,
+                        w.y + 0.5,
+                        _,
                       ),
                     );
                 }
@@ -32187,8 +35026,8 @@
                       ((this.blueFlag.carriedBy = null),
                       this.addToObjectsToDraw(this.blueFlag))),
                   this.resetPlayingPlayerStats());
-                for (var b = 0, _ = this._torches; b < _.length; b++) {
-                  _[b].nextEmit = 1;
+                for (var S = 0, b = this._torches; S < b.length; S++) {
+                  b[S].nextEmit = 1;
                 }
                 for (var C = 0, I = this.objectsToDraw; C < I.length; C++) {
                   var M;
@@ -32198,7 +35037,7 @@
                   G.rankInGame.hide(),
                   te.result.hide(),
                   (0, ie.hideAd)(),
-                  X.UI.hideDeathScreen());
+                  Z.UI.hideDeathScreen());
               }),
               (e.prototype.roundEnd = function () {
                 var e = null,
@@ -33242,7 +36081,7 @@
                   i = this.getHumanoidFromID(parseInt(e[7]));
                 if (
                   (null !== t &&
-                    (t instanceof D.MovableObject ||
+                    (t instanceof B.MovableObject ||
                       null === i ||
                       !(
                         i instanceof ne.Zombie ||
@@ -33313,11 +36152,11 @@
                 u,
                 y,
                 x,
-                w,
                 v,
+                w,
+                _,
                 S,
                 b,
-                _,
                 C,
                 I,
               ) {
@@ -33326,9 +36165,9 @@
                   e instanceof H.Player && (e.noDraw = !0));
                 var M = this.getGrenadeOrProjectileById(i),
                   E = null;
-                if (v && v >= 0)
+                if (w && w >= 0)
                   for (var k = 0; k < this.objects.length; k++)
-                    this.objects[k].id === v &&
+                    this.objects[k].id === w &&
                       ((E = this.objects[k]), (k = this.objects.length));
                 if (
                   (M instanceof p.Beam ||
@@ -33337,12 +36176,12 @@
                       n,
                       y,
                       x,
-                      w,
+                      v,
                       t,
                       null != E ? E : void 0,
+                      _,
                       S,
                       b,
-                      _,
                       C,
                       I,
                     ),
@@ -33503,7 +36342,7 @@
                           "textInBlue",
                           !0,
                         ));
-                    var B = (function (e) {
+                    var D = (function (e) {
                       var t = 999;
                       for (; e > 0; ) {
                         if (o.killStreaks[e]) return o.killStreaks[e];
@@ -33511,7 +36350,7 @@
                       }
                       return null;
                     })(h);
-                    B &&
+                    D &&
                       e instanceof H.Player &&
                       t instanceof H.Player &&
                       (t === this.playingPlayer
@@ -33521,7 +36360,7 @@
                             }) +
                               (f.playerData.authLevel >= o.AUTH_LEVEL.PLAYER
                                 ? " (+ " +
-                                  B.xp +
+                                  D.xp +
                                   " " +
                                   ae.lang.get("config.resource.exp.name") +
                                   ")"
@@ -33689,31 +36528,33 @@
                 var e =
                   30 - (Date.now() - this._timeOfLastPlayingPlayerEmote) / 1e3;
                 e > 0
-                  ? ((le.innerText = Math.ceil(e).toString()),
-                    me || ((le.style.display = ""), (me = !0)))
-                  : me && ((le.style.display = "none"), (me = !1));
+                  ? ((he.innerText = Math.ceil(e).toString()),
+                    ce || ((he.style.display = ""), (ce = !0)))
+                  : ce && ((he.style.display = "none"), (ce = !1));
               }),
               (e.prototype.draw = function () {
-                var e = Date.now(),
-                  t = this.ctx;
+                var e = this,
+                  t = Date.now(),
+                  i = this.ctx;
                 if (
-                  (this._refreshEmoteCountdown(),
+                  (null !== re.glWorld && re.glWorld.beginFrame(),
+                  this._refreshEmoteCountdown(),
                   this.playingPlayer &&
                     !this.playingPlayer.dieAt &&
                     this.playingPlayer.weapon &&
                     this.playingPlayer.weapon.requiredStandTime &&
                     this.playingPlayer.standTime >=
                       this.playingPlayer.weapon.requiredStandTime &&
-                    this.lastTimeMousePosSent + 65 < e &&
+                    this.lastTimeMousePosSent + 65 < t &&
                     this.mouseUpdate(),
                   this.playingPlayer &&
                     !this.playingPlayer.dieAt &&
                     F.Input.leftMouse &&
                     this.playingPlayer.weapon &&
-                    this.lastTimeMousePosSent + 65 < e)
+                    this.lastTimeMousePosSent + 65 < t)
                 ) {
-                  var i = this.playingPlayer.weapon,
-                    r =
+                  var r = this.playingPlayer.weapon,
+                    s =
                       50 *
                       (Math.max(this.playingPlayer.weaponCooldown, 0) +
                         Math.max(
@@ -33721,15 +36562,15 @@
                             this.ticksCounter,
                           0,
                         ));
-                  (r - O.Network.lastPing - 150 < 0 && this.mouseUpdate(),
-                    r <= 0 &&
-                      this.lastEmptyClipSound + 500 < e &&
-                      !this.playingPlayerClips[i.id] &&
-                      !this.playingPlayerAmmo[i.id] &&
+                  (s - O.Network.lastPing - 150 < 0 && this.mouseUpdate(),
+                    s <= 0 &&
+                      this.lastEmptyClipSound + 500 < t &&
+                      !this.playingPlayerClips[r.id] &&
+                      !this.playingPlayerAmmo[r.id] &&
                       this.playingPlayer.weaponCooldown <= 0 &&
-                      (this.playingPlayer.weaponCooldowns2[i.id] <= 0 ||
-                        this.playingPlayer.weaponCooldowns2[i.id] >=
-                          (i.cooldown2 || 0)) &&
+                      (this.playingPlayer.weaponCooldowns2[r.id] <= 0 ||
+                        this.playingPlayer.weaponCooldowns2[r.id] >=
+                          (r.cooldown2 || 0)) &&
                       (this.interface_.setMainKillMsg(
                         ae.lang.get("game.msg.no_ammo"),
                         "grey",
@@ -33741,17 +36582,17 @@
                         this.playingPlayer.y,
                         0.75,
                       ),
-                      (this.lastEmptyClipSound = e)));
+                      (this.lastEmptyClipSound = t)));
                 } else
                   this.playingPlayerCountActiveHeatseeking2Missiles > 0 &&
-                    this.lastTimeMousePosSent + 65 < e &&
+                    this.lastTimeMousePosSent + 65 < t &&
                     this.mouseUpdate();
                 this._percentageOfCurrentTickPassed = Math.min(
-                  (e - this.lastUpdate) /
+                  (t - this.lastUpdate) /
                     E.replaySettings.replayOption.tickTime,
                   1,
                 );
-                var s =
+                var l =
                   this.ticksCounter < 0
                     ? this.roundTime
                     : this.ticksCounter + this._percentageOfCurrentTickPassed;
@@ -33765,62 +36606,62 @@
                   (this.SCALE_FACTOR = this.FIELD_SIZE / 16),
                   !this.fastForward)
                 ) {
-                  var l = 0,
-                    d = 0,
-                    m = null;
+                  var d = 0,
+                    m = 0,
+                    c = null;
                   if (this.playingPlayer) {
-                    var c = 1;
+                    var g = 1;
                     if (
                       this.playingPlayer.standTime &&
                       this.playingPlayer.weapon &&
                       this.playingPlayer.weapon.requiredStandTime
                     ) {
-                      var g = Math.min(
+                      var u = Math.min(
                         (this.playingPlayer.standTime +
                           this._percentageOfCurrentTickPassed) /
                           this.playingPlayer.weapon.requiredStandTime,
                         1,
                       );
-                      c +=
+                      g +=
                         1.5 *
                         -(
-                          Math.pow(1.26 * g, 3) -
-                          2 * Math.pow(1.26 * g - 0.04, 2)
+                          Math.pow(1.26 * u, 3) -
+                          2 * Math.pow(1.26 * u - 0.04, 2)
                         );
                     }
-                    ((l =
+                    ((d =
                       ((this.playingPlayer.x0 +
                         this._percentageOfCurrentTickPassed *
                           (this.playingPlayer.x - this.playingPlayer.x0) -
                         this.cameraX) *
                         this.FIELD_SIZE *
                         2 +
-                        F.Input.x * c) /
-                        (2 + c) /
+                        F.Input.x * g) /
+                        (2 + g) /
                         this.FIELD_SIZE +
                       this.cameraX),
-                      (d =
+                      (m =
                         ((this.playingPlayer.y0 +
                           this._percentageOfCurrentTickPassed *
                             (this.playingPlayer.y - this.playingPlayer.y0) -
                           this.cameraY) *
                           this.FIELD_SIZE *
                           2 +
-                          F.Input.y * c) /
-                          (2 + c) /
+                          F.Input.y * g) /
+                          (2 + g) /
                           this.FIELD_SIZE +
                         this.cameraY));
                   } else
                     this.players.length > 0 &&
-                      (m = this.iAmSpec
+                      (c = this.iAmSpec
                         ? this.specPlayer
                         : this.players[
                             Math.floor(this.ticksCounter / 80) %
                               this.players.length
                           ]) &&
-                      ((l =
-                        ((m.x0 +
-                          this._percentageOfCurrentTickPassed * (m.x - m.x0) -
+                      ((d =
+                        ((c.x0 +
+                          this._percentageOfCurrentTickPassed * (c.x - c.x0) -
                           this.cameraX) *
                           this.FIELD_SIZE *
                           2 +
@@ -33828,9 +36669,9 @@
                           3 /
                           this.FIELD_SIZE +
                         this.cameraX),
-                      (d =
-                        ((m.y0 +
-                          this._percentageOfCurrentTickPassed * (m.y - m.y0) -
+                      (m =
+                        ((c.y0 +
+                          this._percentageOfCurrentTickPassed * (c.y - c.y0) -
                           this.cameraY) *
                           this.FIELD_SIZE *
                           2 +
@@ -33840,11 +36681,11 @@
                         this.cameraY));
                   (this.players.length > 0 &&
                     ((this.cameraX =
-                      -window.innerWidth / 2 / this.FIELD_SIZE + l),
+                      -window.innerWidth / 2 / this.FIELD_SIZE + d),
                     (this.cameraY =
-                      -window.innerHeight / 2 / this.FIELD_SIZE + d)),
+                      -window.innerHeight / 2 / this.FIELD_SIZE + m)),
                     this.iAmSpec &&
-                      !m &&
+                      !c &&
                       (F.Input.keys[F.commandKeys[F.COMMAND.UP]] &&
                         (this.specY -= 0.019 * this.timeDiff),
                       F.Input.keys[F.commandKeys[F.COMMAND.DOWN]] &&
@@ -33856,158 +36697,195 @@
                       (this.cameraX = this.specX),
                       (this.cameraY = this.specY)));
                 }
-                if (this.rumbleUntil > e) {
-                  var u =
+                if (this.rumbleUntil > t) {
+                  var p =
                     this.rumblePower *
                     (1 -
-                      (e - this.rumbleStart) /
+                      (t - this.rumbleStart) /
                         (this.rumbleUntil - this.rumbleStart));
-                  ((this.cameraX += Math.random() * u * 2 - u),
-                    (this.cameraY += Math.random() * u * 2 - u));
+                  ((this.cameraX += Math.random() * p * 2 - p),
+                    (this.cameraY += Math.random() * p * 2 - p));
                 }
                 if (
                   ((this.cameraX2 =
                     this.cameraX + window.innerWidth / this.FIELD_SIZE),
                   (this.cameraY2 =
                     this.cameraY + window.innerHeight / this.FIELD_SIZE),
-                  (t.fillStyle = "#30302C"),
-                  t.fillRect(0, 0, window.innerWidth, window.innerHeight),
+                  (i.fillStyle = "#30302C"),
+                  i.fillRect(0, 0, window.innerWidth, window.innerHeight),
                   !this.fastForward)
                 ) {
-                  var p =
+                  var y =
                       this.groundCanvasses[
-                        Math.floor(s / 10) % this.groundCanvasses.length
+                        Math.floor(l / 10) % this.groundCanvasses.length
                       ],
-                    y = Math.min(
-                      window.innerWidth,
-                      p.width * this.SCALE_FACTOR,
-                    ),
                     x = Math.min(
-                      window.innerHeight,
-                      p.height * this.SCALE_FACTOR,
-                    );
-                  if (
-                    (t.drawImage(
-                      p,
-                      16 * (this.cameraX - this.groundMinX),
-                      16 * (this.cameraY - this.groundMinY),
-                      y / this.SCALE_FACTOR,
-                      x / this.SCALE_FACTOR,
-                      0,
-                      0,
-                      y,
-                      x,
+                      window.innerWidth,
+                      y.width * this.SCALE_FACTOR,
                     ),
+                    v = Math.min(
+                      window.innerHeight,
+                      y.height * this.SCALE_FACTOR,
+                    ),
+                    w = A.imgCoords.fog.w / 16,
+                    _ = A.imgCoords.fog,
+                    S =
+                      null !== re.glWorld &&
+                      0 === this._groundLightCanvasses.length &&
+                      re.glWorld.groundPass({
+                        ground: y,
+                        srcX: 16 * (this.cameraX - this.groundMinX),
+                        srcY: 16 * (this.cameraY - this.groundMinY),
+                        scale: this.SCALE_FACTOR,
+                        drawW: x,
+                        drawH: v,
+                        clear: "#30302C",
+                        camX: this.cameraX,
+                        camY: this.cameraY,
+                        fieldSize: this.FIELD_SIZE,
+                        mapX: this.map.x,
+                        mapY: this.map.y,
+                        fog:
+                          f.options.graphicSettings < 1
+                            ? null
+                            : {
+                                sheet: a.imgs.tileSheet,
+                                x: _.x,
+                                y: _.y,
+                                w: _.w,
+                                h: _.h,
+                                alpha: 0.06,
+                                offX: (l / 67) % w,
+                                offY: (l / 63.23) % w,
+                              },
+                      });
+                  if (
+                    (S ||
+                      i.drawImage(
+                        y,
+                        16 * (this.cameraX - this.groundMinX),
+                        16 * (this.cameraY - this.groundMinY),
+                        x / this.SCALE_FACTOR,
+                        v / this.SCALE_FACTOR,
+                        0,
+                        0,
+                        x,
+                        v,
+                      ),
                     this._groundLightCanvasses.length > 0)
                   ) {
-                    var w =
+                    var b =
                       this._groundLightCanvasses[
-                        Math.floor(s / 2) % this._groundLightCanvasses.length
+                        Math.floor(l / 2) % this._groundLightCanvasses.length
                       ].canvas;
-                    t.drawImage(
-                      w,
+                    i.drawImage(
+                      b,
                       16 * (this.cameraX - this.groundMinX),
                       16 * (this.cameraY - this.groundMinY),
-                      y / this.SCALE_FACTOR,
                       x / this.SCALE_FACTOR,
+                      v / this.SCALE_FACTOR,
                       0,
                       0,
-                      y,
                       x,
+                      v,
                     );
                   }
-                  for (var v = 0, S = this._walkways; v < S.length; v++) {
-                    var b = S[v];
+                  null !== re.glWorld && (re.glWorld.edgeAA = !1);
+                  for (var C = 0, I = this._walkways; C < I.length; C++) {
+                    var M = I[C];
                     if (
-                      b.x + 1 >= this.cameraX &&
-                      b.y + 1 >= this.cameraY &&
-                      b.x - 1 <= this.cameraX2 &&
-                      b.y - 1 <= this.cameraY2
+                      M.x + 1 >= this.cameraX &&
+                      M.y + 1 >= this.cameraY &&
+                      M.x - 1 <= this.cameraX2 &&
+                      M.y - 1 <= this.cameraY2
                     ) {
-                      var _ = b.type,
-                        C = b.shiftX
-                          ? _.img.x +
-                            8 * Math.sign(b.shiftX) -
-                            ((16 * b.shiftX * s) % 16)
-                          : _.img.x,
-                        I = b.shiftY
-                          ? _.img.y +
-                            8 * Math.sign(b.shiftY) -
-                            ((16 * b.shiftY * s) % 16)
-                          : _.img.y;
-                      ((l = (b.x - this.cameraX) * this.FIELD_SIZE),
-                        (d = (b.y - this.cameraY) * this.FIELD_SIZE));
-                      t.drawImage(
+                      var T = M.type,
+                        k = M.shiftX
+                          ? T.img.x +
+                            8 * Math.sign(M.shiftX) -
+                            ((16 * M.shiftX * l) % 16)
+                          : T.img.x,
+                        L = M.shiftY
+                          ? T.img.y +
+                            8 * Math.sign(M.shiftY) -
+                            ((16 * M.shiftY * l) % 16)
+                          : T.img.y;
+                      ((d = (M.x - this.cameraX) * this.FIELD_SIZE),
+                        (m = (M.y - this.cameraY) * this.FIELD_SIZE));
+                      i.drawImage(
                         a.imgs.tileSheet,
-                        C,
-                        I,
-                        _.img.w,
-                        _.img.h,
-                        l,
+                        k,
+                        L,
+                        T.img.w,
+                        T.img.h,
                         d,
-                        _.w * this.FIELD_SIZE,
-                        _.h * this.FIELD_SIZE,
+                        m,
+                        T.w * this.FIELD_SIZE,
+                        T.h * this.FIELD_SIZE,
                       );
                     }
                   }
-                  o.CONST.ENABLE_LIGHTMAP &&
-                    t.drawImage(
-                      re,
-                      4 * this.cameraX + 16,
-                      4 * this.cameraY + 16,
-                      (y / this.SCALE_FACTOR) * ce,
-                      (x / this.SCALE_FACTOR) * ce,
-                      0,
-                      0,
-                      y,
-                      x,
-                    );
-                  for (var M = 0; M < this._whiteCircles.length; M++) {
-                    var T = this._whiteCircles[M];
-                    if (T.time + 30 > this.ticksCounter) {
-                      var k = s - T.time,
-                        L = T.img,
-                        P = 6 * k,
-                        B = this.g2rx(T.x) - (L.w / 2) * P,
-                        D = this.g2ry(T.y) - (L.h / 2) * P;
-                      ((t.globalAlpha = Math.max(0.4 - k / 20, 0)),
-                        t.drawImage(
+                  (null !== re.glWorld && (re.glWorld.edgeAA = !0),
+                    o.CONST.ENABLE_LIGHTMAP &&
+                      i.drawImage(
+                        se,
+                        4 * this.cameraX + 16,
+                        4 * this.cameraY + 16,
+                        (x / this.SCALE_FACTOR) * ge,
+                        (v / this.SCALE_FACTOR) * ge,
+                        0,
+                        0,
+                        x,
+                        v,
+                      ));
+                  for (var P = 0; P < this._whiteCircles.length; P++) {
+                    var D = this._whiteCircles[P];
+                    if (D.time + 30 > this.ticksCounter) {
+                      var B = l - D.time,
+                        R = D.img,
+                        U = 6 * B,
+                        G = this.g2rx(D.x) - (R.w / 2) * U,
+                        W = this.g2ry(D.y) - (R.h / 2) * U;
+                      ((i.globalAlpha = Math.max(0.4 - B / 20, 0)),
+                        i.drawImage(
                           a.imgs.miscSheet,
-                          L.x,
-                          L.y,
-                          L.w,
-                          L.h,
-                          B,
-                          D,
-                          L.w * P,
-                          L.h * P,
+                          R.x,
+                          R.y,
+                          R.w,
+                          R.h,
+                          G,
+                          W,
+                          R.w * U,
+                          R.h * U,
                         ),
-                        (t.globalAlpha = 1));
-                    } else (this._whiteCircles.splice(M, 1), M--);
+                        (i.globalAlpha = 1));
+                    } else (this._whiteCircles.splice(P, 1), P--);
                   }
-                  var R = A.imgCoords.fog.w / 16;
-                  this.drawFog(s, R);
+                  S ||
+                    (null !== re.glWorld && (re.glWorld.edgeAA = !1),
+                    this.drawFog(l, w),
+                    null !== re.glWorld && (re.glWorld.edgeAA = !0));
                   for (
-                    var U = 0, G = this.objectsToDraw.slice();
-                    U < G.length;
-                    U++
+                    var z = 0, Y = this.objectsToDraw.slice();
+                    z < Y.length;
+                    z++
                   ) {
-                    var W = G[U];
-                    (W.draw(
-                      s,
+                    var j = Y[z];
+                    (j.draw(
+                      l,
                       this.cameraX,
                       this.cameraY,
                       this.cameraX2,
                       this.cameraY2,
                       this._percentageOfCurrentTickPassed,
                     ),
-                      W instanceof H.Player &&
-                        W !== this.playingPlayer &&
-                        W.weapon &&
-                        W.weapon.hasLine &&
-                        W.standTime >= W.weapon.requiredStandTime &&
-                        !W.dieAt &&
-                        W.drawSniperLine(s));
+                      j instanceof H.Player &&
+                        j !== this.playingPlayer &&
+                        j.weapon &&
+                        j.weapon.hasLine &&
+                        j.standTime >= j.weapon.requiredStandTime &&
+                        !j.dieAt &&
+                        j.drawSniperLine(l));
                   }
                   if (
                     this.playingPlayer &&
@@ -34022,31 +36900,31 @@
                       ),
                       this.targetLockedPlayer)
                     ) {
-                      P =
+                      U =
                         this.SCALE_FACTOR *
                         (1.7 - (Math.floor(0.4 * this.ticksCounter) % 4) * 0.1);
-                      var z =
-                          ((m = this.targetLockedPlayer).x0 +
-                            this._percentageOfCurrentTickPassed * (m.x - m.x0) -
+                      var X =
+                          ((c = this.targetLockedPlayer).x0 +
+                            this._percentageOfCurrentTickPassed * (c.x - c.x0) -
                             this.cameraX) *
                             this.FIELD_SIZE -
-                          (A.imgCoords.aimLock.w / 2) * P,
-                        Y =
-                          (m.y0 +
-                            this._percentageOfCurrentTickPassed * (m.y - m.y0) -
+                          (A.imgCoords.aimLock.w / 2) * U,
+                        Z =
+                          (c.y0 +
+                            this._percentageOfCurrentTickPassed * (c.y - c.y0) -
                             this.cameraY) *
                             this.FIELD_SIZE -
-                          0.75 * A.imgCoords.aimLock.h * P;
-                      t.drawImage(
+                          0.75 * A.imgCoords.aimLock.h * U;
+                      i.drawImage(
                         a.imgs.miscSheet,
                         A.imgCoords.aimLock.x,
                         A.imgCoords.aimLock.y,
                         A.imgCoords.aimLock.w,
                         A.imgCoords.aimLock.h,
-                        z,
-                        Y,
-                        P * A.imgCoords.aimLock.w,
-                        P * A.imgCoords.aimLock.h,
+                        X,
+                        Z,
+                        U * A.imgCoords.aimLock.w,
+                        U * A.imgCoords.aimLock.h,
                       );
                     }
                   } else this.targetLockedPlayer = null;
@@ -34056,135 +36934,132 @@
                     this.playingPlayer.weapon.autoAimRange
                   )
                     if (
-                      (m = this.getClosestAlly(
+                      (c = this.getClosestAlly(
                         (0, E.getMouseGamePlayX)(),
                         (0, E.getMouseGamePlayY)(),
                         this.playingPlayer.weapon.autoAimRange,
                       ))
                     ) {
-                      ((P =
+                      ((U =
                         this.SCALE_FACTOR *
                         (1.7 -
                           (Math.floor(0.4 * this.ticksCounter) % 4) * 0.1)),
-                        (z =
-                          (m.x0 +
-                            this._percentageOfCurrentTickPassed * (m.x - m.x0) -
+                        (X =
+                          (c.x0 +
+                            this._percentageOfCurrentTickPassed * (c.x - c.x0) -
                             this.cameraX) *
                             this.FIELD_SIZE -
-                          (A.imgCoords.aimLockGreen.w / 2) * P),
-                        (Y =
-                          (m.y0 +
-                            this._percentageOfCurrentTickPassed * (m.y - m.y0) -
+                          (A.imgCoords.aimLockGreen.w / 2) * U),
+                        (Z =
+                          (c.y0 +
+                            this._percentageOfCurrentTickPassed * (c.y - c.y0) -
                             this.cameraY) *
                             this.FIELD_SIZE -
-                          0.75 * A.imgCoords.aimLockGreen.h * P));
-                      t.drawImage(
+                          0.75 * A.imgCoords.aimLockGreen.h * U));
+                      i.drawImage(
                         a.imgs.miscSheet,
                         A.imgCoords.aimLockGreen.x,
                         A.imgCoords.aimLockGreen.y,
                         A.imgCoords.aimLockGreen.w,
                         A.imgCoords.aimLockGreen.h,
-                        z,
-                        Y,
-                        P * A.imgCoords.aimLockGreen.w,
-                        P * A.imgCoords.aimLockGreen.h,
+                        X,
+                        Z,
+                        U * A.imgCoords.aimLockGreen.w,
+                        U * A.imgCoords.aimLockGreen.h,
                       );
                     }
-                  for (var j = 0, Z = this.floatingTexts; j < Z.length; j++) {
-                    Z[j].draw();
+                  for (var V = 0, K = this.floatingTexts; V < K.length; V++) {
+                    K[V].draw();
                   }
-                  var X = this.cameraX + (this.cameraX2 - this.cameraX) / 2;
-                  if (f.options.graphicSettings > 1) {
-                    t.globalAlpha = 0.05;
-                    for (
-                      l = 0 - R - ((s / 73.27) % R);
-                      l < this.map.x + R;
-                      l += R
-                    )
-                      for (
-                        d = 0 - R - ((s / 77.41) % R);
-                        d < this.map.y + R;
-                        d += R
-                      ) {
-                        ((z =
-                          (X + 1.5 * (l - X) - this.cameraX) * this.FIELD_SIZE),
-                          (Y =
-                            (this.cameraY2 +
-                              1.5 * (d - this.cameraY2) -
-                              this.cameraY) *
-                            this.FIELD_SIZE));
-                        z <= window.innerWidth &&
-                          Y <= window.innerHeight &&
-                          z + A.imgCoords.fog.w * this.SCALE_FACTOR * 1.5 >=
-                            0 &&
-                          Y + A.imgCoords.fog.h * this.SCALE_FACTOR * 1.5 >=
-                            0 &&
-                          t.drawImage(
-                            a.imgs.tileSheet,
-                            A.imgCoords.fog.x,
-                            A.imgCoords.fog.y,
-                            A.imgCoords.fog.w,
-                            A.imgCoords.fog.h,
-                            z,
-                            Y,
-                            1.5 * this.SCALE_FACTOR * A.imgCoords.fog.w,
-                            1.5 * this.SCALE_FACTOR * A.imgCoords.fog.h,
-                          );
-                      }
-                    t.globalAlpha = 1;
-                  }
+                  var $ = this.cameraX + (this.cameraX2 - this.cameraX) / 2,
+                    J = 0 - w - ((l / 73.27) % w),
+                    Q = 0 - w - ((l / 77.41) % w),
+                    ee = function () {
+                      (null !== re.glWorld && (re.glWorld.edgeAA = !1),
+                        (i.globalAlpha = 0.05));
+                      for (var t = J; t < e.map.x + w; t += w)
+                        for (var n = Q; n < e.map.y + w; n += w) {
+                          var o =
+                              ($ + 1.5 * (t - $) - e.cameraX) * e.FIELD_SIZE,
+                            r =
+                              (e.cameraY2 +
+                                1.5 * (n - e.cameraY2) -
+                                e.cameraY) *
+                              e.FIELD_SIZE;
+                          o <= window.innerWidth &&
+                            r <= window.innerHeight &&
+                            o + A.imgCoords.fog.w * e.SCALE_FACTOR * 1.5 >= 0 &&
+                            r + A.imgCoords.fog.h * e.SCALE_FACTOR * 1.5 >= 0 &&
+                            i.drawImage(
+                              a.imgs.tileSheet,
+                              A.imgCoords.fog.x,
+                              A.imgCoords.fog.y,
+                              A.imgCoords.fog.w,
+                              A.imgCoords.fog.h,
+                              o,
+                              r,
+                              1.5 * e.SCALE_FACTOR * A.imgCoords.fog.w,
+                              1.5 * e.SCALE_FACTOR * A.imgCoords.fog.h,
+                            );
+                        }
+                      ((i.globalAlpha = 1),
+                        null !== re.glWorld && (re.glWorld.edgeAA = !0));
+                    };
                   if (
+                    (f.options.graphicSettings > 1 &&
+                      null === re.glWorld &&
+                      ee(),
                     this.playingPlayer &&
-                    this.playingPlayer.weapon &&
-                    this.playingPlayer.weapon.range &&
-                    this.playingPlayer.switchWeaponUntil <= this.ticksCounter
+                      this.playingPlayer.weapon &&
+                      this.playingPlayer.weapon.range &&
+                      this.playingPlayer.switchWeaponUntil <= this.ticksCounter)
                   ) {
-                    ((l =
+                    ((d =
                       (this.playingPlayer.x0 +
                         this._percentageOfCurrentTickPassed *
                           (this.playingPlayer.x - this.playingPlayer.x0) -
                         this.cameraX) *
                       this.FIELD_SIZE),
-                      (d =
+                      (m =
                         (this.playingPlayer.y0 +
                           this._percentageOfCurrentTickPassed *
                             (this.playingPlayer.y - this.playingPlayer.y0) -
                           this.cameraY) *
                         this.FIELD_SIZE));
-                    ((t.globalAlpha = 0.2),
+                    ((i.globalAlpha = 0.2),
                       (0, E.drawCircle)(
-                        t,
-                        l,
+                        i,
                         d,
+                        m,
                         this.FIELD_SIZE *
                           (this.playingPlayer.weapon.range +
                             o.CONST.PLAYER_RADIUS),
                         "white",
                       ),
-                      (t.globalAlpha = 1));
+                      (i.globalAlpha = 1));
                   }
                   if (
                     this.playingPlayer &&
                     F.Input.activeAbility &&
                     F.Input.activeAbility.range
                   ) {
-                    ((l =
+                    ((d =
                       (this.playingPlayer.x0 +
                         this._percentageOfCurrentTickPassed *
                           (this.playingPlayer.x - this.playingPlayer.x0) -
                         this.cameraX) *
                       this.FIELD_SIZE),
-                      (d =
+                      (m =
                         (this.playingPlayer.y0 +
                           this._percentageOfCurrentTickPassed *
                             (this.playingPlayer.y - this.playingPlayer.y0) -
                           this.cameraY) *
                         this.FIELD_SIZE));
-                    ((t.globalAlpha = 0.2),
+                    ((i.globalAlpha = 0.2),
                       (0, E.drawCircle)(
-                        t,
-                        l,
+                        i,
                         d,
+                        m,
                         this.FIELD_SIZE *
                           this.getAbilityFieldValue(
                             F.Input.activeAbility,
@@ -34192,7 +37067,7 @@
                           ),
                         "white",
                       ),
-                      (t.globalAlpha = 1));
+                      (i.globalAlpha = 1));
                   }
                   if (
                     this.playingPlayer &&
@@ -34200,100 +37075,136 @@
                     F.Input.activeAbility.type === n.AbilityType.Place &&
                     F.Input.activeAbility.object
                   ) {
-                    var V = this.getPotentialPlaceTarget(F.Input.activeAbility);
-                    if (V) {
-                      var K = h.objects[F.Input.activeAbility.object],
-                        $ = h.animationData[K.animation];
-                      ((P = this.SCALE_FACTOR * (K.imgScale ? K.imgScale : 1)),
-                        (L = A.imgCoords[K.img[0]]),
-                        (l =
-                          (V.x - this.cameraX) * this.FIELD_SIZE +
-                          (-L.w / 2) * P),
+                    var te = this.getPotentialPlaceTarget(
+                      F.Input.activeAbility,
+                    );
+                    if (te) {
+                      var ie = h.objects[F.Input.activeAbility.object],
+                        ne = h.animationData[ie.animation];
+                      ((U =
+                        this.SCALE_FACTOR * (ie.imgScale ? ie.imgScale : 1)),
+                        (R = A.imgCoords[ie.img[0]]),
                         (d =
-                          (V.y +
-                            (K.yOffset ? K.yOffset : 0) / 16 -
+                          (te.x - this.cameraX) * this.FIELD_SIZE +
+                          (-R.w / 2) * U),
+                        (m =
+                          (te.y +
+                            (ie.yOffset ? ie.yOffset : 0) / 16 -
                             0.2 -
                             this.cameraY) *
                             this.FIELD_SIZE +
-                          (8 - L.h) * P));
+                          (8 - R.h) * U));
                       if (
-                        (t.drawImage(
+                        (i.drawImage(
                           a.imgs.miscSheet,
-                          L.x,
-                          L.y,
-                          L.w,
-                          L.h,
-                          l,
+                          R.x,
+                          R.y,
+                          R.w,
+                          R.h,
                           d,
-                          L.w * P,
-                          L.h * P,
+                          m,
+                          R.w * U,
+                          R.h * U,
                         ),
-                        $ && $.imgTurret01)
+                        ne && ne.imgTurret01)
                       ) {
-                        L = $.imgTurret01;
-                        var J =
-                            (V.x - this.cameraX) * this.FIELD_SIZE +
-                            (-L.w / 2) * P,
-                          Q =
-                            (V.y - 0.2 - this.cameraY) * this.FIELD_SIZE +
-                            (8 - L.h) * P;
-                        t.drawImage(
+                        R = ne.imgTurret01;
+                        var oe =
+                            (te.x - this.cameraX) * this.FIELD_SIZE +
+                            (-R.w / 2) * U,
+                          le =
+                            (te.y - 0.2 - this.cameraY) * this.FIELD_SIZE +
+                            (8 - R.h) * U;
+                        i.drawImage(
                           a.imgs.miscSheet,
-                          L.x,
-                          L.y,
-                          L.w,
-                          L.h,
-                          J,
-                          Q,
-                          L.w * P,
-                          L.h * P,
+                          R.x,
+                          R.y,
+                          R.w,
+                          R.h,
+                          oe,
+                          le,
+                          R.w * U,
+                          R.h * U,
                         );
                       }
                     }
                   }
                   if (f.options.graphicSettings > 1)
                     for (
-                      var ee =
+                      var he =
                           this.cameraX + (this.cameraX2 - this.cameraX) / 2,
-                        te = 0,
-                        ie = this._fairies;
-                      te < ie.length;
-                      te++
+                        de = 0,
+                        me = this._fairies;
+                      de < me.length;
+                      de++
                     ) {
-                      ie[te].draw(s, ee, this.cameraY2);
+                      me[de].draw(l, he, this.cameraY2);
                     }
-                  (f.options.graphicSettings > 1 &&
-                    ((t.globalAlpha = 0.6),
-                    t.drawImage(
-                      a.imgs.miscSheet,
-                      A.imgCoords.filter.x,
-                      A.imgCoords.filter.y,
-                      A.imgCoords.filter.w,
-                      A.imgCoords.filter.h,
-                      0,
-                      0,
-                      window.innerWidth,
-                      window.innerHeight,
-                    ),
-                    (t.globalAlpha = 1)),
-                    this.miniMap &&
-                      this.ticksCounter % 2 == 1 &&
-                      this.ticksCounter !== this.previousFramesTick &&
-                      this.miniMap.draw(this._percentageOfCurrentTickPassed),
+                  if (f.options.graphicSettings > 1) {
+                    var ce = A.imgCoords.filter;
+                    (null !== re.glWorld &&
+                      re.glWorld.overlayPass({
+                        fog: {
+                          sheet: a.imgs.tileSheet,
+                          x: _.x,
+                          y: _.y,
+                          w: _.w,
+                          h: _.h,
+                          alpha: 0.05,
+                          originX:
+                            ($ + 1.5 * (J - $) - this.cameraX) *
+                            this.FIELD_SIZE,
+                          originY:
+                            (this.cameraY2 +
+                              1.5 * (Q - this.cameraY2) -
+                              this.cameraY) *
+                            this.FIELD_SIZE,
+                          cell: 1.5 * this.SCALE_FACTOR * _.w,
+                          countX: Math.ceil((this.map.x + w - J) / w),
+                          countY: Math.ceil((this.map.y + w - Q) / w),
+                        },
+                        filter: {
+                          sheet: a.imgs.miscSheet,
+                          x: ce.x,
+                          y: ce.y,
+                          w: ce.w,
+                          h: ce.h,
+                          alpha: 0.6,
+                        },
+                      })) ||
+                      (null !== re.glWorld && ee(),
+                      (i.globalAlpha = 0.6),
+                      i.drawImage(
+                        a.imgs.miscSheet,
+                        ce.x,
+                        ce.y,
+                        ce.w,
+                        ce.h,
+                        0,
+                        0,
+                        window.innerWidth,
+                        window.innerHeight,
+                      ),
+                      (i.globalAlpha = 1));
+                  }
+                  (this.miniMap &&
+                    this.ticksCounter % 2 == 1 &&
+                    this.ticksCounter !== this.previousFramesTick &&
+                    this.miniMap.draw(this._percentageOfCurrentTickPassed),
                     this.redScreen > 0 &&
-                      ((t.fillStyle =
+                      ((i.fillStyle =
                         "rgba(255, 0, 0, " + this.redScreen / 650 + ")"),
-                      t.fillRect(0, 0, window.innerWidth, window.innerHeight),
+                      i.fillRect(0, 0, window.innerWidth, window.innerHeight),
                       (this.redScreen -= this.timeDiff)),
-                    this.lastPickUp + 250 >= e &&
+                    this.lastPickUp + 250 >= t &&
                       !f.options.noPickupFlash &&
-                      ((t.fillStyle =
+                      ((i.fillStyle =
                         "rgba(255, 255, 255, " +
-                        (125 - Math.abs(125 - (e - this.lastPickUp))) / 450 +
+                        (125 - Math.abs(125 - (t - this.lastPickUp))) / 450 +
                         ")"),
-                      t.fillRect(0, 0, window.innerWidth, window.innerHeight)));
+                      i.fillRect(0, 0, window.innerWidth, window.innerHeight)));
                 }
-                var ne = "";
+                var ue = "";
                 if (
                   this.interface_.hoverWeapon >= 0 ||
                   this.interface_.hoverAbility >= 0 ||
@@ -34302,7 +37213,7 @@
                   this.interface_.skipButtonHover ||
                   this.interface_.unskipButtonHover
                 )
-                  ne = 'url("imgs/cursor.cur"), auto';
+                  ue = 'url("imgs/cursor.cur"), auto';
                 else if (
                   this.playingPlayer &&
                   F.Input.activeAbility &&
@@ -34315,18 +37226,18 @@
                       F.Input.activeAbility.cooldown >
                       this.ticksCounter)
                 )
-                  ne = 'url("imgs/cx.cur"), auto';
+                  ue = 'url("imgs/cx.cur"), auto';
                 else if (
                   this.playingPlayer &&
                   F.Input.activeAbility &&
                   F.Input.activeAbility.type === n.AbilityType.Blink
                 )
-                  ne = 'url("imgs/cb.cur"), auto';
+                  ue = 'url("imgs/cb.cur"), auto';
                 else if (
                   this.playingPlayerCountActiveHeatseeking2Missiles > 0 &&
                   !this.replayMode
                 )
-                  ne =
+                  ue =
                     'url("imgs/crosshair' +
                     (this.ticksCounter % 10 < 5 ? "2" : "") +
                     '.png") 26 26, auto';
@@ -34354,21 +37265,22 @@
                       "rgba(255, 255, 255, 0.15)",
                       0.9,
                     ),
-                    (ne = "none"));
+                    (ue = "none"));
                 else if (
                   this.playingPlayer &&
                   this.playingPlayer.weapon &&
                   !this.playingPlayer.weapon.aoeCursor &&
                   !this.playingPlayer.dieAt
                 ) {
-                  var oe = 0;
-                  (F.Input.leftMouse && (oe = 6),
-                    (ne = 'url("imgs/c' + oe + '.cur"), auto'));
-                } else ne = 'url("imgs/cursor.cur"), auto';
-                (this._lastCursorStr !== ne &&
-                  ((this._lastCursorStr = ne), (this.canvas.style.cursor = ne)),
-                  this.map !== N.map1 && this.interface_.draw(s),
-                  (this.previousFramesTick = this.ticksCounter));
+                  var pe = 0;
+                  (F.Input.leftMouse && (pe = 6),
+                    (ue = 'url("imgs/c' + pe + '.cur"), auto'));
+                } else ue = 'url("imgs/cursor.cur"), auto';
+                (this._lastCursorStr !== ue &&
+                  ((this._lastCursorStr = ue), (this.canvas.style.cursor = ue)),
+                  this.map !== N.map1 && this.interface_.draw(l),
+                  (this.previousFramesTick = this.ticksCounter),
+                  null !== re.glWorld && re.glWorld.endFrame());
               }),
               (e.prototype.drawFog = function (e, t) {
                 if (!(f.options.graphicSettings < 1)) {
@@ -34423,8 +37335,8 @@
               e
             );
           })();
-        t.Game = ye;
-        var fe = {
+        t.Game = fe;
+        var xe = {
           normal: function (e, t, i, a) {
             var n = e.getAnyFromID(t);
             null !== n &&
@@ -34997,20 +37909,21 @@
           y = i(1626),
           f = i(9622),
           x = i(7028),
-          w = i(1799),
-          v = i(5572),
-          S = i(9085),
-          b = i(6214),
-          _ = document.createElement("canvas"),
-          C = _.getContext("2d"),
-          I = document.getElementById("canvas"),
-          M = I.getContext("2d"),
-          T = document.getElementById("chatDisplayDiv"),
-          E = document.getElementById("chatloginner"),
-          k = document.getElementById("killsDisplayDiv"),
-          L = [],
-          A = 0,
-          F = (function () {
+          v = i(1799),
+          w = i(5572),
+          _ = i(9085),
+          S = i(6214),
+          b = i(7604),
+          C = document.createElement("canvas"),
+          I = C.getContext("2d"),
+          M = document.getElementById("canvas"),
+          T = b.worldCtx,
+          E = document.getElementById("chatDisplayDiv"),
+          k = document.getElementById("chatloginner"),
+          L = document.getElementById("killsDisplayDiv"),
+          A = [],
+          F = 0,
+          P = (function () {
             function e(e, t) {
               if (
                 ((this.messages = []),
@@ -35055,7 +37968,7 @@
                 (this.gifProcessing = !1),
                 (this._respawnCounter = 0),
                 (this.game = e),
-                (E.innerHTML = ""),
+                (k.innerHTML = ""),
                 t && t.tutorialMessages)
               )
                 for (var i = 0; i < t.tutorialMessages.length; i++)
@@ -35183,13 +38096,13 @@
                     ),
                     (l.innerHTML =
                       e === t
-                        ? b.lang.get("game.msg.killed_self_broadcast", {
+                        ? S.lang.get("game.msg.killed_self_broadcast", {
                             playerName: d,
                           })
                         : d + " <img src='" + c.toDataURL() + "' /> " + m),
                     (l.className = "chatMsg noSelect killMsg"),
                     l.setAttribute("data-time", s.toString()),
-                    k.appendChild(l));
+                    L.appendChild(l));
                 }
               }),
               (e.prototype.chatMsg = function (e, t) {
@@ -35218,10 +38131,10 @@
                       (r.className = "chatMsg noSelect"),
                       (s.className = "noSelect"),
                       r.setAttribute("data-time", i.toString()),
-                      T.appendChild(r),
-                      E.appendChild(s),
-                      "none" !== T.style.display &&
-                        S.Sound.playSound("chat", void 0, void 0, 0.5));
+                      E.appendChild(r),
+                      k.appendChild(s),
+                      "none" !== E.style.display &&
+                        _.Sound.playSound("chat", void 0, void 0, 0.5));
                   }
                 }
               }),
@@ -35233,7 +38146,7 @@
                     "<span style='color: " + t + ";'>" + e + "</span>"),
                     (a.className = "chatMsg noSelect"),
                     a.setAttribute("data-time", i.toString()),
-                    T.appendChild(a));
+                    E.appendChild(a));
                 }
               }),
               (e.prototype.click = function () {
@@ -35261,7 +38174,7 @@
                             (this.selectedChoiceUntil = e + 500),
                             (this.upgradeChoicesAvailable = !1),
                             (this.abilityPoints -= this.hoverChoice.cost),
-                            S.Sound.playSound("beebeep"),
+                            _.Sound.playSound("beebeep"),
                             this.game.playingPlayer.createAtributeEffect()),
                           !0)
                         : this.upgNotificationStart > 0 &&
@@ -35272,21 +38185,21 @@
                             : this.unskipButtonHover
                               ? (this.shopUpgrades(), !0)
                               : this.provisionalReplayPos >= 0
-                                ? (S.Sound.playSound("click"),
+                                ? (_.Sound.playSound("click"),
                                   this.replayJumpTo(),
                                   !0)
                                 : this.gifButtonIsHovered
-                                  ? (S.Sound.playSound("click"),
+                                  ? (_.Sound.playSound("click"),
                                     this.recordGIF
                                       ? this.endGIF()
                                       : this.startGIF(),
                                     !0)
                                   : this.replayPlusHover
-                                    ? (S.Sound.playSound("click"),
+                                    ? (_.Sound.playSound("click"),
                                       (0, g.changeReplaySpeed)(1),
                                       !0)
                                     : !!this.replayMinusHover &&
-                                      (S.Sound.playSound("click"),
+                                      (_.Sound.playSound("click"),
                                       (0, g.changeReplaySpeed)(-1),
                                       !0);
               }),
@@ -35295,11 +38208,11 @@
                   (this.currentUpgChoicesEnd =
                     this.currentUpgChoicesStart + 9999999),
                   (this.upgNotificationStart = -9999),
-                  S.Sound.playSound("beebeep"));
+                  _.Sound.playSound("beebeep"));
               }),
               (e.prototype.hideUpgrades = function () {
                 ((this.currentUpgChoicesEnd = Date.now() + 200),
-                  S.Sound.playSound("beebeep"),
+                  _.Sound.playSound("beebeep"),
                   (this.hoverChoice = null));
               }),
               (e.prototype.setRespawnCounter = function (e) {
@@ -35309,44 +38222,44 @@
                 if (void 0 !== e)
                   if (y.Input.activeAbility === e)
                     ((y.Input.activeAbility = null),
-                      S.Sound.playSound("switch"));
+                      _.Sound.playSound("switch"));
                   else {
                     var i = !1;
                     (this.game.getAbilityFieldValue(e, "energy") >
                     this.game.playingPlayerEnergy
                       ? ((i = !0),
-                        this.addMsg(b.lang.get("game.msg.no_energy"), "red"),
-                        S.Sound.playSound("negative", 0.8))
+                        this.addMsg(S.lang.get("game.msg.no_energy"), "red"),
+                        _.Sound.playSound("negative", 0.8))
                       : this.game.lastAbilityUses[t] + e.cooldown >
                           this.game.ticksCounter
                         ? ((i = !0),
                           this.addMsg(
-                            b.lang.get("game.msg.no_cooldown"),
+                            S.lang.get("game.msg.no_cooldown"),
                             "red",
                           ),
-                          S.Sound.playSound("negative", 0.8))
+                          _.Sound.playSound("negative", 0.8))
                         : e.type === o.AbilityType.Blink &&
                           this.game.playingPlayer &&
                           this.game.playingPlayer.carriesFlag() &&
                           ((i = !0),
                           this.addMsg(
-                            b.lang.get("game.skills.teleport.disabled_in_ctf"),
+                            S.lang.get("game.skills.teleport.disabled_in_ctf"),
                             "red",
                           ),
-                          S.Sound.playSound("negative", 0.8)),
+                          _.Sound.playSound("negative", 0.8)),
                       e.isInstant
                         ? i ||
                           (x.Network.send("ab$" + e.id),
                           (y.Input.activeAbility = null))
-                        : (i || S.Sound.playSound("switch"),
+                        : (i || _.Sound.playSound("switch"),
                           (y.Input.activeAbility = e)));
                   }
               }),
               (e.prototype.killAllMsgs = function () {
-                for (; T.childNodes.length > 0; )
-                  T.removeChild(T.childNodes[0]);
-                for (; k.childNodes.length > 0; )
-                  k.removeChild(k.childNodes[0]);
+                for (; E.childNodes.length > 0; )
+                  E.removeChild(E.childNodes[0]);
+                for (; L.childNodes.length > 0; )
+                  L.removeChild(L.childNodes[0]);
               }),
               (e.prototype.refreshTop3 = function () {
                 var e = this.game.type.winningCondition;
@@ -35456,39 +38369,39 @@
                   a = Date.now(),
                   o = 98;
                 if (d.options.showFPS) {
-                  for (L.push(1e3 / (a - A)), A = a; L.length > 10; )
-                    L.splice(0, 1);
+                  for (A.push(1e3 / (a - F)), F = a; A.length > 10; )
+                    A.splice(0, 1);
                   var r = Math.round(
-                    L.reduce(function (e, t) {
+                    A.reduce(function (e, t) {
                       return e + t;
-                    }) / L.length,
+                    }) / A.length,
                   );
-                  ((0, g.drawText)(M, "FPS: " + r, "white", 18, 10, o),
+                  ((0, g.drawText)(T, "FPS: " + r, "white", 18, 10, o),
                     (o += 28));
                 }
                 d.options.showPing &&
                   (0, g.drawText)(
-                    M,
+                    T,
                     "Ping: " + x.Network.lastPing,
                     "white",
                     18,
                     10,
                     o,
                   );
-                for (var s = T.childNodes, l = 0; l < s.length; l++)
+                for (var s = E.childNodes, l = 0; l < s.length; l++)
                   (s[l].getAttribute("data-time") < a - 1e4 ||
                     l < s.length - 10) &&
-                    T.removeChild(s[l]);
-                s = k.childNodes;
+                    E.removeChild(s[l]);
+                s = L.childNodes;
                 for (l = 0; l < s.length; l++)
                   (s[l].getAttribute("data-time") < a - 1e4 ||
                     l < s.length - 10) &&
-                    k.removeChild(s[l]);
+                    L.removeChild(s[l]);
                 var m = 0.8 * this.game.SCALE_FACTOR_BASE,
                   c = 0.5 * m,
                   u = 0.4 * m,
                   f = d.options.weaponsUnclickable ? 0.7 : 1,
-                  v = this.game.playingPlayerIsZombie
+                  w = this.game.playingPlayerIsZombie
                     ? [h.weapons[12]]
                     : h.weapons;
                 if (
@@ -35497,134 +38410,134 @@
                     this.game.playingPlayerIsZombie) &&
                   !this.game.playingPlayer.dieAt
                 ) {
-                  var S = p.imgCoords.weaponFrame2,
-                    E = window.innerWidth - (S.w + 1) * u,
-                    F = window.innerHeight - (S.h + 1) * u;
+                  var _ = p.imgCoords.weaponFrame2,
+                    k = window.innerWidth - (_.w + 1) * u,
+                    P = window.innerHeight - (_.h + 1) * u;
                   this.hoverWeapon = -1;
-                  var P = p.imgCoords.weaponFrameCurrent;
-                  for (l = 0; l < v.length; l++) {
-                    var N = v[v.length - l - 1],
+                  var N = p.imgCoords.weaponFrameCurrent;
+                  for (l = 0; l < w.length; l++) {
+                    var D = w[w.length - l - 1],
                       B =
-                        this.game.playingPlayerClips[N.id] +
-                        this.game.playingPlayerAmmo[N.id];
+                        this.game.playingPlayerClips[D.id] +
+                        this.game.playingPlayerAmmo[D.id];
                     if (
-                      ((B > 0 || this.game.playingPlayer.weapon === N) &&
-                        !N.noWeapon) ||
-                      (N === h.weapons[12] && this.game.playingPlayerIsZombie)
+                      ((B > 0 || this.game.playingPlayer.weapon === D) &&
+                        !D.noWeapon) ||
+                      (D === h.weapons[12] && this.game.playingPlayerIsZombie)
                     ) {
-                      S =
-                        B > 0 || N === h.weapons[12]
+                      _ =
+                        B > 0 || D === h.weapons[12]
                           ? p.imgCoords.weaponFrame2Green
                           : p.imgCoords.weaponFrame2;
-                      var D =
-                        B > 0 || N === h.weapons[12]
+                      var O =
+                        B > 0 || D === h.weapons[12]
                           ? n.imgs.miscSheet
                           : n.imgs.miscSheetGrey;
-                      ((M.globalAlpha = f),
-                        M.drawImage(
-                          D,
-                          S.x,
-                          S.y,
-                          S.w,
-                          S.h,
-                          E,
-                          F,
-                          S.w * u,
-                          S.h * u,
+                      ((T.globalAlpha = f),
+                        T.drawImage(
+                          O,
+                          _.x,
+                          _.y,
+                          _.w,
+                          _.h,
+                          k,
+                          P,
+                          _.w * u,
+                          _.h * u,
                         ),
-                        (this.game.playingPlayer.weapon !== N &&
-                          N !== h.weapons[12]) ||
-                          M.drawImage(
+                        (this.game.playingPlayer.weapon !== D &&
+                          D !== h.weapons[12]) ||
+                          T.drawImage(
                             n.imgs.miscSheet,
-                            P.x,
-                            P.y,
-                            P.w,
-                            P.h,
-                            E - 3 * u,
-                            F - 3 * u,
-                            P.w * u,
-                            P.h * u,
+                            N.x,
+                            N.y,
+                            N.w,
+                            N.h,
+                            k - 3 * u,
+                            P - 3 * u,
+                            N.w * u,
+                            N.h * u,
                           ));
-                      var O = p.imgCoords[N.img];
-                      M.drawImage(
-                        D,
-                        O.x,
-                        O.y,
-                        O.w,
-                        O.h,
-                        E + S.w * u * 0.4 - 0.5 * O.w * u * 1.3,
-                        F + (S.h - 3) * u - O.h * u * 1.3,
-                        O.w * u * 1.3,
-                        O.h * u * 1.3,
-                      );
-                      var R = p.imgCoords[N.ammoImgSmall],
-                        H =
-                          1.2 *
-                          u *
-                          (null !== (t = N.ammoImgSmallScale) && void 0 !== t
-                            ? t
-                            : 1);
-                      M.drawImage(
-                        D,
+                      var R = p.imgCoords[D.img];
+                      T.drawImage(
+                        O,
                         R.x,
                         R.y,
                         R.w,
                         R.h,
-                        E + S.w * u * 0.25 - R.w * H,
-                        F + S.h * u * 0.2 - 0.5 * R.h * H,
-                        R.w * H,
-                        R.h * H,
+                        k + _.w * u * 0.4 - 0.5 * R.w * u * 1.3,
+                        P + (_.h - 3) * u - R.h * u * 1.3,
+                        R.w * u * 1.3,
+                        R.h * u * 1.3,
                       );
-                      var U = N.startAmmoSize
+                      var H = p.imgCoords[D.ammoImgSmall],
+                        U =
+                          1.2 *
+                          u *
+                          (null !== (t = D.ammoImgSmallScale) && void 0 !== t
+                            ? t
+                            : 1);
+                      T.drawImage(
+                        O,
+                        H.x,
+                        H.y,
+                        H.w,
+                        H.h,
+                        k + _.w * u * 0.25 - H.w * U,
+                        P + _.h * u * 0.2 - 0.5 * H.h * U,
+                        H.w * U,
+                        H.h * U,
+                      );
+                      var G = D.startAmmoSize
                         ? "INF"
-                        : this.game.playingPlayerClips[N.id] +
+                        : this.game.playingPlayerClips[D.id] +
                           " (" +
-                          this.game.playingPlayerAmmo[N.id] +
+                          this.game.playingPlayerAmmo[D.id] +
                           ")";
                       if (
                         ((0, g.drawText)(
-                          M,
-                          U,
+                          T,
+                          G,
                           B > 0
                             ? "#4FAC43"
                             : "rgba(255, 255, 255, " + 0.7 * f + ")",
                           7.5 * u,
-                          E + S.w * u * 0.35,
-                          F + 0.55 * S.h,
+                          k + _.w * u * 0.35,
+                          P + 0.55 * _.h,
                         ),
-                        !N.hideHotkey)
+                        !D.hideHotkey)
                       ) {
-                        var G = y.commandKeys[y.COMMAND["WPN" + (N.id + 1)]],
-                          W = y.Input.keys[G]
+                        var W = y.commandKeys[y.COMMAND["WPN" + (D.id + 1)]],
+                          z = y.Input.keys[W]
                             ? "rgba(100, 170, 110, " + 0.8 * f + ")"
                             : "rgba(255, 255, 255, " + 0.8 * f + ")";
                         (0, g.drawText)(
-                          M,
-                          "[" + y.keyNames[G] + "]",
-                          W,
+                          T,
+                          "[" + y.keyNames[W] + "]",
+                          z,
                           6 * u,
-                          E + S.w * u * 0.8,
-                          F + S.h * u * 0.8,
+                          k + _.w * u * 0.8,
+                          P + _.h * u * 0.8,
                           10 * u,
                           "right",
                         );
                       }
-                      ((M.globalAlpha = 1),
+                      ((T.globalAlpha = 1),
                         !d.options.weaponsUnclickable &&
-                          y.Input.x >= E &&
-                          y.Input.y >= F &&
-                          y.Input.y <= F + S.h * u &&
-                          ((this.hoverWeapon = N.id),
-                          (M.fillStyle = "rgba(0, 0, 0, 0.8)"),
-                          M.fillRect(
+                          y.Input.x >= k &&
+                          y.Input.y >= P &&
+                          y.Input.y <= P + _.h * u &&
+                          ((this.hoverWeapon = D.id),
+                          (T.fillStyle = "rgba(0, 0, 0, 0.8)"),
+                          T.fillRect(
                             window.innerWidth - 100 * m,
                             window.innerHeight - 80 * m,
                             60 * m,
                             50 * m,
                           ),
                           (0, g.drawText)(
-                            M,
-                            N.name,
+                            T,
+                            D.name,
                             "white",
                             4 * m,
                             window.innerWidth - 95 * m,
@@ -35637,8 +38550,8 @@
                             50 * m,
                           ),
                           (0, g.drawText)(
-                            M,
-                            N.description,
+                            T,
+                            D.description,
                             "#D4D4D4",
                             3 * m,
                             window.innerWidth - 95 * m,
@@ -35649,125 +38562,125 @@
                             void 0,
                             3.5 * m,
                           ),
-                          (M.globalAlpha = 0.5),
-                          M.drawImage(
+                          (T.globalAlpha = 0.5),
+                          T.drawImage(
                             n.imgs.miscSheet,
-                            P.x,
-                            P.y,
-                            P.w,
-                            P.h,
-                            E - 3 * u,
-                            F - 3 * u,
-                            P.w * u,
-                            P.h * u,
+                            N.x,
+                            N.y,
+                            N.w,
+                            N.h,
+                            k - 3 * u,
+                            P - 3 * u,
+                            N.w * u,
+                            N.h * u,
                           ),
-                          (M.globalAlpha = 1)),
-                        (F -= (S.h + 2) * u));
+                          (T.globalAlpha = 1)),
+                        (P -= (_.h + 2) * u));
                     }
                   }
                 }
                 this.game.updateBotDebugHover();
-                var z = this.game.botDebugShown();
-                if (null !== z) {
-                  var Y = p.imgCoords.weaponFrame2,
-                    q = p.imgCoords.weaponFrameCurrent,
-                    j = 1 * u,
-                    Z = window.innerHeight - (Y.h + 1) * u;
+                var Y = this.game.botDebugShown();
+                if (null !== Y) {
+                  var q = p.imgCoords.weaponFrame2,
+                    j = p.imgCoords.weaponFrameCurrent,
+                    X = 1 * u,
+                    Z = window.innerHeight - (q.h + 1) * u;
                   for (l = 0; l < h.weapons.length; l++) {
-                    if (!(N = h.weapons[h.weapons.length - l - 1]).noWeapon) {
-                      var X = z.clips[N.id] || 0,
-                        V = z.ammo[N.id] || 0,
-                        K = z.weapon === N.id;
-                      if (!(X <= 0 && V <= 0) || K) {
-                        var $ = X + V > 0;
-                        ((D = $ ? n.imgs.miscSheet : n.imgs.miscSheetGrey),
-                          (S = $
+                    if (!(D = h.weapons[h.weapons.length - l - 1]).noWeapon) {
+                      var V = Y.clips[D.id] || 0,
+                        K = Y.ammo[D.id] || 0,
+                        $ = Y.weapon === D.id;
+                      if (!(V <= 0 && K <= 0) || $) {
+                        var J = V + K > 0;
+                        ((O = J ? n.imgs.miscSheet : n.imgs.miscSheetGrey),
+                          (_ = J
                             ? p.imgCoords.weaponFrame2Green
                             : p.imgCoords.weaponFrame2));
-                        (M.drawImage(
-                          D,
-                          S.x,
-                          S.y,
-                          S.w,
-                          S.h,
-                          j,
+                        (T.drawImage(
+                          O,
+                          _.x,
+                          _.y,
+                          _.w,
+                          _.h,
+                          X,
                           Z,
-                          S.w * u,
-                          S.h * u,
+                          _.w * u,
+                          _.h * u,
                         ),
-                          K &&
-                            M.drawImage(
+                          $ &&
+                            T.drawImage(
                               n.imgs.miscSheet,
-                              q.x,
-                              q.y,
-                              q.w,
-                              q.h,
-                              j - 3 * u,
+                              j.x,
+                              j.y,
+                              j.w,
+                              j.h,
+                              X - 3 * u,
                               Z - 3 * u,
-                              q.w * u,
-                              q.h * u,
+                              j.w * u,
+                              j.h * u,
                             ));
-                        O = p.imgCoords[N.img];
-                        M.drawImage(
-                          D,
-                          O.x,
-                          O.y,
-                          O.w,
-                          O.h,
-                          j + S.w * u * 0.4 - 0.5 * O.w * u * 1.3,
-                          Z + (S.h - 3) * u - O.h * u * 1.3,
-                          O.w * u * 1.3,
-                          O.h * u * 1.3,
-                        );
-                        ((R = p.imgCoords[N.ammoImgSmall]),
-                          (H =
-                            1.2 *
-                            u *
-                            (null !== (i = N.ammoImgSmallScale) && void 0 !== i
-                              ? i
-                              : 1)));
-                        M.drawImage(
-                          D,
+                        R = p.imgCoords[D.img];
+                        T.drawImage(
+                          O,
                           R.x,
                           R.y,
                           R.w,
                           R.h,
-                          j + S.w * u * 0.25 - R.w * H,
-                          Z + S.h * u * 0.2 - 0.5 * R.h * H,
-                          R.w * H,
-                          R.h * H,
+                          X + _.w * u * 0.4 - 0.5 * R.w * u * 1.3,
+                          Z + (_.h - 3) * u - R.h * u * 1.3,
+                          R.w * u * 1.3,
+                          R.h * u * 1.3,
                         );
-                        var J = N.startAmmoSize ? "INF" : X + " (" + V + ")";
+                        ((H = p.imgCoords[D.ammoImgSmall]),
+                          (U =
+                            1.2 *
+                            u *
+                            (null !== (i = D.ammoImgSmallScale) && void 0 !== i
+                              ? i
+                              : 1)));
+                        T.drawImage(
+                          O,
+                          H.x,
+                          H.y,
+                          H.w,
+                          H.h,
+                          X + _.w * u * 0.25 - H.w * U,
+                          Z + _.h * u * 0.2 - 0.5 * H.h * U,
+                          H.w * U,
+                          H.h * U,
+                        );
+                        var Q = D.startAmmoSize ? "INF" : V + " (" + K + ")";
                         ((0, g.drawText)(
-                          M,
-                          J,
-                          $ ? "#4FAC43" : "rgba(255, 255, 255, 0.7)",
+                          T,
+                          Q,
+                          J ? "#4FAC43" : "rgba(255, 255, 255, 0.7)",
                           7.5 * u,
-                          j + S.w * u * 0.35,
-                          Z + 0.55 * S.h,
+                          X + _.w * u * 0.35,
+                          Z + 0.55 * _.h,
                         ),
-                          (Z -= (S.h + 2) * u));
+                          (Z -= (_.h + 2) * u));
                       }
                     }
                   }
                   ((0, g.drawText)(
-                    M,
-                    z.name +
+                    T,
+                    Y.name +
                       "   " +
-                      z.hp +
+                      Y.hp +
                       " hp" +
-                      (z.armor > 0 ? " + " + z.armor + " armor" : ""),
+                      (Y.armor > 0 ? " + " + Y.armor + " armor" : ""),
                     "#FFD155",
                     3.6 * m,
-                    j,
+                    X,
                     Z - 9 * m,
                   ),
                     (0, g.drawText)(
-                      M,
-                      z.state,
+                      T,
+                      Y.state,
                       "#D4D4D4",
                       3.2 * m,
-                      j,
+                      X,
                       Z - 4 * m,
                       120 * m,
                       "left",
@@ -35777,12 +38690,12 @@
                     ));
                 }
                 if (g.replaySettings.lastReplaySpeedChange + 2e3 > a) {
-                  var Q = Math.min(
+                  var ee = Math.min(
                     (g.replaySettings.lastReplaySpeedChange + 2e3 - a) / 750,
                     1,
                   );
                   (0, g.drawText)(
-                    M,
+                    T,
                     "Speed x" + g.replaySettings.replayOption.display,
                     "#FFD155",
                     0.35 * this.game.FIELD_SIZE_BASE,
@@ -35790,7 +38703,7 @@
                     window.innerHeight - 10 * this.game.SCALE_FACTOR_BASE,
                     500,
                     "right",
-                    Q,
+                    ee,
                   );
                 }
                 if (
@@ -35798,7 +38711,7 @@
                     y.Input.activeAbility &&
                     y.Input.activeAbility.activeMsg &&
                     (0, g.drawText)(
-                      M,
+                      T,
                       y.Input.activeAbility.activeMsg,
                       "#C0EDBA",
                       0.4 * this.game.FIELD_SIZE_BASE,
@@ -35812,7 +38725,7 @@
                     ),
                   this._respawnCounter > 0 &&
                     (0, g.drawText)(
-                      M,
+                      T,
                       "Spawning in " +
                         Math.round((10 * this._respawnCounter) / 20) / 10 +
                         "s",
@@ -35828,103 +38741,103 @@
                 )
                   for (l = 0; l < this.game.pl_active_abilities.length; l++)
                     if (this.game.pl_active_abilities[l]) {
-                      M.globalAlpha = f;
-                      var ee = this.game.pl_active_abilities[l],
-                        te = this.game.getAbilityFieldValue(ee, "energy");
-                      ((S =
-                        this.game.playingPlayerEnergy >= te
+                      T.globalAlpha = f;
+                      var te = this.game.pl_active_abilities[l],
+                        ie = this.game.getAbilityFieldValue(te, "energy");
+                      ((_ =
+                        this.game.playingPlayerEnergy >= ie
                           ? p.imgCoords.abilityFrameGreen
                           : p.imgCoords.abilityFrame),
-                        (E =
+                        (k =
                           window.innerWidth -
                           c *
-                            (S.w + 1) *
+                            (_.w + 1) *
                             (this.game.pl_active_abilities.length - l) -
                           (p.imgCoords.weaponFrame.w + 6) * u),
-                        (F = window.innerHeight - (S.h + 1) * c),
-                        (D =
-                          te <= this.game.playingPlayerEnergy &&
-                          this.game.lastAbilityUses[l] + ee.cooldown <=
+                        (P = window.innerHeight - (_.h + 1) * c),
+                        (O =
+                          ie <= this.game.playingPlayerEnergy &&
+                          this.game.lastAbilityUses[l] + te.cooldown <=
                             this.game.ticksCounter
                             ? n.imgs.miscSheet
                             : n.imgs.miscSheetGrey));
-                      M.drawImage(
-                        D,
-                        S.x,
-                        S.y,
-                        S.w,
-                        S.h,
-                        E,
-                        F,
-                        S.w * c,
-                        S.h * c,
+                      T.drawImage(
+                        O,
+                        _.x,
+                        _.y,
+                        _.w,
+                        _.h,
+                        k,
+                        P,
+                        _.w * c,
+                        _.h * c,
                       );
-                      var ie = p.imgCoords[ee.icon],
-                        ae = ((S.w - 6) * c) / Math.max(ie.w, ie.h),
-                        ne = E + (S.w * c - ie.w * ae) / 2,
-                        oe = F + 0.2 * (S.h * c - ie.h * ae);
-                      M.drawImage(
-                        D,
-                        ie.x,
-                        ie.y,
-                        ie.w,
-                        ie.h,
-                        ne,
+                      var ae = p.imgCoords[te.icon],
+                        ne = ((_.w - 6) * c) / Math.max(ae.w, ae.h),
+                        oe = k + (_.w * c - ae.w * ne) / 2,
+                        re = P + 0.2 * (_.h * c - ae.h * ne);
+                      T.drawImage(
+                        O,
+                        ae.x,
+                        ae.y,
+                        ae.w,
+                        ae.h,
                         oe,
-                        ie.w * ae,
-                        ie.h * ae,
+                        re,
+                        ae.w * ne,
+                        ae.h * ne,
                       );
-                      ((G = y.commandKeys[y.COMMAND["ABILITY" + (l + 1)]]),
-                        (W = y.Input.keys[G]
+                      ((W = y.commandKeys[y.COMMAND["ABILITY" + (l + 1)]]),
+                        (z = y.Input.keys[W]
                           ? "rgba(100, 170, 110, " + 0.8 * f + ")"
                           : "rgba(255, 255, 255, " + 0.7 * f + ")"));
                       ((0, g.drawText)(
-                        M,
-                        (0, y.getKeyName)(G),
-                        W,
+                        T,
+                        (0, y.getKeyName)(W),
+                        z,
                         3.5 * m,
-                        E + S.w * c * 0.5,
-                        F + 38 * c,
-                        S.w,
+                        k + _.w * c * 0.5,
+                        P + 38 * c,
+                        _.w,
                         "center",
                       ),
                         !d.options.weaponsUnclickable &&
-                          y.Input.x > E &&
-                          y.Input.x < E + S.w * c &&
-                          y.Input.y > window.innerHeight - (S.h + 1) * c &&
+                          y.Input.x > k &&
+                          y.Input.x < k + _.w * c &&
+                          y.Input.y > window.innerHeight - (_.h + 1) * c &&
                           ((this.hoverAbility = l),
-                          (M.globalAlpha = 0.3),
-                          M.drawImage(
+                          (T.globalAlpha = 0.3),
+                          T.drawImage(
                             n.imgs.miscSheetWhite,
-                            S.x,
-                            S.y,
-                            S.w,
-                            S.h,
-                            E,
-                            F,
-                            S.w * c,
-                            S.h * c,
+                            _.x,
+                            _.y,
+                            _.w,
+                            _.h,
+                            k,
+                            P,
+                            _.w * c,
+                            _.h * c,
                           ),
-                          (M.globalAlpha = 1),
-                          (M.fillStyle = "rgba(0, 0, 0, 0.8)"),
-                          M.fillRect(
+                          (T.globalAlpha = 1),
+                          (T.fillStyle = "rgba(0, 0, 0, 0.8)"),
+                          T.fillRect(
                             window.innerWidth - 100 * m,
                             window.innerHeight - 65 * m,
                             65 * m,
                             35 * m,
                           ),
                           (0, g.drawText)(
-                            M,
-                            ee.name,
+                            T,
+                            te.name,
                             "white",
                             4 * m,
                             window.innerWidth - 96 * m,
                             window.innerHeight - 58 * m,
                           ),
                           (0, g.drawText)(
-                            M,
-                            b.lang.get("game.skills.misc.energy_cost", {
-                              energy: Math.round(te),
+                            T,
+                            S.lang.get("game.skills.misc.energy_cost", {
+                              energy: Math.round(ie),
                             }),
                             "#DD52CE",
                             3 * m,
@@ -35934,8 +38847,8 @@
                             "left",
                           ),
                           (0, g.drawText)(
-                            M,
-                            ee.description,
+                            T,
+                            te.description,
                             "#D4D4D4",
                             3 * m,
                             window.innerWidth - 96 * m,
@@ -35946,23 +38859,23 @@
                             void 0,
                             3.5 * m,
                           )));
-                      var re =
+                      var se =
                         this.game.lastAbilityUses[l] +
-                        ee.cooldown -
+                        te.cooldown -
                         this.game.ticksCounter;
-                      re > 0 &&
+                      se > 0 &&
                         (0, g.drawText)(
-                          M,
-                          Math.floor(re / 20).toString(),
+                          T,
+                          Math.floor(se / 20).toString(),
                           "red",
                           9 * m,
-                          E + S.w * c * 0.5,
-                          F + 25 * c,
-                          S.w,
+                          k + _.w * c * 0.5,
+                          P + 25 * c,
+                          _.w,
                           "center",
                           1,
                           "rgba(0, 0, 0, 0.65)",
-                          S.h,
+                          _.h,
                         );
                     }
                 this.game.playingPlayer &&
@@ -35970,8 +38883,8 @@
                     this.game.ticksCounter &&
                   this.game.ticksCounter > 0 &&
                   (0, g.drawText)(
-                    M,
-                    b.lang.get("game.msg.invincible", {
+                    T,
+                    S.lang.get("game.msg.invincible", {
                       seconds: Math.ceil(
                         (this.game.playingPlayer.invincibleUntil -
                           this.game.ticksCounter) /
@@ -35988,28 +38901,28 @@
                     "rgba(255, 255, 255, 0.2)",
                     0.3 * this.game.FIELD_SIZE_BASE,
                   );
-                var se = 7.5 * m;
+                var le = 7.5 * m;
                 if (this.game.type.team && this.game.type.souls) {
-                  var le = 0.9 * m,
-                    he = p.imgCoords.souls;
-                  (M.drawImage(
+                  var he = 0.9 * m,
+                    de = p.imgCoords.souls;
+                  (T.drawImage(
                     n.imgs.miscSheet,
-                    he.x,
-                    he.y,
-                    he.w,
-                    he.h,
-                    0.5 * window.innerWidth - 0.5 * he.w * le,
-                    1 * le,
-                    he.w * le,
-                    he.h * le,
+                    de.x,
+                    de.y,
+                    de.w,
+                    de.h,
+                    0.5 * window.innerWidth - 0.5 * de.w * he,
+                    1 * he,
+                    de.w * he,
+                    de.h * he,
                   ),
                     (0, g.drawText)(
-                      M,
+                      T,
                       this.game.scoreTeam1.toString(),
                       "#A13232",
                       6 * m,
-                      0.5 * window.innerWidth - (0.5 * he.w + 3) * le,
-                      se + 2 * m,
+                      0.5 * window.innerWidth - (0.5 * de.w + 3) * he,
+                      le + 2 * m,
                       70 * m,
                       "right",
                       1,
@@ -36017,63 +38930,63 @@
                       7 * m,
                     ),
                     (0, g.drawText)(
-                      M,
+                      T,
                       this.game.scoreTeam2.toString(),
                       "#1B698E",
                       6 * m,
-                      0.5 * window.innerWidth + (0.5 * he.w + 3) * le,
-                      se + 2 * m,
+                      0.5 * window.innerWidth + (0.5 * de.w + 3) * he,
+                      le + 2 * m,
                       70 * m,
                       "left",
                       1,
                       "rgba(0, 0, 0, 0.3)",
                       7 * m,
                     ),
-                    (se += 11 * m));
+                    (le += 11 * m));
                 }
-                var de = this.game.roundTime <= 0;
+                var me = this.game.roundTime <= 0;
                 if (
-                  (!de || this.game.type.unlimitedTime) &&
+                  (!me || this.game.type.unlimitedTime) &&
                   ("tutorial1" !== this.game.map.special ||
                     this.game.ticksCounter >= this.game.roundTime - 1200)
                 ) {
-                  var me = "",
-                    ce = void 0;
+                  var ce = "",
+                    ge = void 0;
                   (this.game.ticksCounter < 0
-                    ? ((me = Math.floor(
+                    ? ((ce = Math.floor(
                         -this.game.ticksCounter / 20,
                       ).toString()),
-                      (ce = !1))
-                    : ((me = (0, g.ticks2TimeStr)(
-                        de
+                      (ge = !1))
+                    : ((ce = (0, g.ticks2TimeStr)(
+                        me
                           ? this.game.ticksCounter
                           : this.game.roundTime - this.game.ticksCounter,
                       )),
-                      (ce = !0)),
-                    w.rankInGame.refreshTime(ce, me),
+                      (ge = !0)),
+                    v.rankInGame.refreshTime(ge, ce),
                     (0, g.drawText)(
-                      M,
-                      me,
+                      T,
+                      ce,
                       "rgba(255, 255, 255, 0.7)",
                       5.5 * m,
                       window.innerWidth / 2,
-                      se,
+                      le,
                       0.9 * window.innerWidth,
                       "center",
                     ),
-                    (se += 6 * m));
+                    (le += 6 * m));
                 }
                 if (this.game.type.coopZombieMode) {
                   for (
-                    var ge = 0, ue = this.game.players;
-                    ge < ue.length;
-                    ge++
+                    var ue = 0, pe = this.game.players;
+                    ue < pe.length;
+                    ue++
                   ) {
-                    var pe = ue[ge];
-                    pe && pe.isHumanZombie;
+                    var ye = pe[ue];
+                    ye && ye.isHumanZombie;
                   }
                   (0, g.drawText)(
-                    M,
+                    T,
                     "Alive: 1 / " + this.game.players.length,
                     "white",
                     4.5 * m,
@@ -36087,7 +39000,7 @@
                 !this.game.playingPlayer.dieAt &&
                 this.game.showEnemiesOnMinimapUntil >= this.game.ticksCounter
                   ? this.scanMsg(
-                      b.lang.get("game.skills.scan.countdown", {
+                      S.lang.get("game.skills.scan.countdown", {
                         seconds: Math.floor(
                           (this.game.showEnemiesOnMinimapUntil -
                             this.game.ticksCounter) /
@@ -36095,15 +39008,15 @@
                         ),
                       }),
                       "rgba(0, 255, 6, 0.7)",
-                      se + 2 * m,
+                      le + 2 * m,
                     )
                   : this.game.type.flag
                     ? this.scanMsg(
-                        b.lang.get(this.game.getFlagText()),
+                        S.lang.get(this.game.getFlagText()),
                         "rgba(255, 246, 173, " +
                           (0.55 + 0.15 * Math.sin(0.4 * e)) +
                           ")",
-                        se + 2 * m,
+                        le + 2 * m,
                       )
                     : this.game.type.coopZombieMode &&
                       this.scanMsg(
@@ -36111,11 +39024,11 @@
                         "rgba(255, 246, 173, " +
                           (0.55 + 0.15 * Math.sin(0.4 * e)) +
                           ")",
-                        se + 2 * m,
+                        le + 2 * m,
                       ),
                   this.game.ticksCounter < 0 &&
                     (0, g.drawText)(
-                      M,
+                      T,
                       this.game.victoryMsg,
                       "rgba(255, 255, 255, 0.7)",
                       7 * m,
@@ -36125,16 +39038,16 @@
                       "center",
                     ),
                   this.game.ticksCounter < 0
-                    ? w.rankInGame.setVictoryMessage(this.game.victoryMsg)
-                    : w.rankInGame.setVictoryMessage(""),
+                    ? v.rankInGame.setVictoryMessage(this.game.victoryMsg)
+                    : v.rankInGame.setVictoryMessage(""),
                   (m *= 0.7));
-                var ye = 0,
-                  fe = 0;
+                var fe = 0,
+                  xe = 0;
                 ((this.hoverChoice = null),
                   (this.upgNotificationHovered = !1),
                   (this.skipButtonHover = !1),
                   (this.unskipButtonHover = !1));
-                var xe =
+                var ve =
                   this.showOldUpgChoicesUntil >= a
                     ? this.oldUpgChoices
                     : this.currentUpgChoices;
@@ -36143,31 +39056,31 @@
                   this.game.type.souls &&
                   this.game.ticksCounter > 0
                 ) {
-                  ((ie = p.imgCoords.newStatsFrame),
-                    (P = p.imgCoords.soulsBar));
+                  ((ae = p.imgCoords.newStatsFrame),
+                    (N = p.imgCoords.soulsBar));
                   var we = p.imgCoords.hpBar1,
-                    ve = p.imgCoords.energyBar;
+                    _e = p.imgCoords.energyBar;
                   if (
-                    ((ye = window.innerHeight - (ie.h + 1) * m),
-                    (fe = 1 * m),
-                    M.drawImage(
+                    ((fe = window.innerHeight - (ae.h + 1) * m),
+                    (xe = 1 * m),
+                    T.drawImage(
                       n.imgs.miscSheet,
-                      ie.x,
-                      ie.y,
-                      ie.w,
-                      ie.h,
+                      ae.x,
+                      ae.y,
+                      ae.w,
+                      ae.h,
+                      xe,
                       fe,
-                      ye,
-                      ie.w * m,
-                      ie.h * m,
+                      ae.w * m,
+                      ae.h * m,
                     ),
                     (0, g.drawText)(
-                      M,
+                      T,
                       this.soulLvl.toString(),
                       "#e1f063",
                       8 * m,
-                      fe + 16 * m,
-                      ye + 14 * m,
+                      xe + 16 * m,
+                      fe + 14 * m,
                       24 * m,
                       "right",
                       1,
@@ -36176,12 +39089,12 @@
                       10 * m,
                     ),
                     (0, g.drawText)(
-                      M,
+                      T,
                       this.game.playingPlayer.name,
                       "#b9cc8d",
                       8 * m,
-                      fe + 20 * m,
-                      ye + 14 * m,
+                      xe + 20 * m,
+                      fe + 14 * m,
                       100 * m,
                       "left",
                       1,
@@ -36190,12 +39103,12 @@
                       42 * m,
                     ),
                     (0, g.drawText)(
-                      M,
+                      T,
                       this.game.playingPlayer.souls.toString(),
                       "#b4b7b8",
                       7 * m,
-                      fe + 18 * m,
-                      ye + 29 * m,
+                      xe + 18 * m,
+                      fe + 29 * m,
                       100 * m,
                       "left",
                       1,
@@ -36204,12 +39117,12 @@
                       16 * m,
                     ),
                     (0, g.drawText)(
-                      M,
+                      T,
                       this.abilityPoints.toString(),
                       "#5cc3ef",
                       7 * m,
-                      fe + 46 * m,
-                      ye + 29 * m,
+                      xe + 46 * m,
+                      fe + 29 * m,
                       100 * m,
                       "left",
                       1,
@@ -36217,35 +39130,35 @@
                       void 0,
                       16 * m,
                     ),
-                    M.drawImage(
+                    T.drawImage(
                       n.imgs.miscSheet,
-                      P.x,
-                      P.y,
-                      P.w,
-                      P.h,
-                      fe + 69 * m,
-                      ye + 5 * m,
+                      N.x,
+                      N.y,
+                      N.w,
+                      N.h,
+                      xe + 69 * m,
+                      fe + 5 * m,
                       73 * m * (this.soulsGot / this.soulsNeeded),
                       10 * m,
                     ),
                     (0, g.drawText)(
-                      M,
+                      T,
                       this.soulsGot + " / " + this.soulsNeeded,
                       "#d0e661",
                       8 * m,
-                      fe + 106 * m,
-                      ye + 14 * m,
+                      xe + 106 * m,
+                      fe + 14 * m,
                       84 * m,
                       "center",
                     ),
-                    M.drawImage(
+                    T.drawImage(
                       n.imgs.miscSheet,
                       we.x,
                       we.y,
                       we.w,
                       we.h,
-                      fe + 69 * m,
-                      ye + 20 * m,
+                      xe + 69 * m,
+                      fe + 20 * m,
                       73 *
                         m *
                         (this.game.playingPlayer.hp /
@@ -36253,14 +39166,14 @@
                       5 * m,
                     ),
                     (0, g.drawText)(
-                      M,
+                      T,
                       Math.ceil(this.game.playingPlayer.hp) +
                         " / " +
                         Math.ceil(this.game.playingPlayer.maxHP),
                       "white",
                       6 * m,
-                      fe + 106 * m,
-                      ye + 25 * m,
+                      xe + 106 * m,
+                      fe + 25 * m,
                       84 * m,
                       "center",
                       1,
@@ -36269,62 +39182,62 @@
                       void 0,
                       "black",
                     ),
-                    M.drawImage(
+                    T.drawImage(
                       n.imgs.miscSheet,
-                      ve.x,
-                      ve.y,
-                      ve.w,
-                      ve.h,
-                      fe + 69 * m,
-                      ye + 28 * m,
+                      _e.x,
+                      _e.y,
+                      _e.w,
+                      _e.h,
+                      xe + 69 * m,
+                      fe + 28 * m,
                       73 * m * (this.game.playingPlayerEnergy / 100),
                       2 * m,
                     ),
-                    (ie = p.imgCoords.newUpgFrame),
-                    (P = p.imgCoords.newUpgFrameWhite),
+                    (ae = p.imgCoords.newUpgFrame),
+                    (N = p.imgCoords.newUpgFrameWhite),
                     (we = p.imgCoords.newUpgFrameYellow),
-                    (ye -= (ie.h + 1) * m),
+                    (fe -= (ae.h + 1) * m),
                     this.game.playingPlayer.dieAt)
                   )
                     return;
                   if (this.upgNotificationStart > 0) {
                     var Se = ((this.game.ticksCounter / 3) % 3) + 1;
-                    ie = p.imgCoords["newUps" + Math.floor(Se)];
+                    ae = p.imgCoords["newUps" + Math.floor(Se)];
                     var be = a - this.upgNotificationStart,
-                      _e = Math.min(ie.h, (be / 400) * ie.h);
-                    ((M.globalAlpha = 1 - (Se % 1)),
-                      M.drawImage(
+                      Ce = Math.min(ae.h, (be / 400) * ae.h);
+                    ((T.globalAlpha = 1 - (Se % 1)),
+                      T.drawImage(
                         n.imgs.miscSheet,
-                        ie.x,
-                        ie.y,
-                        ie.w,
-                        _e,
+                        ae.x,
+                        ae.y,
+                        ae.w,
+                        Ce,
+                        xe,
                         fe,
-                        ye,
-                        ie.w * m,
-                        _e * m,
+                        ae.w * m,
+                        Ce * m,
                       ),
-                      (ie = p.imgCoords["newUps" + ((Math.floor(Se) % 3) + 1)]),
-                      (M.globalAlpha = Se % 1),
-                      M.drawImage(
+                      (ae = p.imgCoords["newUps" + ((Math.floor(Se) % 3) + 1)]),
+                      (T.globalAlpha = Se % 1),
+                      T.drawImage(
                         n.imgs.miscSheet,
-                        ie.x,
-                        ie.y,
-                        ie.w,
-                        _e,
+                        ae.x,
+                        ae.y,
+                        ae.w,
+                        Ce,
+                        xe,
                         fe,
-                        ye,
-                        ie.w * m,
-                        _e * m,
+                        ae.w * m,
+                        Ce * m,
                       ),
-                      (M.globalAlpha = 1),
+                      (T.globalAlpha = 1),
                       (0, g.drawText)(
-                        M,
-                        b.lang.get("game.msg.choose_upgrade"),
+                        T,
+                        S.lang.get("game.msg.choose_upgrade"),
                         "#4BA6FA",
                         8 * m,
-                        fe + 5 * m,
-                        ye + 10 * m,
+                        xe + 5 * m,
+                        fe + 10 * m,
                         200 * m,
                         "left",
                         1,
@@ -36333,16 +39246,16 @@
                         100 * m,
                       ),
                       (0, g.drawText)(
-                        M,
-                        b.lang.get("game.msg.upgrade_shortcut", {
+                        T,
+                        S.lang.get("game.msg.upgrade_shortcut", {
                           key: y.keyNames[
                             y.commandKeys[y.COMMAND.PICK_UPGRADE]
                           ],
                         }),
                         "#4BA6FA",
                         6 * m,
-                        fe + 6 * m,
-                        ye + 21 * m,
+                        xe + 6 * m,
+                        fe + 21 * m,
                         200 * m,
                         "left",
                         1,
@@ -36350,89 +39263,89 @@
                         void 0,
                         100 * m,
                       ),
-                      y.Input.x <= ie.w * m &&
-                        y.Input.y >= ye &&
+                      y.Input.x <= ae.w * m &&
+                        y.Input.y >= fe &&
                         ((this.upgNotificationHovered = !0),
                         (Se = ((this.game.ticksCounter / 5) % 4) + 1),
-                        (ie = p.imgCoords["newUpsFrame" + Math.floor(Se)]),
-                        (M.globalAlpha = 1 - (Se % 1)),
-                        M.drawImage(
+                        (ae = p.imgCoords["newUpsFrame" + Math.floor(Se)]),
+                        (T.globalAlpha = 1 - (Se % 1)),
+                        T.drawImage(
                           n.imgs.miscSheet,
-                          ie.x,
-                          ie.y,
-                          ie.w,
-                          ie.h,
-                          fe - 1 * m,
-                          ye - 2 * m,
-                          ie.w * m,
-                          ie.h * m,
+                          ae.x,
+                          ae.y,
+                          ae.w,
+                          ae.h,
+                          xe - 1 * m,
+                          fe - 2 * m,
+                          ae.w * m,
+                          ae.h * m,
                         ),
-                        (ie =
+                        (ae =
                           p.imgCoords[
                             "newUpsFrame" + ((Math.floor(Se) % 4) + 1)
                           ]),
-                        (M.globalAlpha = Se % 1),
-                        M.drawImage(
+                        (T.globalAlpha = Se % 1),
+                        T.drawImage(
                           n.imgs.miscSheet,
-                          ie.x,
-                          ie.y,
-                          ie.w,
-                          ie.h,
-                          fe - 1 * m,
-                          ye - 2 * m,
-                          ie.w * m,
-                          ie.h * m,
+                          ae.x,
+                          ae.y,
+                          ae.w,
+                          ae.h,
+                          xe - 1 * m,
+                          fe - 2 * m,
+                          ae.w * m,
+                          ae.h * m,
                         ),
-                        (M.globalAlpha = 1)));
-                  } else if (xe.length > 0) {
+                        (T.globalAlpha = 1)));
+                  } else if (ve.length > 0) {
                     (this.currentUpgChoicesStart + 350 > a &&
-                      (fe -=
-                        (m * ie.w * (this.currentUpgChoicesStart + 350 - a)) /
+                      (xe -=
+                        (m * ae.w * (this.currentUpgChoicesStart + 350 - a)) /
                         350),
                       this.currentUpgChoicesEnd < a &&
-                        (fe -=
-                          (m * ie.w * (a - this.currentUpgChoicesEnd)) / 350));
-                    for (l = 0; xe && l < xe.length; l++) {
-                      var Ce = xe[l],
-                        Ie = Ce.img,
-                        Me = (16 * m) / Math.max(Ie.w, Ie.h);
-                      (M.drawImage(
+                        (xe -=
+                          (m * ae.w * (a - this.currentUpgChoicesEnd)) / 350));
+                    for (l = 0; ve && l < ve.length; l++) {
+                      var Ie = ve[l],
+                        Me = Ie.img,
+                        Te = (16 * m) / Math.max(Me.w, Me.h);
+                      (T.drawImage(
                         n.imgs.miscSheet,
-                        ie.x,
-                        ie.y,
-                        ie.w,
-                        ie.h,
+                        ae.x,
+                        ae.y,
+                        ae.w,
+                        ae.h,
+                        xe,
                         fe,
-                        ye,
-                        ie.w * m,
-                        ie.h * m,
+                        ae.w * m,
+                        ae.h * m,
                       ),
-                        M.drawImage(
+                        T.drawImage(
                           n.imgs.miscSheet,
-                          Ie.x,
-                          Ie.y,
-                          Ie.w,
-                          Ie.h,
-                          fe + (ie.h * m) / 2 - (Ie.w * Me) / 2 - 1 * m,
-                          ye + (ie.h * m) / 2 - (Ie.h * Me) / 2,
-                          Ie.w * Me,
-                          Ie.h * Me,
+                          Me.x,
+                          Me.y,
+                          Me.w,
+                          Me.h,
+                          xe + (ae.h * m) / 2 - (Me.w * Te) / 2 - 1 * m,
+                          fe + (ae.h * m) / 2 - (Me.h * Te) / 2,
+                          Me.w * Te,
+                          Me.h * Te,
                         ),
                         (0, g.drawText)(
-                          M,
-                          Ce.cost.toString(),
+                          T,
+                          Ie.cost.toString(),
                           "#5cc3ef",
                           7.5 * m,
-                          fe + 108 * m,
-                          ye + 18 * m,
+                          xe + 108 * m,
+                          fe + 18 * m,
                         ),
                         (0, g.drawText)(
-                          M,
-                          Ce.text,
+                          T,
+                          Ie.text,
                           "#FFFDC0",
                           6.5 * m,
-                          fe + 24 * m,
-                          ye + 22 * m,
+                          xe + 24 * m,
+                          fe + 22 * m,
                           150 * m,
                           "left",
                           1,
@@ -36440,75 +39353,75 @@
                           void 0,
                           70 * m,
                         ));
-                      for (var Te = 0; Te < Ce.maxLvl; Te++)
-                        ((M.fillStyle =
-                          Te < Ce.lvl ? "#65E054" : "rgba(0, 0, 0, 0.8)"),
-                          M.fillRect(
-                            fe + 24 * m + 11 * Te * m,
-                            ye + 4 * m,
+                      for (var Ee = 0; Ee < Ie.maxLvl; Ee++)
+                        ((T.fillStyle =
+                          Ee < Ie.lvl ? "#65E054" : "rgba(0, 0, 0, 0.8)"),
+                          T.fillRect(
+                            xe + 24 * m + 11 * Ee * m,
+                            fe + 4 * m,
                             10 * m,
                             2 * m,
                           ));
                       (this.lastChoiceIndex === l &&
                       this.selectedChoiceUntil > a
                         ? this.game.ticksCounter % 2 == 1 &&
-                          ((M.globalAlpha = 0.75),
-                          M.drawImage(
+                          ((T.globalAlpha = 0.75),
+                          T.drawImage(
                             n.imgs.miscSheet,
                             we.x,
                             we.y,
                             we.w,
                             we.h,
+                            xe,
                             fe,
-                            ye,
                             we.w * m,
                             we.h * m,
                           ),
-                          (M.globalAlpha = 1))
-                        : y.Input.x <= fe + ie.w * m &&
-                          y.Input.y >= ye &&
-                          y.Input.y <= ye + ie.h * m &&
-                          ((this.hoverChoice = Ce),
-                          (M.globalAlpha = 0.4),
-                          M.drawImage(
+                          (T.globalAlpha = 1))
+                        : y.Input.x <= xe + ae.w * m &&
+                          y.Input.y >= fe &&
+                          y.Input.y <= fe + ae.h * m &&
+                          ((this.hoverChoice = Ie),
+                          (T.globalAlpha = 0.4),
+                          T.drawImage(
                             n.imgs.miscSheetWhite,
-                            ie.x,
-                            ie.y,
-                            ie.w,
-                            ie.h,
+                            ae.x,
+                            ae.y,
+                            ae.w,
+                            ae.h,
+                            xe,
                             fe,
-                            ye,
-                            ie.w * m,
-                            ie.h * m,
+                            ae.w * m,
+                            ae.h * m,
                           ),
-                          (M.globalAlpha = 1)),
-                        (ye -= (ie.h + 1) * m));
+                          (T.globalAlpha = 1)),
+                        (fe -= (ae.h + 1) * m));
                     }
-                    ((P = p.imgCoords.upgSkip),
-                      (fe += 5 * m),
-                      (ye += (ie.h + 1) * m - P.h * m),
-                      M.drawImage(
+                    ((N = p.imgCoords.upgSkip),
+                      (xe += 5 * m),
+                      (fe += (ae.h + 1) * m - N.h * m),
+                      T.drawImage(
                         n.imgs.miscSheet,
-                        P.x,
-                        P.y,
-                        P.w,
-                        P.h,
+                        N.x,
+                        N.y,
+                        N.w,
+                        N.h,
+                        xe,
                         fe,
-                        ye,
-                        P.w * m,
-                        P.h * m,
+                        N.w * m,
+                        N.h * m,
                       ),
                       (0, g.drawText)(
-                        M,
-                        b.lang.get("game.msg.hideskip_shortcut", {
+                        T,
+                        S.lang.get("game.msg.hideskip_shortcut", {
                           key: y.keyNames[
                             y.commandKeys[y.COMMAND.PICK_UPGRADE]
                           ],
                         }),
                         "#304420",
                         6.5 * m,
-                        fe + 17 * m,
-                        ye + 12 * m,
+                        xe + 17 * m,
+                        fe + 12 * m,
                         100 * m,
                         "left",
                         1,
@@ -36517,54 +39430,54 @@
                         62 * m,
                         "#688551",
                       ),
-                      ((y.Input.x <= fe + P.w * m &&
-                        y.Input.y >= ye &&
-                        y.Input.y <= ye + P.h * m) ||
+                      ((y.Input.x <= xe + N.w * m &&
+                        y.Input.y >= fe &&
+                        y.Input.y <= fe + N.h * m) ||
                         y.Input.keys[y.commandKeys[y.COMMAND.PICK_UPGRADE]]) &&
-                        ((M.globalAlpha = 0.3),
-                        M.drawImage(
+                        ((T.globalAlpha = 0.3),
+                        T.drawImage(
                           n.imgs.miscSheetWhite,
-                          P.x,
-                          P.y,
-                          P.w,
-                          P.h,
+                          N.x,
+                          N.y,
+                          N.w,
+                          N.h,
+                          xe,
                           fe,
-                          ye,
-                          P.w * m,
-                          P.h * m,
+                          N.w * m,
+                          N.h * m,
                         ),
-                        (M.globalAlpha = 1),
+                        (T.globalAlpha = 1),
                         (this.skipButtonHover = !0)),
                       this.currentUpgChoicesEnd + 200 < a &&
                         this.upgradeChoicesAvailable &&
-                        ((P = p.imgCoords.upgUnskip),
-                        (fe = 5 * m),
-                        (ye =
+                        ((N = p.imgCoords.upgUnskip),
+                        (xe = 5 * m),
+                        (fe =
                           window.innerHeight -
                           (p.imgCoords.newStatsFrame.h + 1) * m -
-                          P.h * m),
-                        M.drawImage(
+                          N.h * m),
+                        T.drawImage(
                           n.imgs.miscSheet,
-                          P.x,
-                          P.y,
-                          P.w,
-                          P.h,
+                          N.x,
+                          N.y,
+                          N.w,
+                          N.h,
+                          xe,
                           fe,
-                          ye,
-                          P.w * m,
-                          P.h * m,
+                          N.w * m,
+                          N.h * m,
                         ),
                         (0, g.drawText)(
-                          M,
-                          b.lang.get("game.msg.show_upgrades_shortcut", {
+                          T,
+                          S.lang.get("game.msg.show_upgrades_shortcut", {
                             key: y.keyNames[
                               y.commandKeys[y.COMMAND.PICK_UPGRADE]
                             ],
                           }),
                           "#304420",
                           6.5 * m,
-                          fe + 17 * m,
-                          ye + 12 * m,
+                          xe + 17 * m,
+                          fe + 12 * m,
                           200 * m,
                           "left",
                           1,
@@ -36573,54 +39486,67 @@
                           64 * m,
                           "#688551",
                         ),
-                        ((y.Input.x <= fe + P.w * m &&
-                          y.Input.y >= ye &&
-                          y.Input.y <= ye + P.h * m) ||
+                        ((y.Input.x <= xe + N.w * m &&
+                          y.Input.y >= fe &&
+                          y.Input.y <= fe + N.h * m) ||
                           y.Input.keys[
                             y.commandKeys[y.COMMAND.PICK_UPGRADE]
                           ]) &&
-                          ((M.globalAlpha = 0.3),
-                          M.drawImage(
+                          ((T.globalAlpha = 0.3),
+                          T.drawImage(
                             n.imgs.miscSheetWhite,
-                            P.x,
-                            P.y,
-                            P.w,
-                            P.h,
+                            N.x,
+                            N.y,
+                            N.w,
+                            N.h,
+                            xe,
                             fe,
-                            ye,
-                            P.w * m,
-                            P.h * m,
+                            N.w * m,
+                            N.h * m,
                           ),
-                          (M.globalAlpha = 1),
+                          (T.globalAlpha = 1),
                           (this.unskipButtonHover = !0))));
                   }
                 }
                 if (this.game.tickDiff > 0 && this.recordGIF) {
-                  ((_.width = _.width),
-                    C.drawImage(
-                      I,
+                  ((C.width = C.width),
+                    null !== b.glWorld &&
+                      (b.glWorld.flush(),
+                      I.drawImage(
+                        b.glWorld.canvas,
+                        0,
+                        0,
+                        M.width,
+                        M.height,
+                        0,
+                        0,
+                        C.width,
+                        C.height,
+                      )),
+                    I.drawImage(
+                      M,
                       0,
                       0,
-                      I.width,
-                      I.height,
+                      M.width,
+                      M.height,
                       0,
                       0,
-                      _.width,
-                      _.height,
+                      C.width,
+                      C.height,
                     ));
-                  ie = p.imgCoords.main_logo;
-                  (C.drawImage(
+                  ae = p.imgCoords.main_logo;
+                  (I.drawImage(
                     n.imgs.miscSheet,
-                    ie.x,
-                    ie.y,
-                    ie.w,
-                    ie.h,
+                    ae.x,
+                    ae.y,
+                    ae.w,
+                    ae.h,
                     2,
-                    _.height - 2 - ie.h,
-                    ie.w,
-                    ie.h,
+                    C.height - 2 - ae.h,
+                    ae.w,
+                    ae.h,
                   ),
-                    this.gif.addFrame(C, { delay: 50, copy: !0 }));
+                    this.gif.addFrame(I, { delay: 50, copy: !0 }));
                 }
                 if (
                   ((this.cureButtonHovered = !1),
@@ -36630,53 +39556,53 @@
                     (this.game.cureTick = 0),
                   this.game.cureTick)
                 ) {
-                  ie = p.imgCoords.cureButton;
-                  var Ee = 2.08;
-                  M.drawImage(
+                  ae = p.imgCoords.cureButton;
+                  var ke = 2.08;
+                  T.drawImage(
                     n.imgs.miscSheet,
-                    ie.x,
-                    ie.y,
-                    ie.w,
-                    ie.h,
+                    ae.x,
+                    ae.y,
+                    ae.w,
+                    ae.h,
                     208,
                     6.24,
-                    ie.w * Ee,
-                    ie.h * Ee,
+                    ae.w * ke,
+                    ae.h * ke,
                   );
-                  var ke = b.lang.get("game.buttons.cure");
-                  ((ke +=
+                  var Le = S.lang.get("game.buttons.cure");
+                  ((Le +=
                     " ( " +
                     Math.floor(
                       (this.game.cureTick - this.game.ticksCounter) / 20,
                     ) +
                     " )"),
                     (0, g.drawText)(
-                      M,
-                      ke,
+                      T,
+                      Le,
                       "white",
                       8 * m,
-                      Ee * (100 + 0.5 * ie.w),
+                      ke * (100 + 0.5 * ae.w),
                       49.92,
                       200 * m,
                       "center",
                     ),
                     y.Input.x >= 208 &&
-                      y.Input.x <= (ie.w + 100) * Ee &&
-                      y.Input.y <= ie.h * Ee &&
+                      y.Input.x <= (ae.w + 100) * ke &&
+                      y.Input.y <= ae.h * ke &&
                       ((this.cureButtonHovered = !0),
-                      (M.globalAlpha = 0.5),
-                      M.drawImage(
+                      (T.globalAlpha = 0.5),
+                      T.drawImage(
                         n.imgs.miscSheetWhite,
-                        ie.x,
-                        ie.y,
-                        ie.w,
-                        ie.h,
+                        ae.x,
+                        ae.y,
+                        ae.w,
+                        ae.h,
                         208,
                         6.24,
-                        ie.w * Ee,
-                        ie.h * Ee,
+                        ae.w * ke,
+                        ae.h * ke,
                       ),
-                      (M.globalAlpha = 1)));
+                      (T.globalAlpha = 1)));
                 }
                 if (
                   ((this.replayPlusHover = !1),
@@ -36684,20 +39610,20 @@
                   this.game.replayMode && this.replayLength)
                 ) {
                   m = 0.8 * this.game.SCALE_FACTOR_BASE;
-                  ((ie = p.imgCoords.replayBar), (P = p.imgCoords.replayPos));
-                  var Le = this.replayTimer / this.replayLength;
-                  me =
+                  ((ae = p.imgCoords.replayBar), (N = p.imgCoords.replayPos));
+                  var Ae = this.replayTimer / this.replayLength;
+                  ce =
                     " " +
                     (0, g.ticks2TimeStr)(this.replayTimer) +
                     " / " +
                     this.replayLengthStr;
                   (this.game.fastForward && this.fastForwardTo > 0
-                    ? (me +=
+                    ? (ce +=
                         " (" + (0, g.ticks2TimeStr)(this.fastForwardTo) + ")")
                     : ((this.provisionalReplayPos = -1),
                       (this.provisionalReplayPerc = -1),
                       y.Input.x <= 90 * m &&
-                        y.Input.y >= window.innerHeight - (ie.h + 2) * m &&
+                        y.Input.y >= window.innerHeight - (ae.h + 2) * m &&
                         ((this.provisionalReplayPerc = Math.min(
                           Math.max((y.Input.x / m - 5) / 78, 0),
                           1,
@@ -36705,128 +39631,128 @@
                         (this.provisionalReplayPos = Math.floor(
                           this.provisionalReplayPerc * this.replayLength,
                         )),
-                        (me +=
+                        (ce +=
                           " (" +
                           (0, g.ticks2TimeStr)(this.provisionalReplayPos) +
                           ")"))),
                     (0, g.drawText)(
-                      M,
-                      me,
+                      T,
+                      ce,
                       "white",
                       6 * m,
                       4 * m,
-                      window.innerHeight - (ie.h + 6) * m,
+                      window.innerHeight - (ae.h + 6) * m,
                       200 * m,
                       "left",
                       1,
                       "rgba(0, 0, 0, 0.5)",
                       10 * m,
                     ),
-                    M.drawImage(
+                    T.drawImage(
                       n.imgs.miscSheet,
-                      ie.x,
-                      ie.y,
-                      ie.w,
-                      ie.h,
+                      ae.x,
+                      ae.y,
+                      ae.w,
+                      ae.h,
                       2 * m,
-                      window.innerHeight - (ie.h + 2) * m,
-                      ie.w * m,
-                      ie.h * m,
+                      window.innerHeight - (ae.h + 2) * m,
+                      ae.w * m,
+                      ae.h * m,
                     ),
-                    M.drawImage(
+                    T.drawImage(
                       n.imgs.miscSheet,
-                      P.x,
-                      P.y,
-                      P.w,
-                      P.h,
-                      m * (5 + 78 * Le),
-                      window.innerHeight - (P.h + 2) * m,
-                      P.w * m,
-                      P.h * m,
+                      N.x,
+                      N.y,
+                      N.w,
+                      N.h,
+                      m * (5 + 78 * Ae),
+                      window.innerHeight - (N.h + 2) * m,
+                      N.w * m,
+                      N.h * m,
                     ),
                     this.game.fastForward && this.fastForwardTo > 0
-                      ? ((M.globalAlpha = 0.5),
-                        M.drawImage(
+                      ? ((T.globalAlpha = 0.5),
+                        T.drawImage(
                           n.imgs.miscSheet,
-                          P.x,
-                          P.y,
-                          P.w,
-                          P.h,
+                          N.x,
+                          N.y,
+                          N.w,
+                          N.h,
                           m *
                             (5 + (this.fastForwardTo / this.replayLength) * 78),
-                          window.innerHeight - (P.h + 2) * m,
-                          P.w * m,
-                          P.h * m,
+                          window.innerHeight - (N.h + 2) * m,
+                          N.w * m,
+                          N.h * m,
                         ),
-                        (M.globalAlpha = 1))
+                        (T.globalAlpha = 1))
                       : this.provisionalReplayPerc >= 0 &&
-                        ((M.globalAlpha = 0.5),
-                        M.drawImage(
+                        ((T.globalAlpha = 0.5),
+                        T.drawImage(
                           n.imgs.miscSheet,
-                          P.x,
-                          P.y,
-                          P.w,
-                          P.h,
+                          N.x,
+                          N.y,
+                          N.w,
+                          N.h,
                           m * (5 + 78 * this.provisionalReplayPerc),
-                          window.innerHeight - (P.h + 2) * m,
-                          P.w * m,
-                          P.h * m,
+                          window.innerHeight - (N.h + 2) * m,
+                          N.w * m,
+                          N.h * m,
                         ),
-                        (M.globalAlpha = 1)),
-                    (ie = p.imgCoords.replayPlusMinus),
-                    M.drawImage(
+                        (T.globalAlpha = 1)),
+                    (ae = p.imgCoords.replayPlusMinus),
+                    T.drawImage(
                       n.imgs.miscSheet,
-                      ie.x,
-                      ie.y,
-                      ie.w,
-                      ie.h,
+                      ae.x,
+                      ae.y,
+                      ae.w,
+                      ae.h,
                       90 * m,
-                      window.innerHeight - (ie.h + 2) * m,
-                      ie.w * m,
-                      ie.h * m,
+                      window.innerHeight - (ae.h + 2) * m,
+                      ae.w * m,
+                      ae.h * m,
                     ),
                     y.Input.x >= 90 * m &&
-                      y.Input.x <= (90 + ie.w) * m &&
-                      y.Input.y >= window.innerHeight - (ie.h + 2) * m &&
-                      y.Input.y <= window.innerHeight - (ie.h + 2 - 9) * m &&
+                      y.Input.x <= (90 + ae.w) * m &&
+                      y.Input.y >= window.innerHeight - (ae.h + 2) * m &&
+                      y.Input.y <= window.innerHeight - (ae.h + 2 - 9) * m &&
                       ((this.replayPlusHover = !0),
-                      (P = p.imgCoords.replayWhite),
-                      (M.globalAlpha = 0.2),
-                      M.drawImage(
+                      (N = p.imgCoords.replayWhite),
+                      (T.globalAlpha = 0.2),
+                      T.drawImage(
                         n.imgs.miscSheet,
-                        P.x,
-                        P.y,
-                        P.w,
-                        P.h,
+                        N.x,
+                        N.y,
+                        N.w,
+                        N.h,
                         90 * m,
-                        window.innerHeight - (ie.h + 2) * m,
-                        P.w * m,
-                        P.h * m,
+                        window.innerHeight - (ae.h + 2) * m,
+                        N.w * m,
+                        N.h * m,
                       ),
-                      (M.globalAlpha = 1)),
+                      (T.globalAlpha = 1)),
                     y.Input.x >= 90 * m &&
-                      y.Input.x <= (90 + ie.w) * m &&
-                      y.Input.y >= window.innerHeight - (ie.h + 2 - 9) * m &&
+                      y.Input.x <= (90 + ae.w) * m &&
+                      y.Input.y >= window.innerHeight - (ae.h + 2 - 9) * m &&
                       ((this.replayMinusHover = !0),
-                      (P = p.imgCoords.replayWhite),
-                      (M.globalAlpha = 0.2),
-                      M.drawImage(
+                      (N = p.imgCoords.replayWhite),
+                      (T.globalAlpha = 0.2),
+                      T.drawImage(
                         n.imgs.miscSheet,
-                        P.x,
-                        P.y,
-                        P.w,
-                        P.h,
+                        N.x,
+                        N.y,
+                        N.w,
+                        N.h,
                         90 * m,
-                        window.innerHeight - (ie.h + 2 - 9) * m,
-                        P.w * m,
-                        P.h * m,
+                        window.innerHeight - (ae.h + 2 - 9) * m,
+                        N.w * m,
+                        N.h * m,
                       ),
-                      (M.globalAlpha = 1)),
+                      (T.globalAlpha = 1)),
                     (this.gifButtonIsHovered = !1),
                     this.game.fastForward ||
                       (this.gifProcessing
                         ? (0, g.drawText)(
-                            M,
+                            T,
                             " gif is being processed ...",
                             "white",
                             6 * m,
@@ -36838,45 +39764,45 @@
                             "rgba(0, 0, 0, 0.5)",
                             10 * m,
                           )
-                        : ((ie = this.recordGIF
+                        : ((ae = this.recordGIF
                             ? p.imgCoords.stopGif
                             : p.imgCoords.startGif),
-                          M.drawImage(
+                          T.drawImage(
                             n.imgs.miscSheet,
-                            ie.x,
-                            ie.y,
-                            ie.w,
-                            ie.h,
+                            ae.x,
+                            ae.y,
+                            ae.w,
+                            ae.h,
                             2 * m,
-                            window.innerHeight - (34 + ie.h) * m,
-                            ie.w * m,
-                            ie.h * m,
+                            window.innerHeight - (34 + ae.h) * m,
+                            ae.w * m,
+                            ae.h * m,
                           ),
-                          y.Input.x <= (ie.w + 2) * m &&
-                            y.Input.y >= window.innerHeight - (ie.h + 34) * m &&
+                          y.Input.x <= (ae.w + 2) * m &&
+                            y.Input.y >= window.innerHeight - (ae.h + 34) * m &&
                             y.Input.y <= window.innerHeight - 34 * m &&
                             ((this.gifButtonIsHovered = !0),
-                            (ie = p.imgCoords.whiteGif),
-                            (M.globalAlpha = 0.2),
-                            M.drawImage(
+                            (ae = p.imgCoords.whiteGif),
+                            (T.globalAlpha = 0.2),
+                            T.drawImage(
                               n.imgs.miscSheet,
-                              ie.x,
-                              ie.y,
-                              ie.w,
-                              ie.h,
+                              ae.x,
+                              ae.y,
+                              ae.w,
+                              ae.h,
                               2 * m,
-                              window.innerHeight - (34 + ie.h) * m,
-                              ie.w * m,
-                              ie.h * m,
+                              window.innerHeight - (34 + ae.h) * m,
+                              ae.w * m,
+                              ae.h * m,
                             ),
-                            (M.globalAlpha = 1)),
+                            (T.globalAlpha = 1)),
                           this.recordGIF &&
                             (0, g.drawText)(
-                              M,
+                              T,
                               " recording ...",
                               "white",
                               6 * m,
-                              (4 + ie.w) * m,
+                              (4 + ae.w) * m,
                               window.innerHeight - 38 * m,
                               200 * m,
                               "left",
@@ -36887,44 +39813,44 @@
                 }
                 if (this.ladderEndAt > 0) {
                   be = (Date.now() - this.ladderEndAt) / 1e3;
-                  var Ae = Math.min(20.8 * be, 500),
-                    Fe = M.createLinearGradient(
+                  var Fe = Math.min(20.8 * be, 500),
+                    Pe = T.createLinearGradient(
                       0,
                       0.2 * window.innerHeight,
                       0,
                       0.8 * window.innerHeight,
                     );
-                  (Fe.addColorStop(0, "rgba(0, 0, 0, 0)"),
-                    Fe.addColorStop(0.4, "rgba(0, 0, 0, 0.5)"),
-                    Fe.addColorStop(0.6, "rgba(0, 0, 0, 0.5)"),
-                    Fe.addColorStop(1, "rgba(0, 0, 0, 0)"),
-                    (M.fillStyle = Fe),
-                    M.fillRect(
+                  (Pe.addColorStop(0, "rgba(0, 0, 0, 0)"),
+                    Pe.addColorStop(0.4, "rgba(0, 0, 0, 0.5)"),
+                    Pe.addColorStop(0.6, "rgba(0, 0, 0, 0.5)"),
+                    Pe.addColorStop(1, "rgba(0, 0, 0, 0)"),
+                    (T.fillStyle = Pe),
+                    T.fillRect(
                       0,
                       0.5 * window.innerHeight -
-                        15 * this.game.SCALE_FACTOR_BASE * Ae,
+                        15 * this.game.SCALE_FACTOR_BASE * Fe,
                       window.innerWidth,
-                      30 * this.game.SCALE_FACTOR_BASE * Ae,
+                      30 * this.game.SCALE_FACTOR_BASE * Fe,
                     ));
-                  W = "rgba(100, 255, 100, " + Math.min(1, 2 * be) + ")";
+                  z = "rgba(100, 255, 100, " + Math.min(1, 2 * be) + ")";
                   ("You lose!" === this.ladderEndMsg &&
-                    (W = "rgba(255, 100, 100, " + Math.min(1, 2 * be) + ")"),
+                    (z = "rgba(255, 100, 100, " + Math.min(1, 2 * be) + ")"),
                     "Draw!" === this.ladderEndMsg &&
-                      (W = "rgba(255, 255, 100, " + Math.min(1, 2 * be) + ")"));
-                  var Pe =
+                      (z = "rgba(255, 255, 100, " + Math.min(1, 2 * be) + ")"));
+                  var Ne =
                     "rgba(100, 255, 100, " + 0.6 * Math.min(1, 2 * be) + ")";
                   ("You lose!" === this.ladderEndMsg &&
-                    (Pe =
+                    (Ne =
                       "rgba(255, 100, 100, " + 0.6 * Math.min(1, 2 * be) + ")"),
                     "Draw!" === this.ladderEndMsg &&
-                      (Pe =
+                      (Ne =
                         "rgba(255, 255, 100, " +
                         0.6 * Math.min(1, 2 * be) +
                         ")"),
                     (0, g.drawText)(
-                      M,
+                      T,
                       this.ladderEndMsg,
-                      W,
+                      z,
                       11 * this.game.SCALE_FACTOR_BASE,
                       0.5 * window.innerWidth,
                       0.5 * window.innerHeight -
@@ -36933,7 +39859,7 @@
                       "center",
                     ),
                     (0, g.drawText)(
-                      M,
+                      T,
                       this.ladderMsgArr[0],
                       "rgba(255, 255, 255, " + Math.min(1, 2 * be) + ")",
                       7 * this.game.SCALE_FACTOR_BASE,
@@ -36945,7 +39871,7 @@
                       "right",
                     ),
                     (0, g.drawText)(
-                      M,
+                      T,
                       this.ladderMsgArr[2],
                       "rgba(255, 255, 100, " + Math.min(1, 2 * be) + ")",
                       8 * this.game.SCALE_FACTOR_BASE,
@@ -36957,7 +39883,7 @@
                       "right",
                     ),
                     (0, g.drawText)(
-                      M,
+                      T,
                       ":",
                       "rgba(255, 255, 255, " + Math.min(1, 2 * be) + ")",
                       7 * this.game.SCALE_FACTOR_BASE,
@@ -36968,7 +39894,7 @@
                       "center",
                     ),
                     (0, g.drawText)(
-                      M,
+                      T,
                       this.ladderMsgArr[1],
                       "rgba(255, 255, 255, " + Math.min(1, 2 * be) + ")",
                       7 * this.game.SCALE_FACTOR_BASE,
@@ -36979,7 +39905,7 @@
                       window.innerWidth,
                     ),
                     (0, g.drawText)(
-                      M,
+                      T,
                       this.ladderMsgArr[3],
                       "rgba(255, 255, 100, " + Math.min(1, 2 * be) + ")",
                       8 * this.game.SCALE_FACTOR_BASE,
@@ -36991,9 +39917,9 @@
                     ),
                     this.ladderMsgArr[4] &&
                       (0, g.drawText)(
-                        M,
+                        T,
                         this.ladderMsgArr[4],
-                        Pe,
+                        Ne,
                         3.5 * this.game.SCALE_FACTOR_BASE,
                         0.5 * window.innerWidth,
                         0.5 * window.innerHeight +
@@ -37001,86 +39927,86 @@
                         window.innerWidth,
                         "center",
                       ));
-                  var Ne = this.game.SCALE_FACTOR_BASE,
+                  var De = this.game.SCALE_FACTOR_BASE,
                     Be = 0.4 * this.game.SCALE_FACTOR_BASE;
-                  M.fillStyle = "white";
-                  ie =
+                  T.fillStyle = "white";
+                  ae =
                     "You lose!" === this.ladderEndMsg
                       ? p.imgCoords.light_red
                       : p.imgCoords.light_green;
-                  for (var De = 0.5 * window.innerWidth; De > 0; De -= 7 * Ne) {
-                    M.globalAlpha = Math.max(
+                  for (var Oe = 0.5 * window.innerWidth; Oe > 0; Oe -= 7 * De) {
+                    T.globalAlpha = Math.max(
                       1 -
                         5 *
                           Math.abs(
-                            1 - (be - 0.4) - De / (0.5 * window.innerWidth),
+                            1 - (be - 0.4) - Oe / (0.5 * window.innerWidth),
                           ),
                       0,
                     );
-                    var Oe =
+                    var Re =
                       Math.pow(
                         Math.max(
                           1 -
                             5 *
                               Math.abs(
-                                1 - (be - 0.4) - De / (0.5 * window.innerWidth),
+                                1 - (be - 0.4) - Oe / (0.5 * window.innerWidth),
                               ),
                           0,
                         ),
                         2,
                       ) *
-                      Ne *
+                      De *
                       2;
-                    (M.drawImage(
+                    (T.drawImage(
                       n.imgs.miscSheet,
-                      ie.x,
-                      ie.y,
-                      ie.w,
-                      ie.h,
-                      De - 0.5 * ie.w * Be,
-                      0.5 * window.innerHeight - 0.5 * ie.w * Be,
-                      ie.w * Be,
-                      ie.h * Be,
+                      ae.x,
+                      ae.y,
+                      ae.w,
+                      ae.h,
+                      Oe - 0.5 * ae.w * Be,
+                      0.5 * window.innerHeight - 0.5 * ae.w * Be,
+                      ae.w * Be,
+                      ae.h * Be,
                     ),
-                      M.drawImage(
+                      T.drawImage(
                         n.imgs.miscSheet,
-                        ie.x,
-                        ie.y,
-                        ie.w,
-                        ie.h,
-                        window.innerWidth - De - 0.5 * ie.w * Be,
-                        0.5 * window.innerHeight - 0.5 * ie.w * Be,
-                        ie.w * Be,
-                        ie.h * Be,
+                        ae.x,
+                        ae.y,
+                        ae.w,
+                        ae.h,
+                        window.innerWidth - Oe - 0.5 * ae.w * Be,
+                        0.5 * window.innerHeight - 0.5 * ae.w * Be,
+                        ae.w * Be,
+                        ae.h * Be,
                       ),
-                      M.fillRect(
-                        De - Ne,
-                        0.5 * window.innerHeight - Oe,
-                        2 * Ne,
-                        2 * Oe,
+                      T.fillRect(
+                        Oe - De,
+                        0.5 * window.innerHeight - Re,
+                        2 * De,
+                        2 * Re,
                       ),
-                      M.fillRect(
-                        window.innerWidth - De - Ne,
-                        0.5 * window.innerHeight - Oe,
-                        2 * Ne,
-                        2 * Oe,
+                      T.fillRect(
+                        window.innerWidth - Oe - De,
+                        0.5 * window.innerHeight - Re,
+                        2 * De,
+                        2 * Re,
                       ));
                   }
-                  M.globalAlpha = 1;
+                  T.globalAlpha = 1;
                 }
                 if (
                   this.game.type.lives &&
                   this.game.ticksCounter < 139 &&
                   this.ladderEndAt <= 0
                 ) {
-                  var Re = 0;
+                  var He = 0;
                   if (
-                    (me = ["5", "4", "3", "2", "1", "Go!"][
+                    (ce = ["5", "4", "3", "2", "1", "Go!"][
                       Math.floor(this.game.ticksCounter / 20)
                     ])
                   ) {
-                    ((M.fillStyle = "rgba(0, 0, 0, 0.5)"),
-                      M.fillRect(
+                    ((T.fillStyle = "rgba(0, 0, 0, 0.5)"),
+                      T.fillRect(
                         0,
                         0.5 * window.innerHeight -
                           20 * this.game.SCALE_FACTOR_BASE,
@@ -37088,15 +40014,15 @@
                         40 * this.game.SCALE_FACTOR_BASE +
                           this.game.SCALE_FACTOR_BASE,
                       ),
-                      (Re = 1));
-                    W =
+                      (He = 1));
+                    z =
                       "rgba(100, 255, 100, " +
                       (1 - 0.3 * (be = (this.game.ticksCounter / 20) % 1)) +
                       ")";
                     (0, g.drawText)(
-                      M,
-                      me,
-                      W,
+                      T,
+                      ce,
+                      z,
                       this.game.SCALE_FACTOR_BASE * (11 + 4 * be),
                       0.5 * window.innerWidth,
                       0.5 * window.innerHeight -
@@ -37106,10 +40032,10 @@
                     );
                   } else {
                     be = 1 - (this.game.ticksCounter % 20) / 20;
-                    ((Re = Math.max(0.5 * be, 0)),
-                      (M.fillStyle =
+                    ((He = Math.max(0.5 * be, 0)),
+                      (T.fillStyle =
                         "rgba(0, 0, 0, " + Math.max(0.5 * be, 0) + ")"),
-                      M.fillRect(
+                      T.fillRect(
                         0,
                         0.5 * window.innerHeight -
                           20 * this.game.SCALE_FACTOR_BASE,
@@ -37120,9 +40046,9 @@
                   }
                   this.game.players.length >= 2 &&
                     ((0, g.drawText)(
-                      M,
+                      T,
                       this.game.players[0].name,
-                      "rgba(255, 255, 255, " + Re + ")",
+                      "rgba(255, 255, 255, " + He + ")",
                       7 * this.game.SCALE_FACTOR_BASE,
                       0.5 * window.innerWidth - 8 * this.game.SCALE_FACTOR_BASE,
                       0.5 * window.innerHeight +
@@ -37131,9 +40057,9 @@
                       "right",
                     ),
                     (0, g.drawText)(
-                      M,
+                      T,
                       "vs",
-                      "rgba(255, 255, 100, " + Re + ")",
+                      "rgba(255, 255, 100, " + He + ")",
                       7 * this.game.SCALE_FACTOR_BASE,
                       0.5 * window.innerWidth,
                       0.5 * window.innerHeight +
@@ -37142,9 +40068,9 @@
                       "center",
                     ),
                     (0, g.drawText)(
-                      M,
+                      T,
                       this.game.players[1].name,
-                      "rgba(255, 255, 255, " + Re + ")",
+                      "rgba(255, 255, 255, " + He + ")",
                       7 * this.game.SCALE_FACTOR_BASE,
                       0.5 * window.innerWidth + 8 * this.game.SCALE_FACTOR_BASE,
                       0.5 * window.innerHeight +
@@ -37152,9 +40078,9 @@
                       window.innerWidth,
                     ),
                     (0, g.drawText)(
-                      M,
+                      T,
                       "First player who dies 5 times, loses.",
-                      "rgba(180, 180, 180, " + Re + ")",
+                      "rgba(180, 180, 180, " + He + ")",
                       3 * this.game.SCALE_FACTOR_BASE,
                       0.5 * window.innerWidth,
                       0.5 * window.innerHeight +
@@ -37166,14 +40092,14 @@
               }),
               (e.prototype.startGIF = function () {
                 var e = 700 / window.innerWidth;
-                ((_.width = window.innerWidth * e),
-                  (_.height = window.innerHeight * e),
-                  (C.imageSmoothingEnabled = !1),
+                ((C.width = window.innerWidth * e),
+                  (C.height = window.innerHeight * e),
+                  (I.imageSmoothingEnabled = !1),
                   (this.gif = new c.default({
                     workers: 3,
                     quality: 10,
-                    width: _.width,
-                    height: _.height,
+                    width: C.width,
+                    height: C.height,
                   })),
                   (this.recordGIF = !0));
               }),
@@ -37201,9 +40127,9 @@
                 this.provisionalReplayPos !== this.replayTimer &&
                   (this.provisionalReplayPos < this.replayTimer &&
                     (0, g.startReplay)(),
-                  (v.root.game.interface_.fastForwardTo =
+                  (w.root.game.interface_.fastForwardTo =
                     this.provisionalReplayPos),
-                  (v.root.game.fastForward = !0),
+                  (w.root.game.fastForward = !0),
                   (g.replaySettings.oldReplayOptionsIndex =
                     g.replaySettings.replayOptionsIndex),
                   (g.replaySettings.replayOptionsIndex =
@@ -37213,7 +40139,7 @@
               }),
               (e.prototype.scanMsg = function (e, t, i) {
                 (0, g.drawText)(
-                  M,
+                  T,
                   e,
                   t,
                   0.3 * this.game.FIELD_SIZE_BASE,
@@ -37226,7 +40152,7 @@
               e
             );
           })();
-        t.Interface_ = F;
+        t.Interface_ = P;
       },
       8287: (e, t, i) => {
         "use strict";
@@ -38741,11 +41667,11 @@
           y = i(6409),
           f = i(9622),
           x = i(7028),
-          w = i(1799),
-          v = i(5572),
-          S = i(9085),
-          b = i(8231),
-          _ = i(6894),
+          v = i(1799),
+          w = i(5572),
+          _ = i(9085),
+          S = i(8231),
+          b = i(6894),
           C = i(4483),
           I = i(3562),
           M = i(7982),
@@ -38757,8 +41683,8 @@
           F = i(1893),
           P = i(6968),
           N = i(8117),
-          B = i(4180),
-          D = i(9038),
+          D = i(4180),
+          B = i(9038),
           O = i(6214),
           R = i(5306),
           H = document.getElementById("lpd"),
@@ -38769,8 +41695,8 @@
           Y = document.getElementById("optionsWindow"),
           q = document.getElementById("unlockDiv"),
           j = document.getElementById("menuButtonContainer"),
-          Z = document.getElementById("friendsContainer"),
-          X = { term: "" },
+          X = document.getElementById("friendsContainer"),
+          Z = { term: "" },
           V = [
             { list: "0", label: "ranking.tabs.players_xp" },
             { list: "1", label: "ranking.tabs.players_elo" },
@@ -38857,7 +41783,7 @@
             cssId: "btnClanList",
             iconClass: "iconButtonClanList",
             onClick: function () {
-              return _.clanMain.show();
+              return b.clanMain.show();
             },
             methodShouldShow: function () {
               return (
@@ -38921,7 +41847,7 @@
               );
             },
             label: "top.buttons.friends.tooltip",
-            parent: Z,
+            parent: X,
           },
         };
         t.UI = {
@@ -38941,7 +41867,7 @@
             for (var i in K) {
               var a = K[i];
               ("iconButton" === a.widget
-                ? ((a.instance = (0, B.iconButton)(
+                ? ((a.instance = (0, D.iconButton)(
                     null !== (e = a.parent) && void 0 !== e ? e : j,
                     {
                       cssId: a.cssId,
@@ -38953,7 +41879,7 @@
                   a.additionalClass &&
                     a.instance.classList.add(a.additionalClass))
                 : "labelButton" === a.widget &&
-                  (a.instance = (0, D.labelButton)(
+                  (a.instance = (0, B.labelButton)(
                     null !== (t = a.parent) && void 0 !== t ? t : j,
                     {
                       cssId: a.cssId,
@@ -38970,7 +41896,7 @@
             document.body.appendChild(j);
           },
           loadLatestReplays: function () {
-            (S.Sound.playSound("click"), x.Network.send("getVODs"));
+            (_.Sound.playSound("click"), x.Network.send("getVODs"));
             var e = document.getElementById("slayTV");
             ((e.className = ""),
               (e.onclick = null),
@@ -39010,7 +41936,7 @@
             }
           },
           requestMyClanInfo: function (e) {
-            _.clanMain.show(e);
+            b.clanMain.show(e);
           },
           requestMyClanInfo0: function (e) {
             null !== e.target &&
@@ -39018,7 +41944,7 @@
           },
           togglePlayerList: function (e, t) {
             (void 0 === t && (t = "0"),
-              (X.term = ""),
+              (Z.term = ""),
               (Y.style.display = "inline"),
               x.Network.send("playerList$" + (e || "0") + "$" + t));
           },
@@ -39026,8 +41952,8 @@
             var i;
             if (null !== e.target) {
               var a = e.target.getAttribute("data-list") || "0";
-              X.term.length > 0
-                ? t.UI.searchPlayerList(X.term, a)
+              Z.term.length > 0
+                ? t.UI.searchPlayerList(Z.term, a)
                 : t.UI.togglePlayerList(
                     null !==
                       (i = parseInt(e.target.getAttribute("data-page"))) &&
@@ -39043,7 +41969,7 @@
             var a = e.trim();
             a.length <= 0
               ? t.UI.togglePlayerList(0, i)
-              : ((X.term = a),
+              : ((Z.term = a),
                 (Y.style.display = "inline"),
                 x.Network.send("playerSearch$" + i + "$" + a));
           },
@@ -39213,8 +42139,8 @@
             });
             return (
               (a.maxLength = 20),
-              (a.value = X.term),
-              (0, B.iconButton)(i, {
+              (a.value = Z.term),
+              (0, D.iconButton)(i, {
                 customClassName: "rankingSearchBtn",
                 iconClassName: "nameFilterSearchBtnIcon",
                 theme: "small",
@@ -39449,27 +42375,27 @@
               for (var x = 0; x < o; x++)
                 if (x <= 1 || x >= o - 2 || (x >= a - 3 && x <= a + 3)) {
                   if (n > 0 && n !== x - 1)
-                    (((w = document.createElement("span")).innerText = " ... "),
-                      f.appendChild(w));
-                  if (x === a) {
-                    var w;
-                    (((w = document.createElement("span")).innerText =
-                      " " + (x + 1) + " "),
-                      f.appendChild(w));
-                  } else {
-                    var v = document.createElement("button");
-                    ((v.className = "withClickSound"),
-                      (v.onclick = t.UI.toggleClanList0),
-                      v.setAttribute("data-page", x.toString()),
-                      (v.innerText = (x + 1).toString()),
+                    (((v = document.createElement("span")).innerText = " ... "),
                       f.appendChild(v));
+                  if (x === a) {
+                    var v;
+                    (((v = document.createElement("span")).innerText =
+                      " " + (x + 1) + " "),
+                      f.appendChild(v));
+                  } else {
+                    var w = document.createElement("button");
+                    ((w.className = "withClickSound"),
+                      (w.onclick = t.UI.toggleClanList0),
+                      w.setAttribute("data-page", x.toString()),
+                      (w.innerText = (x + 1).toString()),
+                      f.appendChild(w));
                   }
                   n = x;
                 }
               Y.appendChild(f);
             }
-            var S = document.querySelector(".F-popUpLayer");
-            S && S.parentNode.removeChild(S);
+            var _ = document.querySelector(".F-popUpLayer");
+            _ && _.parentNode.removeChild(_);
           },
           showPlayerInfoById0: function (e) {
             null !== e.currentTarget &&
@@ -39486,12 +42412,12 @@
                   role: t.authLevelNames[parseInt(e[a + 2])],
                   roleNumber: parseInt(e[a + 2]),
                 });
-              _.clanMain.renderClanMembers(i);
+              b.clanMain.renderClanMembers(i);
             } else {
               var n = [];
               for (a = 2; a < e.length; a += 3)
                 n.push({ id: parseInt(e[a]), text: e[a + 2], name: e[a + 1] });
-              _.clanMain.renderClanApps(n);
+              b.clanMain.renderClanApps(n);
             }
           },
           rejectMember: function (e) {
@@ -39596,7 +42522,7 @@
               document.getElementById("gamesDiv").appendChild(e));
           },
           switchMode: function (e) {
-            S.Sound.playSound("click");
+            _.Sound.playSound("click");
             var t = document.getElementById("modeSwitchDiv"),
               i = l.MAP_TYPE_SETTINGS.length,
               a = (parseInt(t.getAttribute("data-mode-id")) + i + e) % i;
@@ -39668,7 +42594,7 @@
             A.respawn.progress(e);
           },
           closeAchivementWindow: function () {
-            (S.Sound.playSound("click"),
+            (_.Sound.playSound("click"),
               (q.style.animationName = "fadeOut2"),
               (q.style.animationDuration = "0.4s"),
               (q.style.animationFillMode = "forwards"),
@@ -39708,7 +42634,7 @@
                 ((i.style.animationName = "shine"),
                   (i.style.animationDuration = "0.8s"),
                   (i.style.animationIterationCount = "infinite"),
-                  S.Sound.playSound("lvlup"),
+                  _.Sound.playSound("lvlup"),
                   (c.playerData.gold = t.unlocks2Show[0].gold),
                   L.resourceBar.refresh(),
                   (document.getElementById("unlockCloseButton").onclick =
@@ -39830,7 +42756,7 @@
                   (q.style.animationName = "fadeIn"),
                   (q.style.animationDuration = "0.65s"),
                   (q.style.animationFillMode = "forwards"),
-                  S.Sound.playSound("unlock"),
+                  _.Sound.playSound("unlock"),
                   (document.getElementById("unlockCloseButton").onclick =
                     t.UI.closeAchivementWindow));
               }
@@ -39920,22 +42846,22 @@
               (W.style.display = "none"));
           };
         function Q() {
-          if (v.root.game.replayMode)
+          if (w.root.game.replayMode)
             !(function () {
-              (S.Sound.playSound("click"),
+              (_.Sound.playSound("click"),
                 (Y.style.display = "none"),
                 (W.style.display = "none"),
                 c.playerData.authLevel >= o.AUTH_LEVEL.PLAYER &&
                   L.resourceBar.show());
-              ((v.root.game = new u.Game(y.map1)),
-                w.rankInGame.hide(),
-                b.bottomBar.show(),
+              ((w.root.game = new u.Game(y.map1)),
+                v.rankInGame.hide(),
+                S.bottomBar.show(),
                 (0, F.showAd)(),
                 t.UI.refreshMenuButtons(),
                 t.UI.showMainScene());
             })();
           else {
-            if (v.root.game.ticksCounter < 0 || !v.root.game.playingPlayer)
+            if (w.root.game.ticksCounter < 0 || !w.root.game.playingPlayer)
               return i();
             var e = (0, F.showPrompt)({
               title: O.lang.get("msg.leave_game.confirm.title"),
@@ -39949,8 +42875,8 @@
           function i() {
             (x.Network.send("leave-game"),
               t.UI.hideDeathScreen(),
-              (v.root.leavingGame = !0),
-              (v.root.startLeavingGameTicksCounter = v.root.game.ticksCounter),
+              (w.root.leavingGame = !0),
+              (w.root.startLeavingGameTicksCounter = w.root.game.ticksCounter),
               (0, N.floatTip)(
                 "error",
                 O.lang.get("msg.leave_game", { seconds: "" }),
@@ -39960,7 +42886,7 @@
         ((t.attemptExitGame = Q),
           (document.getElementById("slayTV").onclick = t.UI.loadLatestReplays),
           (G.onclick = function () {
-            (S.Sound.playSound("click"), (H.style.display = "none"));
+            (_.Sound.playSound("click"), (H.style.display = "none"));
           }),
           (document.getElementById("imprintLink").onclick = t.UI.toggleImprint),
           (document.getElementById("termsLink").onclick = t.UI.toggleAGB),
@@ -39986,11 +42912,11 @@
           y = i(8021),
           f = i(7492),
           x = i(6968),
-          w = i(8976),
-          v = i(9038),
-          S = i(6214),
-          b = i(5306),
-          _ = i(4055),
+          v = i(8976),
+          w = i(9038),
+          _ = i(6214),
+          S = i(5306),
+          b = i(4055),
           C = i(3906),
           I = i(9167),
           M = document.getElementById("homeUIContent"),
@@ -40002,8 +42928,8 @@
           F = document.getElementById("globalChatTabGlobal"),
           P = document.getElementById("globalChatTabClan"),
           N = document.getElementById("friendChatTabs"),
-          B = document.getElementById("globalChatCollapse"),
-          D = document.getElementById("slayTVCollapse");
+          D = document.getElementById("globalChatCollapse"),
+          B = document.getElementById("slayTVCollapse");
         ((window.globalChatRiderButton = F),
           (A.maxLength = n.CHAT_MESSAGE_MAX_LENGTH),
           (A.name = "slay_chat_" + Math.random().toString(36).substr(2)),
@@ -40029,13 +42955,13 @@
           (q.style.display = "none"),
           k.appendChild(q));
         var j = "1" === localStorage.getItem("collapseHomeChat"),
-          Z = "1" === localStorage.getItem("collapseSlayTV"),
-          X = "&laquo;",
+          X = "1" === localStorage.getItem("collapseSlayTV"),
+          Z = "&laquo;",
           V = "&raquo;",
           K = function (e, t, i, a, n) {
             (n || T.classList.add("noPanelAnim"),
               T.classList.toggle(e, t),
-              (i.innerHTML = t ? (a === X ? V : X) : a),
+              (i.innerHTML = t ? (a === Z ? V : Z) : a),
               n || (T.offsetWidth, T.classList.remove("noPanelAnim")));
           },
           $ = function () {
@@ -40045,11 +42971,11 @@
             e !== j &&
               ((j = e),
               localStorage.setItem("collapseHomeChat", e ? "1" : "0"),
-              K("chatCollapsed", e, B, X, !0),
+              K("chatCollapsed", e, D, Z, !0),
               $(),
               e && document.activeElement === A && A.blur());
           };
-        (K("chatCollapsed", j, B, X, !1), K("tvCollapsed", Z, D, V, !1));
+        (K("chatCollapsed", j, D, Z, !1), K("tvCollapsed", X, B, V, !1));
         var Q = function (e) {
             ((q.innerText = e), (q.style.display = ""));
           },
@@ -40091,17 +43017,17 @@
               (i.style.height = "100%"),
               t.appendChild(i),
               e.appendChild(t),
-              (0, w.hoverLight)(t, {
+              (0, v.hoverLight)(t, {
                 width: "120px",
                 height: "118px",
                 left: "-6px",
                 top: "-6px",
               }),
-              (0, _.tooltip)(t, {
+              (0, b.tooltip)(t, {
                 tip:
                   o.playerData.authLevel >= 6
-                    ? S.lang.get("home.buttons.slayer.tooltip")
-                    : S.lang.get("home.buttons.slayer.tooltip.locked"),
+                    ? _.lang.get("home.buttons.slayer.tooltip")
+                    : _.lang.get("home.buttons.slayer.tooltip.locked"),
                 align: "center",
               }),
               (0, x.clickable)(t),
@@ -40148,10 +43074,10 @@
               (a.onclick = function () {
                 window.open(t, "_blank");
               }),
-              (0, w.hoverLight)(a, { width: "46px", height: "50px" }),
+              (0, v.hoverLight)(a, { width: "46px", height: "50px" }),
               i &&
                 i.length > 0 &&
-                (0, _.tooltip)(a, { tip: i, align: "center" }),
+                (0, b.tooltip)(a, { tip: i, align: "center" }),
               (0, x.clickable)(a),
               a
             );
@@ -40223,13 +43149,13 @@
               n = Math.floor((100 * e) / i);
             t.homeScreen.levelBar.innerHTML =
               '<div class="levelHeader">' +
-              S.lang.get("profile.level.label", { level: o.playerData.lvl }) +
+              _.lang.get("profile.level.label", { level: o.playerData.lvl }) +
               '</div><div class="levelProgressBar"><div class="progressIndicator" style="width: ' +
               n +
               '%;"></div></div><div class="standardTooltip">' +
-              S.lang.get("home.level.exp", { current: e, next: i }) +
+              _.lang.get("home.level.exp", { current: e, next: i }) +
               "<br /><br />" +
-              S.lang.get("home.tooltip.exp") +
+              _.lang.get("home.tooltip.exp") +
               "</div>";
           },
           renderWelcomeMessage_: function (e) {
@@ -40237,7 +43163,7 @@
             ((i.className = "homeWelcomeMsgWrapper"),
               (i.innerHTML =
                 '<div class="msgHead">' +
-                S.lang.get("home.welcome.prefix") +
+                _.lang.get("home.welcome.prefix") +
                 "</div>"),
               e.appendChild(i));
             var a = document.createElement("div");
@@ -40280,9 +43206,9 @@
               e.appendChild(t));
           },
           renderNickNameTextInput_: function (e) {
-            (0, b.standardTextInput)(e, {
+            (0, S.standardTextInput)(e, {
               size: 10,
-              placeholder: S.lang.get("home.input.nickname.placeholder"),
+              placeholder: _.lang.get("home.input.nickname.placeholder"),
               cssId: "inputNickname",
               skin: "shadowed",
             });
@@ -40295,10 +43221,10 @@
             var r = document.createElement("div");
             if (
               ((r.className = "homeBottomButton"),
-              (0, v.labelButton)(r, {
-                label: S.lang.get("home.buttons.play.label"),
+              (0, w.labelButton)(r, {
+                label: _.lang.get("home.buttons.play.label"),
                 theme: "StandardYellow",
-                tip: S.lang.get("home.buttons.play.tooltip"),
+                tip: _.lang.get("home.buttons.play.tooltip"),
                 onClick: function () {
                   var e = document.getElementById("inputNickname"),
                     t = "";
@@ -40313,10 +43239,10 @@
               n.classList.add("loggedIn");
               var l = document.createElement("div");
               ((l.className = "homeBottomButton buttonLobby"),
-                (0, v.labelButton)(l, {
-                  label: S.lang.get("home.buttons.lobby.label"),
+                (0, w.labelButton)(l, {
+                  label: _.lang.get("home.buttons.lobby.label"),
                   theme: "StandardGreen",
-                  tip: S.lang.get("home.buttons.lobby.tooltip"),
+                  tip: _.lang.get("home.buttons.lobby.tooltip"),
                   tipAlign: "center",
                   onClick: function () {
                     p.UI.showLobby();
@@ -40325,9 +43251,9 @@
                 n.appendChild(l));
               var h = document.createElement("div");
               ((h.className = "homeBottomButton"),
-                (0, v.labelButton)(h, {
-                  label: S.lang.get("home.buttons.logout.label"),
-                  tip: S.lang.get("home.buttons.logout.tooltip"),
+                (0, w.labelButton)(h, {
+                  label: _.lang.get("home.buttons.logout.label"),
+                  tip: _.lang.get("home.buttons.logout.tooltip"),
                   tipAlign: "right",
                   theme: "StandardGreen",
                   onClick: s.logout,
@@ -40337,9 +43263,9 @@
               n.classList.remove("loggedIn");
               var d = document.createElement("div");
               ((d.className = "homeBottomButton"),
-                (0, v.labelButton)(d, {
-                  label: S.lang.get("home.buttons.login.label"),
-                  tip: S.lang.get("home.buttons.login.tooltip"),
+                (0, w.labelButton)(d, {
+                  label: _.lang.get("home.buttons.login.label"),
+                  tip: _.lang.get("home.buttons.login.tooltip"),
                   tipAlign: "center",
                   theme: "StandardGreen",
                   onClick: function () {
@@ -40349,9 +43275,9 @@
                 n.appendChild(d));
               var m = document.createElement("div");
               m.className = "homeBottomButton";
-              (0, v.labelButton)(m, {
-                label: S.lang.get("home.buttons.signup.label"),
-                tip: S.lang.get("home.buttons.signup.tooltip"),
+              (0, w.labelButton)(m, {
+                label: _.lang.get("home.buttons.signup.label"),
+                tip: _.lang.get("home.buttons.signup.tooltip"),
                 tipAlign: "right",
                 theme: "StandardGreen",
                 onClick: function () {
@@ -40380,10 +43306,10 @@
             var n = t.homeScreen.getActiveFriendChatId(),
               r = null !== n ? Y[n] : null;
             for (var s in ((A.placeholder = e
-              ? S.lang.get("home.chat.input.placeholder", {
+              ? _.lang.get("home.chat.input.placeholder", {
                   channel: r ? r.name : G,
                 })
-              : S.lang.get("home.chat.input.placeholder.locked")),
+              : _.lang.get("home.chat.input.placeholder.locked")),
             F.classList.toggle("active", "global" === G),
             P.classList.toggle("active", "clan" === G),
             Y))
@@ -40419,7 +43345,7 @@
               var n = document.createElement("div");
               return (
                 (n.className = "globalChatSystemMessage"),
-                (n.innerText = S.lang.get("home.chat.empty")),
+                (n.innerText = _.lang.get("home.chat.empty")),
                 void L.appendChild(n)
               );
             }
@@ -40507,8 +43433,8 @@
               var u = document.createElement("span"),
                 f = document.createElement("button"),
                 x = document.createElement("button"),
-                w = document.createElement("button"),
-                v = e.channel || "global";
+                v = document.createElement("button"),
+                w = e.channel || "global";
               ((u.className = "globalChatModControls"),
                 (f.type = "button"),
                 (f.className = "globalChatModButton globalChatModDelete"),
@@ -40523,7 +43449,7 @@
                     ee(),
                     window.dispatchEvent(
                       new CustomEvent("globalChatModerate", {
-                        detail: { channel: v, id: e.id, action: "delete" },
+                        detail: { channel: w, id: e.id, action: "delete" },
                       }),
                     ));
                 }),
@@ -40542,27 +43468,27 @@
                     ee(),
                     window.dispatchEvent(
                       new CustomEvent("globalChatModerate", {
-                        detail: { channel: v, id: e.id, action: "timeout" },
+                        detail: { channel: w, id: e.id, action: "timeout" },
                       }),
                     ));
                 }),
-                (w.type = "button"),
-                (w.className = "globalChatModButton globalChatModLongTimeout"),
-                (w.innerText = "2d"),
-                (w.onmouseenter = function () {
+                (v.type = "button"),
+                (v.className = "globalChatModButton globalChatModLongTimeout"),
+                (v.innerText = "2d"),
+                (v.onmouseenter = function () {
                   Q(
                     "Timeout this player for 2 days and delete all their chat messages",
                   );
                 }),
-                (w.onmouseleave = ee),
-                (w.onclick = function (t) {
+                (v.onmouseleave = ee),
+                (v.onclick = function (t) {
                   (t.stopPropagation(),
                     g.Sound.playSound("click"),
                     ee(),
                     window.dispatchEvent(
                       new CustomEvent("globalChatModerate", {
                         detail: {
-                          channel: v,
+                          channel: w,
                           id: e.id,
                           action: "timeout_delete_all",
                         },
@@ -40571,7 +43497,7 @@
                 }),
                 u.appendChild(f),
                 u.appendChild(x),
-                u.appendChild(w),
+                u.appendChild(v),
                 i.appendChild(u));
             }
             L.appendChild(i);
@@ -40770,16 +43696,16 @@
             (g.Sound.playSound("click"),
               t.homeScreen.setActiveChatChannel("clan"));
           }),
-          (B.onclick = function () {
+          (D.onclick = function () {
             J(!j);
           }),
-          (D.onclick = function (e) {
+          (B.onclick = function (e) {
             var t;
             (e.stopPropagation(),
-              (t = !Z) !== Z &&
-                ((Z = t),
+              (t = !X) !== X &&
+                ((X = t),
                 localStorage.setItem("collapseSlayTV", t ? "1" : "0"),
-                K("tvCollapsed", t, D, V, !0),
+                K("tvCollapsed", t, B, V, !0),
                 $()));
           }),
           window.addEventListener("globalChatHistory", function (e) {
@@ -41131,17 +44057,17 @@
                   var y = m - (u.w / 2) * l,
                     f = c - (u.h - 12) * l,
                     x = 0,
-                    w = 0;
+                    v = 0;
                   if (this.z <= 0) {
-                    var v = this.game.shiftArray[Math.floor(this.x)]
+                    var w = this.game.shiftArray[Math.floor(this.x)]
                       ? this.game.shiftArray[Math.floor(this.x)][
                           Math.floor(this.y)
                         ]
                       : null;
-                    (v && v[0] && (x = v[0]), v && v[1] && (w = v[1]));
+                    (w && w[0] && (x = w[0]), w && w[1] && (v = w[1]));
                   }
                   ((Math.abs(this.x0 + x - this.x) > 0.01 ||
-                    Math.abs(this.y0 + w - this.y) > 0.01) &&
+                    Math.abs(this.y0 + v - this.y) > 0.01) &&
                     !this.game.fastForward &&
                     this.game.tickDiff > 0 &&
                     this.game.ticksCounter >= 0 &&
@@ -41446,21 +44372,21 @@
                 y,
                 f = this,
                 x = e.type,
-                w = !1,
-                v = function () {
+                v = !1,
+                w = function () {
                   var i = (t.URL || t.webkitURL || t).createObjectURL(e);
                   return (m.push(i), i);
                 },
-                S = function () {
+                _ = function () {
                   c(f, "writestart progress write writeend".split(" "));
                 },
-                b = function () {
-                  ((!w && l) || (l = v()),
+                S = function () {
+                  ((!v && l) || (l = w()),
                     g ? (g.location.href = l) : window.open(l, "_blank"),
                     (f.readyState = f.DONE),
-                    S());
+                    _());
                 },
-                _ = function (e) {
+                b = function (e) {
                   return function () {
                     if (f.readyState !== f.DONE)
                       return e.apply(this, arguments);
@@ -41469,7 +44395,7 @@
                 C = { create: !0, exclusive: !1 };
               if (((f.readyState = f.INIT), a || (a = "download"), o))
                 return (
-                  (l = v()),
+                  (l = w()),
                   (n.href = l),
                   (n.download = a),
                   (p = n),
@@ -41492,14 +44418,14 @@
                   ),
                   p.dispatchEvent(y),
                   (f.readyState = f.DONE),
-                  void S()
+                  void _()
                 );
               (t.chrome &&
                 x &&
                 x !== h &&
                 ((u = e.slice || e.webkitSlice),
                 (e = u.call(e, 0, e.size, h)),
-                (w = !0)),
+                (v = !0)),
                 r && "download" !== a && (a += ".download"),
                 (x === h || r) && (g = t),
                 s
@@ -41507,18 +44433,18 @@
                     s(
                       t.TEMPORARY,
                       d,
-                      _(function (t) {
+                      b(function (t) {
                         t.root.getDirectory(
                           "saved",
                           C,
-                          _(function (t) {
+                          b(function (t) {
                             var i = function () {
                               t.getFile(
                                 a,
                                 C,
-                                _(function (t) {
+                                b(function (t) {
                                   t.createWriter(
-                                    _(function (i) {
+                                    b(function (i) {
                                       ((i.onwriteend = function (e) {
                                         ((g.location.href = t.toURL()),
                                           m.push(t),
@@ -41527,7 +44453,7 @@
                                       }),
                                         (i.onerror = function () {
                                           var e = i.error;
-                                          e.code !== e.ABORT_ERR && b();
+                                          e.code !== e.ABORT_ERR && S();
                                         }),
                                         "writestart progress write abort"
                                           .split(" ")
@@ -41540,29 +44466,29 @@
                                         }),
                                         (f.readyState = f.WRITING));
                                     }),
-                                    b,
+                                    S,
                                   );
                                 }),
-                                b,
+                                S,
                               );
                             };
                             t.getFile(
                               a,
                               { create: !1 },
-                              _(function (e) {
+                              b(function (e) {
                                 (e.remove(), i());
                               }),
-                              _(function (e) {
-                                e.code === e.NOT_FOUND_ERR ? i() : b();
+                              b(function (e) {
+                                e.code === e.NOT_FOUND_ERR ? i() : S();
                               }),
                             );
                           }),
-                          b,
+                          S,
                         );
                       }),
-                      b,
+                      S,
                     ))
-                  : b());
+                  : S());
             }).prototype).abort = function () {
               var e = this;
               ((e.readyState = e.DONE), c(e, "abort"));
@@ -41738,34 +44664,34 @@
                     }));
                 else if (((u.className = "invalid"), void 0 !== g.buyUrl)) {
                   var x = g.buyUrl;
-                  (((w = document.createElement("button")).className =
+                  (((v = document.createElement("button")).className =
                     "buy external"),
-                    (w.innerHTML =
+                    (v.innerHTML =
                       m.lang.get("nameColor.buy.external") +
                       ' <span class="externalLinkIcon">&#8599;</span>'),
-                    (w.title = m.lang.get("nameColor.buy.external.tooltip", {
+                    (v.title = m.lang.get("nameColor.buy.external.tooltip", {
                       name: g.name,
                     })),
-                    (w.onclick = function () {
+                    (v.onclick = function () {
                       (window.open(x, "_blank"), s.Sound.playSound("click"));
                     }),
-                    u.appendChild(w));
+                    u.appendChild(v));
                 } else if (void 0 !== g.cost) {
-                  var w;
-                  (((w = document.createElement("button")).className = "buy"),
-                    (w.innerHTML = m.lang.get("nameColor.buy.gold", {
+                  var v;
+                  (((v = document.createElement("button")).className = "buy"),
+                    (v.innerHTML = m.lang.get("nameColor.buy.gold", {
                       gold: '<span class="goldCost">'.concat(
                         g.cost,
                         '</span> <img class="goldIcon" src="imgs/gold2.png" />',
                       ),
                     })),
-                    (w.title = m.lang.get("nameColor.buy.gold.tooltip", {
+                    (v.title = m.lang.get("nameColor.buy.gold.tooltip", {
                       name: g.name,
                       gold: g.cost,
                     })),
                     n.playerData.gold < g.cost
-                      ? (w.className += " disabled")
-                      : (w.onclick = function () {
+                      ? (v.className += " disabled")
+                      : (v.onclick = function () {
                           (h.confirmPrompt.show(
                             m.lang.get("nameColor.buy.confirm.title"),
                             m.lang.get("nameColor.buy.confirm.content", {
@@ -41796,12 +44722,12 @@
                           ),
                             s.Sound.playSound("click"));
                         }),
-                    u.appendChild(w));
-                } else if (void 0 !== g.description) {
-                  var v = document.createElement("div");
-                  ((v.className = "nameColorRequirement"),
-                    (v.innerText = g.description),
                     u.appendChild(v));
+                } else if (void 0 !== g.description) {
+                  var w = document.createElement("div");
+                  ((w.className = "nameColorRequirement"),
+                    (w.innerText = g.description),
+                    u.appendChild(w));
                 }
                 i.appendChild(u);
               };
@@ -42745,14 +45671,14 @@
                       var y = n.imgCoords.particleRed,
                         f = 2 + Math.floor(2 * Math.random()),
                         x = 16 * (t + 12) - 1,
-                        w = e.tilesCashes[Math.floor(i - 1)],
-                        v = w.canvasses[0].height - 10 + 3 * Math.random(),
-                        S = 0,
-                        b = w.canvasses;
-                      S < b.length;
-                      S++
+                        v = e.tilesCashes[Math.floor(i - 1)],
+                        w = v.canvasses[0].height - 10 + 3 * Math.random(),
+                        _ = 0,
+                        S = v.canvasses;
+                      _ < S.length;
+                      _++
                     ) {
-                      (((M = b[S].getContext("2d")).globalAlpha = 0.2),
+                      (((M = S[_].getContext("2d")).globalAlpha = 0.2),
                         M.drawImage(
                           a.imgs.miscSheet,
                           y.x,
@@ -42760,7 +45686,7 @@
                           y.w,
                           y.h,
                           Math.round(x),
-                          Math.round(v),
+                          Math.round(w),
                           f,
                           1,
                         ),
@@ -42771,7 +45697,7 @@
                 if (g < 0) {
                   if (10 === p)
                     for (
-                      var _ = n.imgCoords.particleRed,
+                      var b = n.imgCoords.particleRed,
                         C = 0,
                         I = e.groundCanvasses;
                       C < I.length;
@@ -42781,10 +45707,10 @@
                       (((M = I[C].getContext("2d")).globalAlpha = 0.2),
                         M.drawImage(
                           a.imgs.miscSheet,
-                          _.x,
-                          _.y,
-                          _.w,
-                          _.h,
+                          b.x,
+                          b.y,
+                          b.w,
+                          b.h,
                           16 * (t - e.groundMinX),
                           16 * (i - e.groundMinY),
                           2,
@@ -42955,12 +45881,12 @@
           p = i(9216),
           y = i(6214),
           f = i(306),
-          x = document.getElementById("canvas").getContext("2d"),
-          w = null,
-          v = Date.now(),
+          x = i(7604),
+          v = (document.getElementById("canvas").getContext("2d"), null),
+          w = Date.now(),
+          _ = 0,
           S = 0,
-          b = 0,
-          _ =
+          b =
             window.requestAnimationFrame ||
             window.webkitRequestAnimationFrame ||
             window.mozRequestAnimationFrame ||
@@ -43030,13 +45956,13 @@
             ));
         }
         function I() {
-          if ((_(I), null !== g.root.game)) {
+          if ((b(I), null !== g.root.game)) {
             var e = Date.now();
             if (
-              ((g.root.game.timeDiff = e - v),
-              (v = e),
-              (g.root.game.tickDiff = g.root.game.ticksCounter - S),
-              (S = g.root.game.ticksCounter),
+              ((g.root.game.timeDiff = e - w),
+              (w = e),
+              (g.root.game.tickDiff = g.root.game.ticksCounter - _),
+              (_ = g.root.game.ticksCounter),
               (g.root.game.exactTickDiff =
                 g.root.game.ticksCounter +
                 Math.min(
@@ -43044,8 +45970,8 @@
                     l.replaySettings.replayOption.tickTime,
                   1,
                 ) -
-                b),
-              (b =
+                S),
+              (S =
                 g.root.game.ticksCounter +
                 Math.min(
                   (Date.now() - g.root.game.lastUpdate) /
@@ -43080,9 +46006,7 @@
                   g.root.game.camFlyX * g.root.game.timeDiff),
                   (g.root.game.cameraY +=
                     g.root.game.camFlyY * g.root.game.timeDiff));
-          } else
-            ((x.fillStyle = "black"),
-              x.fillRect(0, 0, window.innerWidth, window.innerHeight));
+          } else (0, x.clearScreen)();
           if (
             (null !== g.root.game &&
               g.root.game.map === m.map1 &&
@@ -43097,16 +46021,16 @@
               null !== document.getElementById("profile_skin_div") &&
               C(u.UI.canvasProfileSkin, u.UI.profileSkin, u.UI.profileWeapon),
             null !== g.root.game &&
-              (w !== g.root.game &&
+              (v !== g.root.game &&
                 a.CONST.ENABLE_LIGHTMAP &&
-                ((w = g.root.game), (0, d.sendInitGrid)(g.root.game)),
+                ((v = g.root.game), (0, d.sendInitGrid)(g.root.game)),
               g.root.game.draw(),
               a.CONST.ENABLE_LIGHTMAP && (0, d.sendVisionRequest)(g.root.game)),
             g.root.searchingLadder && null !== g.root.game)
           ) {
             for (
               var i = document.getElementById("ladderDivInner2"),
-                n = (v % 1e3) / 251,
+                n = (w % 1e3) / 251,
                 o = "",
                 r = 0;
               r < n;
@@ -43156,7 +46080,7 @@
             p.homeScreen.render(),
             (g.root.game = new h.Game(m.map1)),
             (0, l.resize)(),
-            _(I),
+            b(I),
             (0, c.networkInit)());
         }
         function L() {
@@ -43199,7 +46123,7 @@
           ) {
             P(s[r]);
           }
-          (A(), N(), B(), O());
+          (A(), N(), D(), O());
         }
         function A() {
           P("tileSheet");
@@ -43412,7 +46336,7 @@
                 t.legsBlack.push(n));
             }
           },
-          B = function () {
+          D = function () {
             ((t.heads.length = 0),
               (t.headsWhite.length = 0),
               (t.headsBlack.length = 0));
@@ -43470,7 +46394,7 @@
                 t.headsBlack.push(n));
             }
           },
-          D = [
+          B = [
             [255, 31, 0],
             [176, 52, 34],
           ],
@@ -43493,7 +46417,7 @@
               }
               for (var s = o.data, l = 0; l < s.length; l += 4)
                 if (0 !== s[l + 3])
-                  for (var h = 0, d = D; h < d.length; h++) {
+                  for (var h = 0, d = B; h < d.length; h++) {
                     var m = d[h];
                     if (
                       Math.abs(s[l] - m[0]) <= 24 &&
