@@ -240,8 +240,8 @@ var c_hasPressedCtrlRKey = false;
           x = i(9622),
           v = i(7028),
           w = i(3727),
-          _ = i(1799),
-          S = i(5572),
+          S = i(1799),
+          _ = i(5572),
           b = i(9085),
           C = i(2677),
           I = i(9178),
@@ -266,7 +266,7 @@ var c_hasPressedCtrlRKey = false;
               x,
               v,
               w,
-              S,
+              _,
               b,
               C,
               I,
@@ -340,7 +340,7 @@ var c_hasPressedCtrlRKey = false;
                 (R.soulLvl = (0, s.getLvlFromSouls)(R.souls)),
                 (R.energyRegeneration = L),
                 (R.invisEnergyRate = A),
-                (R._hat = d.hats[S]),
+                (R._hat = d.hats[_]),
                 (R._hat && !R._hat.disabled) || (R._hat = d.hats[0]),
                 (R._originalHat = R._hat),
                 (R.clanTag = T || ""),
@@ -359,7 +359,7 @@ var c_hasPressedCtrlRKey = false;
                       : (0, r.getDefaultAbilityObj)(r.abilities),
                   )),
                 P && R.turnZombie(!0),
-                _.rankInGame.addPlayer(R),
+                S.rankInGame.addPlayer(R),
                 R
               );
             }
@@ -919,11 +919,11 @@ var c_hasPressedCtrlRKey = false;
                     l < h.length;
                     l++
                   ) {
-                    if (!(_ = h[l]).dieAt && !_.isHumanZombie) {
+                    if (!(S = h[l]).dieAt && !S.isHumanZombie) {
                       var d = Math.sqrt(
-                        Math.pow(_.x - this.x, 2) + Math.pow(_.y - this.y, 2),
+                        Math.pow(S.x - this.x, 2) + Math.pow(S.y - this.y, 2),
                       );
-                      d < n && d > 10 && ((n = d), (o = _));
+                      d < n && d > 10 && ((n = d), (o = S));
                     }
                   }
                   this.nextPlayer = o;
@@ -996,16 +996,16 @@ var c_hasPressedCtrlRKey = false;
                   1 == this._game.ticksCounter % 20
                 ) {
                   for (var v = 0, w = this._game.players; v < w.length; v++) {
-                    var _;
-                    ((_ = w[v]).team !== this.team || 0 === this.team) &&
-                      _ !== this &&
+                    var S;
+                    ((S = w[v]).team !== this.team || 0 === this.team) &&
+                      S !== this &&
                       Math.sqrt(
-                        Math.pow(_.x - this.x, 2) + Math.pow(_.y - this.y, 2),
+                        Math.pow(S.x - this.x, 2) + Math.pow(S.y - this.y, 2),
                       ) < 3 &&
                       (this.noInvisUntil = this._game.ticksCounter + 40);
                   }
-                  for (var S = 0, M = this._game.zombies; S < M.length; S++) {
-                    var T = M[S];
+                  for (var _ = 0, M = this._game.zombies; _ < M.length; _++) {
+                    var T = M[_];
                     T.team !== this.team &&
                       Math.sqrt(
                         Math.pow(T.x - this.x, 2) + Math.pow(T.y - this.y, 2),
@@ -1026,7 +1026,7 @@ var c_hasPressedCtrlRKey = false;
                 this.elo = e;
                 var n = this.elo - a;
                 return (
-                  _.rankInGame.refreshPlayer(this),
+                  S.rankInGame.refreshPlayer(this),
                   this === this._game.playingPlayer &&
                     n > 0 &&
                     void 0 !== t &&
@@ -1052,14 +1052,14 @@ var c_hasPressedCtrlRKey = false;
                   e === this.kills + 1 &&
                   this._game.playingPlayerZombieKillStreak++,
                   (this.kills = e),
-                  _.rankInGame.refreshPlayer(this));
+                  S.rankInGame.refreshPlayer(this));
               }),
               (t.prototype.setDeaths = function (e) {
                 ((this.deaths = e),
                   this === this._game.playingPlayer &&
                     this.isHumanZombie &&
                     (this._game.playingPlayerZombieKillStreak = 0),
-                  _.rankInGame.refreshPlayer(this));
+                  S.rankInGame.refreshPlayer(this));
               }),
               (t.prototype.setSouls = function (e, t, i) {
                 var a = e - this.souls;
@@ -1085,7 +1085,7 @@ var c_hasPressedCtrlRKey = false;
                   this === this._game.playingPlayer &&
                     0 !== a &&
                     this._game.interface_.refreshSouls(this.souls),
-                  _.rankInGame.refreshPlayer(this));
+                  S.rankInGame.refreshPlayer(this));
               }),
               (t.prototype.createAtributeEffect = function () {
                 if (
@@ -1341,7 +1341,7 @@ var c_hasPressedCtrlRKey = false;
                       (this.z0 + l * (this.z - this.z0)) *
                       this._game.FIELD_SIZE,
                     w = g - 16 * d,
-                    _ = p - 20 * d,
+                    S = p - 20 * d,
                     b = 0,
                     I = 0,
                     M = 0,
@@ -1414,10 +1414,10 @@ var c_hasPressedCtrlRKey = false;
                             (F = 0.55))),
                     this.flameDeath && !this.flameDeathAndNowBouncing)
                   ) {
-                    var H = e - this.dieAt;
-                    ((L = Math.min(H / 50, 0.9)),
+                    var U = e - this.dieAt;
+                    ((L = Math.min(U / 50, 0.9)),
                       (x = 0),
-                      H < 10 * (this.path.length - 1) &&
+                      U < 10 * (this.path.length - 1) &&
                         (c = Math.floor((0.6 * e) % 8)));
                   } else if (this.dieAt || this.bouncePoints.length > 0)
                     (this.x !== this.x0
@@ -1428,7 +1428,7 @@ var c_hasPressedCtrlRKey = false;
                       (c = this.z >= this.z0 || this.z < 0.1 ? 1 : 0),
                       (k = !0));
                   else {
-                    var U = 0,
+                    var H = 0,
                       G = 0;
                     if (this.z <= 0) {
                       var W = this._game.shiftArray[Math.floor(this.x)]
@@ -1436,10 +1436,10 @@ var c_hasPressedCtrlRKey = false;
                             Math.floor(this.y)
                           ]
                         : null;
-                      (W && W[0] && (U = W[0]), W && W[1] && (G = W[1]));
+                      (W && W[0] && (H = W[0]), W && W[1] && (G = W[1]));
                     }
                     if (
-                      Math.abs(this.x0 + U - this.x) > 0.01 ||
+                      Math.abs(this.x0 + H - this.x) > 0.01 ||
                       Math.abs(this.y0 + G - this.y) > 0.01
                     ) {
                       this.direction = (0, u.getDirectionFromAgle)(
@@ -1487,7 +1487,7 @@ var c_hasPressedCtrlRKey = false;
                     if (
                       this === this._game.playingPlayer &&
                       this._game.ticksCounter >= 0 &&
-                      !S.root.leavingGame &&
+                      !_.root.leavingGame &&
                       this.lastDeathToZombieTransformation + 40 < e &&
                       this.lastHumanToZombieTransformation + 40 < e &&
                       !this.isFakeCorpse
@@ -1630,7 +1630,7 @@ var c_hasPressedCtrlRKey = false;
                     N + 2 >= e &&
                     (h.globalAlpha = 0.4),
                     (h.globalAlpha *= $ * F),
-                    h.drawImage(o.imgs.shadow, w, _, 32 * d, 32 * d),
+                    h.drawImage(o.imgs.shadow, w, S, 32 * d, 32 * d),
                     (h.globalAlpha = 1));
                   var ie = e - this.lastSpawnTick;
                   if ((1 === B || 2 === B) && !this.isFakeCorpse) {
@@ -1718,7 +1718,7 @@ var c_hasPressedCtrlRKey = false;
                         32,
                         32,
                         w,
-                        _ - x,
+                        S - x,
                         32 * d,
                         32 * d,
                       )
@@ -1741,7 +1741,7 @@ var c_hasPressedCtrlRKey = false;
                         32,
                         32,
                         w,
-                        _ - x,
+                        S - x,
                         32 * d,
                         32 * d,
                       )
@@ -1756,7 +1756,7 @@ var c_hasPressedCtrlRKey = false;
                       32,
                       32,
                       w,
-                      _ - x,
+                      S - x,
                       32 * d,
                       32 * d,
                     );
@@ -1782,7 +1782,7 @@ var c_hasPressedCtrlRKey = false;
                           32,
                           32,
                           w,
-                          _ - x,
+                          S - x,
                           32 * d,
                           32 * d,
                         ),
@@ -1800,7 +1800,7 @@ var c_hasPressedCtrlRKey = false;
                             32,
                             32,
                             w,
-                            _ - x,
+                            S - x,
                             32 * d,
                             32 * d,
                           ),
@@ -1812,7 +1812,7 @@ var c_hasPressedCtrlRKey = false;
                               32,
                               32,
                               w,
-                              _ - x,
+                              S - x,
                               32 * d,
                               32 * d,
                             ),
@@ -1823,7 +1823,7 @@ var c_hasPressedCtrlRKey = false;
                             32,
                             32,
                             w,
-                            _ - x,
+                            S - x,
                             32 * d,
                             32 * d,
                           ),
@@ -1848,7 +1848,7 @@ var c_hasPressedCtrlRKey = false;
                           32,
                           32,
                           w,
-                          _ - x,
+                          S - x,
                           32 * d,
                           32 * d,
                         ),
@@ -1877,7 +1877,7 @@ var c_hasPressedCtrlRKey = false;
                           32,
                           32,
                           w,
-                          _ - x,
+                          S - x,
                           32 * d,
                           32 * d,
                         ),
@@ -1923,7 +1923,7 @@ var c_hasPressedCtrlRKey = false;
                               32,
                               32,
                               w + b + (Math.sin(c * (Math.PI / 2)) * d) / 3,
-                              _ - x + O + J + M + I - (re * d) / 2,
+                              S - x + O + J + M + I - (re * d) / 2,
                               32 * d,
                               32 * d,
                             ),
@@ -1934,7 +1934,7 @@ var c_hasPressedCtrlRKey = false;
                               32,
                               32,
                               w,
-                              _ - x + O - (re * d) / 2,
+                              S - x + O - (re * d) / 2,
                               32 * d,
                               32 * d,
                             ),
@@ -1948,7 +1948,7 @@ var c_hasPressedCtrlRKey = false;
                               32,
                               32,
                               w,
-                              _ - x + J + O,
+                              S - x + J + O,
                               32 * d,
                               32 * d,
                             );
@@ -1959,25 +1959,25 @@ var c_hasPressedCtrlRKey = false;
                             N >= Math.floor(e) - 4
                           ) {
                             var we = y.imgCoords[E.muzzleFlash],
-                              _e = -1;
+                              Se = -1;
                             (N >= this._game.ticksCounter - 1 &&
                               "row" !== E.muzzleFlashAnimationType &&
-                              (_e = Math.floor(0.5 * e) % 2),
+                              (Se = Math.floor(0.5 * e) % 2),
                               N >= this._game.ticksCounter - 4 &&
                                 "row" === E.muzzleFlashAnimationType &&
-                                (_e = Math.min(Math.floor(1 * (e - 1 - N)), 3)),
-                              _e >= 0 &&
+                                (Se = Math.min(Math.floor(1 * (e - 1 - N)), 3)),
+                              Se >= 0 &&
                                 h.drawImage(
                                   o.imgs.miscSheet,
                                   we.x + 52 * K,
-                                  we.y + 52 * _e,
+                                  we.y + 52 * Se,
                                   52,
                                   52,
                                   w -
                                     10 * d +
                                     b +
                                     (Math.sin(c * (Math.PI / 2)) * d) / 2,
-                                  _ -
+                                  S -
                                     10 * d -
                                     x +
                                     O +
@@ -2002,7 +2002,7 @@ var c_hasPressedCtrlRKey = false;
                             32,
                             32,
                             w,
-                            _ - x + J + O,
+                            S - x + J + O,
                             32 * d,
                             32 * d,
                           ),
@@ -2016,7 +2016,7 @@ var c_hasPressedCtrlRKey = false;
                               32,
                               32,
                               w,
-                              _ - x + O,
+                              S - x + O,
                               32 * d,
                               32 * d,
                             ),
@@ -2030,7 +2030,7 @@ var c_hasPressedCtrlRKey = false;
                               32,
                               32,
                               w,
-                              _ - x + J + O,
+                              S - x + J + O,
                               32 * d,
                               32 * d,
                             ),
@@ -2041,13 +2041,13 @@ var c_hasPressedCtrlRKey = false;
                           fe = this.isHumanZombie
                             ? o.imgs.zombieBoss
                             : o.imgs.humanBoss;
-                          var Se = Math.floor(
+                          var _e = Math.floor(
                             Math.min(Math.max(0.25 * (e - this.dieAt), 0), 6),
                           );
                           ((h.globalAlpha = $ * F),
                             h.drawImage(
                               fe,
-                              45 * Se,
+                              45 * _e,
                               360,
                               45,
                               45,
@@ -2060,18 +2060,18 @@ var c_hasPressedCtrlRKey = false;
                         } else if (P) {
                           var be = this.direction;
                           be >= 1 && (be = 1);
-                          Se = Math.floor(
+                          _e = Math.floor(
                             Math.min(Math.max(0.25 * (e - this.dieAt), 0), 7),
                           );
                           ((h.globalAlpha = $ * F),
                             h.drawImage(
                               o.imgs.zombieDeath,
-                              32 * Se,
+                              32 * _e,
                               32 * be,
                               32,
                               32,
                               w,
-                              _ - x,
+                              S - x,
                               32 * d,
                               32 * d,
                             ),
@@ -2080,12 +2080,12 @@ var c_hasPressedCtrlRKey = false;
                               ((h.globalAlpha = L * $ * F),
                               h.drawImage(
                                 o.imgs.zombieDeathBlack,
-                                32 * Se,
+                                32 * _e,
                                 32 * be,
                                 32,
                                 32,
                                 w,
-                                _ - x,
+                                S - x,
                                 32 * d,
                                 32 * d,
                               ),
@@ -2101,7 +2101,7 @@ var c_hasPressedCtrlRKey = false;
                               32,
                               32,
                               w,
-                              _ - x,
+                              S - x,
                               32 * d,
                               32 * d,
                             ),
@@ -2113,7 +2113,7 @@ var c_hasPressedCtrlRKey = false;
                                 32,
                                 32,
                                 w,
-                                _ - x,
+                                S - x,
                                 32 * d,
                                 32 * d,
                               ),
@@ -2124,7 +2124,7 @@ var c_hasPressedCtrlRKey = false;
                               32,
                               32,
                               w,
-                              _ - x,
+                              S - x,
                               32 * d,
                               32 * d,
                             ),
@@ -2138,7 +2138,7 @@ var c_hasPressedCtrlRKey = false;
                                 32,
                                 32,
                                 w,
-                                _ - x,
+                                S - x,
                                 32 * d,
                                 32 * d,
                               ),
@@ -2150,7 +2150,7 @@ var c_hasPressedCtrlRKey = false;
                                   32,
                                   32,
                                   w,
-                                  _ - x,
+                                  S - x,
                                   32 * d,
                                   32 * d,
                                 ),
@@ -2161,7 +2161,7 @@ var c_hasPressedCtrlRKey = false;
                                 32,
                                 32,
                                 w,
-                                _ - x,
+                                S - x,
                                 32 * d,
                                 32 * d,
                               ),
@@ -2175,7 +2175,7 @@ var c_hasPressedCtrlRKey = false;
                                 32,
                                 32,
                                 w,
-                                _ - x,
+                                S - x,
                                 32 * d,
                                 32 * d,
                               ),
@@ -2187,7 +2187,7 @@ var c_hasPressedCtrlRKey = false;
                                   32,
                                   32,
                                   w,
-                                  _ - x,
+                                  S - x,
                                   32 * d,
                                   32 * d,
                                 ),
@@ -2198,7 +2198,7 @@ var c_hasPressedCtrlRKey = false;
                                 32,
                                 32,
                                 w,
-                                _ - x,
+                                S - x,
                                 32 * d,
                                 32 * d,
                               ),
@@ -2218,7 +2218,7 @@ var c_hasPressedCtrlRKey = false;
                           32,
                           32,
                           w,
-                          _ - x,
+                          S - x,
                           32 * d,
                           32 * d,
                         ),
@@ -2231,7 +2231,7 @@ var c_hasPressedCtrlRKey = false;
                               32,
                               32,
                               w,
-                              _ - x,
+                              S - x,
                               32 * d,
                               32 * d,
                             ),
@@ -2256,7 +2256,7 @@ var c_hasPressedCtrlRKey = false;
                                 32,
                                 32,
                                 w,
-                                _ - x + J,
+                                S - x + J,
                                 32 * d,
                                 32 * d,
                               ),
@@ -2269,7 +2269,7 @@ var c_hasPressedCtrlRKey = false;
                                   32,
                                   32,
                                   w,
-                                  _ - x + J,
+                                  S - x + J,
                                   32 * d,
                                   32 * d,
                                 ),
@@ -2285,7 +2285,7 @@ var c_hasPressedCtrlRKey = false;
                             32,
                             32,
                             w,
-                            _ - x,
+                            S - x,
                             32 * d,
                             32 * d,
                           ),
@@ -2299,7 +2299,7 @@ var c_hasPressedCtrlRKey = false;
                               32,
                               32,
                               w,
-                              _ - x,
+                              S - x,
                               32 * d,
                               32 * d,
                             ),
@@ -2313,7 +2313,7 @@ var c_hasPressedCtrlRKey = false;
                               32,
                               32,
                               w,
-                              _ - x,
+                              S - x,
                               32 * d,
                               32 * d,
                             ),
@@ -2346,7 +2346,7 @@ var c_hasPressedCtrlRKey = false;
                               32,
                               32,
                               w,
-                              _ - x + J - (re * d) / 2 + O,
+                              S - x + J - (re * d) / 2 + O,
                               32 * d,
                               32 * d,
                             ),
@@ -2360,7 +2360,7 @@ var c_hasPressedCtrlRKey = false;
                                 32,
                                 32,
                                 w,
-                                _ - x - (re * d) / 2 + O,
+                                S - x - (re * d) / 2 + O,
                                 32 * d,
                                 32 * d,
                               ),
@@ -2374,7 +2374,7 @@ var c_hasPressedCtrlRKey = false;
                                 32,
                                 32,
                                 w,
-                                _ - x + J - (re * d) / 2 + O,
+                                S - x + J - (re * d) / 2 + O,
                                 32 * d,
                                 32 * d,
                               ),
@@ -2387,7 +2387,7 @@ var c_hasPressedCtrlRKey = false;
                               32,
                               32,
                               w,
-                              _ - x + J - (re * d) / 2 + O,
+                              S - x + J - (re * d) / 2 + O,
                               32 * d,
                               32 * d,
                             ),
@@ -2401,7 +2401,7 @@ var c_hasPressedCtrlRKey = false;
                                 32,
                                 32,
                                 w,
-                                _ - x - (re * d) / 2 + O,
+                                S - x - (re * d) / 2 + O,
                                 32 * d,
                                 32 * d,
                               ),
@@ -2415,7 +2415,7 @@ var c_hasPressedCtrlRKey = false;
                                 32,
                                 32,
                                 w,
-                                _ - x + J - (re * d) / 2 + O,
+                                S - x + J - (re * d) / 2 + O,
                                 32 * d,
                                 32 * d,
                               ),
@@ -2437,7 +2437,7 @@ var c_hasPressedCtrlRKey = false;
                           32,
                           32,
                           w,
-                          _ - x + J + O,
+                          S - x + J + O,
                           32 * d,
                           32 * d,
                         ),
@@ -2455,7 +2455,7 @@ var c_hasPressedCtrlRKey = false;
                             32,
                             32,
                             w,
-                            _ - x + J + O,
+                            S - x + J + O,
                             32 * d,
                             32 * d,
                           );
@@ -2468,7 +2468,7 @@ var c_hasPressedCtrlRKey = false;
                             32,
                             32,
                             w + b + (Math.sin(c * (Math.PI / 2)) * d) / 2,
-                            _ - x + O + J + M + I - (re * d) / 1.8,
+                            S - x + O + J + M + I - (re * d) / 1.8,
                             32 * d,
                             32 * d,
                           ),
@@ -2479,7 +2479,7 @@ var c_hasPressedCtrlRKey = false;
                             32,
                             32,
                             w,
-                            _ - x + O + J - (re * d) / 2,
+                            S - x + O + J - (re * d) / 2,
                             32 * d,
                             32 * d,
                           ),
@@ -2489,25 +2489,25 @@ var c_hasPressedCtrlRKey = false;
                             5 !== K &&
                             N >= Math.floor(e) - 4)
                         ) {
-                          ((we = y.imgCoords[E.muzzleFlash]), (_e = -1));
+                          ((we = y.imgCoords[E.muzzleFlash]), (Se = -1));
                           (N >= this._game.ticksCounter - 1 &&
                             "row" !== E.muzzleFlashAnimationType &&
-                            (_e = Math.floor(0.5 * e) % 2),
+                            (Se = Math.floor(0.5 * e) % 2),
                             N >= this._game.ticksCounter - 4 &&
                               "row" === E.muzzleFlashAnimationType &&
-                              (_e = Math.min(Math.floor(1 * (e - 1 - N)), 2)),
-                            _e >= 0 &&
+                              (Se = Math.min(Math.floor(1 * (e - 1 - N)), 2)),
+                            Se >= 0 &&
                               h.drawImage(
                                 o.imgs.miscSheet,
                                 we.x + 52 * K,
-                                we.y + 52 * _e,
+                                we.y + 52 * Se,
                                 52,
                                 52,
                                 w -
                                   10 * d +
                                   b +
                                   (Math.sin(c * (Math.PI / 2)) * d) / 2,
-                                _ -
+                                S -
                                   10 * d -
                                   x +
                                   O +
@@ -2534,7 +2534,7 @@ var c_hasPressedCtrlRKey = false;
                           32,
                           32,
                           w,
-                          _ - x + J + O,
+                          S - x + J + O,
                           32 * d,
                           32 * d,
                         ),
@@ -2548,7 +2548,7 @@ var c_hasPressedCtrlRKey = false;
                             32,
                             32,
                             w,
-                            _ - x + O,
+                            S - x + O,
                             32 * d,
                             32 * d,
                           ),
@@ -2562,7 +2562,7 @@ var c_hasPressedCtrlRKey = false;
                             32,
                             32,
                             w,
-                            _ - x + J + O,
+                            S - x + J + O,
                             32 * d,
                             32 * d,
                           ),
@@ -2790,11 +2790,11 @@ var c_hasPressedCtrlRKey = false;
                     }
                     if (ie < 25)
                       for (
-                        var He = 0, Ue = this.lightPillarsBottom;
-                        He < Ue.length;
-                        He++
+                        var Ue = 0, He = this.lightPillarsBottom;
+                        Ue < He.length;
+                        Ue++
                       ) {
-                        he = Ue[He];
+                        he = He[Ue];
                         this.updateAndDrawPillar(he, ie);
                       }
                     if (
@@ -3977,12 +3977,12 @@ var c_hasPressedCtrlRKey = false;
                   (v.style.display = ""),
                   (p.style.display = "none"));
               else if ("hat" === g.type) {
-                var _ = n.hats[parseInt(g.value)];
-                ((y.innerHTML = _.name),
+                var S = n.hats[parseInt(g.value)];
+                ((y.innerHTML = S.name),
                   (v.style.display = "none"),
                   (f.style.display = ""),
                   (p.style.display = ""),
-                  (0, o.drawHat)(x, _, 3.5, 2, f.width, f.height));
+                  (0, o.drawHat)(x, S, 3.5, 2, f.width, f.height));
               }
             }
           },
@@ -4654,13 +4654,13 @@ var c_hasPressedCtrlRKey = false;
                         (this.currentX - this.game.cameraX) *
                           this.game.FIELD_SIZE +
                         (-this.img.w / 2) * v,
-                      _ =
+                      S =
                         (this.currentY - 0.2 - this.game.cameraY) *
                           this.game.FIELD_SIZE +
                         ((this.weapon ? 4 : 8) - this.img.h) * v,
-                      S = r < 15 ? 0 : Math.min((r - 15) / 10, 1);
+                      _ = r < 15 ? 0 : Math.min((r - 15) / 10, 1);
                     if (this.shine) {
-                      _ += Math.sin(0.35 * e) * this.game.FIELD_SIZE * 0.15;
+                      S += Math.sin(0.35 * e) * this.game.FIELD_SIZE * 0.15;
                       var b = h.imgCoords.itemShineFloor,
                         C =
                           (this.x - this.game.cameraX) * this.game.FIELD_SIZE +
@@ -4669,7 +4669,7 @@ var c_hasPressedCtrlRKey = false;
                           (this.y - this.game.cameraY) * this.game.FIELD_SIZE +
                           (8 - b.h) * this.game.SCALE_FACTOR;
                       ((this.game.ctx.globalAlpha =
-                        (0.25 + 0.066 * Math.sin(0.45 * e)) * S),
+                        (0.25 + 0.066 * Math.sin(0.45 * e)) * _),
                         this.game.ctx.drawImage(
                           a.imgs.miscSheet,
                           b.x,
@@ -4692,7 +4692,7 @@ var c_hasPressedCtrlRKey = false;
                         this.img.w,
                         this.img.h,
                         w,
-                        _,
+                        S,
                         this.img.w * v,
                         this.img.h * v,
                       ),
@@ -4709,7 +4709,7 @@ var c_hasPressedCtrlRKey = false;
                           (this.y - this.game.cameraY) * this.game.FIELD_SIZE +
                           (8 - b.h) * this.game.SCALE_FACTOR;
                       ((this.game.ctx.globalAlpha =
-                        (0.6 + 0.25 * Math.sin(0.45 * e)) * S),
+                        (0.6 + 0.25 * Math.sin(0.45 * e)) * _),
                         this.game.ctx.drawImage(
                           a.imgs.miscSheet,
                           b.x,
@@ -4750,6 +4750,7 @@ var c_hasPressedCtrlRKey = false;
             t.copyBuild =
             t.MULTI_BUILD_SLOTS =
             t.abilities =
+            t.R1D1 =
             t.zapChainFactor =
             t.zapStunTicks =
             t.zapDmgFactor =
@@ -4816,6 +4817,19 @@ var c_hasPressedCtrlRKey = false;
             t.ZAP.chain + t.ZAP.chainPerLvl * (e - 1),
           );
         }),
+          (t.R1D1 = {
+            weapon: 0,
+            dmg: 0.2,
+            hp: 96,
+            hpRegen: 0.05,
+            range: 6,
+            follow: 5,
+            respawnSec: 30,
+            dmgPerLvl: 1.25,
+            hpPerLvl: 1.55,
+            maxUpgLvl: 5,
+            kind: 8,
+          }),
           (t.abilities = [
             {
               name: "Heal Aura",
@@ -5014,6 +5028,7 @@ var c_hasPressedCtrlRKey = false;
               levelUpValues: [14, 0.25, 1, 1, 1],
               levelUpCost: [100, 100, 100, 100, 100],
               levelUpMaxLvl: [3, 3, 3, 1, 1],
+              levelUpMaxUpgLvl: [5, 5, 5, 1, 1],
               cost: 100,
               maxLvl: 1,
               maxCount: 2,
@@ -5039,6 +5054,7 @@ var c_hasPressedCtrlRKey = false;
               levelUpValues: [12, 0.22, 1, 1],
               levelUpCost: [100, 100, 100, 100],
               levelUpMaxLvl: [3, 3, 3, 1],
+              levelUpMaxUpgLvl: [5, 5, 5, 1],
               cost: 100,
               maxLvl: 1,
               maxCount: 2,
@@ -5318,13 +5334,23 @@ var c_hasPressedCtrlRKey = false;
               type: n.Throw,
               description: "Throw a grenade that spawns a zombie.",
               activeMsg: "Left click to throw",
-              levelUpFields: ["range"],
-              levelUpFieldsName: ["Range"],
-              levelUpValues: [2],
-              levelUpCost: [100],
-              levelUpMaxLvl: [2],
+              levelUpFields: ["range", "zombieDmg", "zombieHp", "energy"],
+              levelUpFieldsName: [
+                "Range",
+                "Zombie Damage",
+                "Zombie Health",
+                "Energy Cost",
+              ],
+              levelUpValues: [2, 0, 0, 0],
+              levelUpFactor: [0, 1.25, 1.35, 0.8],
+              levelUpCost: [100, 100, 100, 100],
+              levelUpMaxLvl: [2, 0, 0, 0],
+              levelUpMaxUpgLvl: [5, 5, 5, 5],
+              levelUpSurvivalOnly: [!1, !0, !0, !0],
+              levelUpNotInSurvival: [!0, !1, !1, !1],
               cost: 100,
               maxLvl: 1,
+              causesAbilityUpdate: !0,
             },
             {
               name: "Zap",
@@ -5377,6 +5403,32 @@ var c_hasPressedCtrlRKey = false;
               levelUpCost: [100, 100, 100],
               levelUpMaxLvl: [5, 5, 5],
               levelUpMaxUpgLvl: [5, 5, 5],
+              cost: 100,
+              maxLvl: 1,
+              causesAbilityUpdate: !0,
+            },
+            {
+              name: "R1D1",
+              type: n.Passive,
+              field: "r1d1",
+              icon: "r1d1",
+              humanOnly: !0,
+              survivalOnly: !0,
+              description:
+                "A robot that follows you and fights at your side with a laser doing " +
+                Math.round(100 * t.R1D1.dmg) +
+                "% of the laser gun's damage. Enemies do not go for it, but explosions and stray shots - your own too - can destroy it; it gets up again where it fell after " +
+                t.R1D1.respawnSec +
+                " sec. Survival only.",
+              robotDmg: 1,
+              robotHp: 1,
+              levelUpFields: ["robotDmg", "robotHp"],
+              levelUpFieldsName: ["Damage", "Health"],
+              levelUpValues: [0, 0],
+              levelUpFactor: [t.R1D1.dmgPerLvl, t.R1D1.hpPerLvl],
+              levelUpCost: [100, 100],
+              levelUpMaxLvl: [t.R1D1.maxUpgLvl, t.R1D1.maxUpgLvl],
+              levelUpMaxUpgLvl: [t.R1D1.maxUpgLvl, t.R1D1.maxUpgLvl],
               cost: 100,
               maxLvl: 1,
               causesAbilityUpdate: !0,
@@ -5532,7 +5584,9 @@ var c_hasPressedCtrlRKey = false;
                     r.levelUpMaxLvl &&
                       c > r.levelUpMaxLvl[m] &&
                       (c = r.levelUpMaxLvl[m]),
-                    r.survivalOnly && (c = 0),
+                    (r.survivalOnly ||
+                      (r.levelUpSurvivalOnly && r.levelUpSurvivalOnly[m])) &&
+                      (c = 0),
                     r.levelUpCost && (a += c * r.levelUpCost[m]),
                     d.attributes.push(c));
                 }
@@ -5697,14 +5751,18 @@ var c_hasPressedCtrlRKey = false;
         "use strict";
         var i;
         (Object.defineProperty(t, "__esModule", { value: !0 }),
-          (t.survivalEnemyHpMod =
+          (t.SURVIVAL_RANKING_MAX_PLAYERS =
+            t.SURVIVAL_END_DELAY =
+            t.SURVIVAL_OUTCOME =
+            t.survivalEnemyHpMod =
             t.isSurvivalDifficulty =
+            t.survivalAttributeMaxLvl =
             t.isSurvivalAttribute =
+            t.SURVIVAL_ATTRIBUTE_CAPS =
             t.SURVIVAL_ATTRIBUTE_PIPS =
             t.SURVIVAL_ATTRIBUTE_MAX_LVL =
             t.SURVIVAL_LEVELS_PER_PICK =
             t.SURVIVAL_ATTRIBUTES =
-            t.SURVIVAL_SOUL_BONUS =
             t.SURVIVAL_HP_PER_EXTRA_PLAYER =
             t.SURVIVAL_DIFFICULTIES =
             t.SURVIVAL_DIFFICULTY =
@@ -5745,14 +5803,20 @@ var c_hasPressedCtrlRKey = false;
               shrineRegen: 0.75,
             },
           ]),
-          (t.SURVIVAL_HP_PER_EXTRA_PLAYER = 0.8),
-          (t.SURVIVAL_SOUL_BONUS = 1.3),
+          (t.SURVIVAL_HP_PER_EXTRA_PLAYER = 1),
           (t.SURVIVAL_ATTRIBUTES = [11, 12, 13, 14, 15]),
-          (t.SURVIVAL_LEVELS_PER_PICK = 2),
+          (t.SURVIVAL_LEVELS_PER_PICK = 3),
           (t.SURVIVAL_ATTRIBUTE_MAX_LVL = 9999),
           (t.SURVIVAL_ATTRIBUTE_PIPS = 10),
+          (t.SURVIVAL_ATTRIBUTE_CAPS = { 12: 30 }),
           (t.isSurvivalAttribute = function (e) {
             return t.SURVIVAL_ATTRIBUTES.indexOf(e) >= 0;
+          }),
+          (t.survivalAttributeMaxLvl = function (e) {
+            var i;
+            return null !== (i = t.SURVIVAL_ATTRIBUTE_CAPS[e]) && void 0 !== i
+              ? i
+              : t.SURVIVAL_ATTRIBUTE_MAX_LVL;
           }),
           (t.isSurvivalDifficulty = function (e) {
             return (
@@ -5766,7 +5830,14 @@ var c_hasPressedCtrlRKey = false;
               t.SURVIVAL_DIFFICULTIES[e].enemyHp *
               (1 + t.SURVIVAL_HP_PER_EXTRA_PLAYER * Math.max(0, i - 1))
             );
-          }));
+          }),
+          (function (e) {
+            ((e[(e.SHRINES_LOST = 0)] = "SHRINES_LOST"),
+              (e[(e.WIPED = 1)] = "WIPED"),
+              (e[(e.CLEARED = 2)] = "CLEARED"));
+          })(t.SURVIVAL_OUTCOME || (t.SURVIVAL_OUTCOME = {})),
+          (t.SURVIVAL_END_DELAY = 20),
+          (t.SURVIVAL_RANKING_MAX_PLAYERS = 4));
       },
       773: (e, t, i) => {
         "use strict";
@@ -6045,8 +6116,8 @@ var c_hasPressedCtrlRKey = false;
           x = document.getElementById("serverDropdown"),
           v = document.getElementById("themeDropdown"),
           w = document.getElementById("lowEffectsCheckbox"),
-          _ = document.getElementById("noChatCheckbox"),
-          S = document.getElementById("wpnBarNotClickableCheckbox"),
+          S = document.getElementById("noChatCheckbox"),
+          _ = document.getElementById("wpnBarNotClickableCheckbox"),
           b = document.getElementById("hideMinimapCheckbox"),
           C = document.getElementById("yellowNamesCheckbox"),
           I = document.getElementById("showPingCheckbox"),
@@ -6067,20 +6138,20 @@ var c_hasPressedCtrlRKey = false;
             ));
         }),
           (document.getElementById("noChatLb").onclick = function () {
-            ((_.style.display = "block" === _.style.display ? "none" : "block"),
-              (n.options.hideChat = "block" === _.style.display),
+            ((S.style.display = "block" === S.style.display ? "none" : "block"),
+              (n.options.hideChat = "block" === S.style.display),
               window.localStorage.setItem(
                 "hideChat",
-                "block" === _.style.display ? "1" : "0",
+                "block" === S.style.display ? "1" : "0",
               ),
               (P.style.display =
-                "block" === _.style.display ? "none" : "block"));
+                "block" === S.style.display ? "none" : "block"));
           }),
           (document.getElementById("wpnBarNotClickableLb").onclick =
             function () {
-              ((S.style.display =
-                "block" === S.style.display ? "none" : "block"),
-                (n.options.weaponsUnclickable = "block" === S.style.display),
+              ((_.style.display =
+                "block" === _.style.display ? "none" : "block"),
+                (n.options.weaponsUnclickable = "block" === _.style.display),
                 window.localStorage.setItem(
                   "weaponsUnclickable",
                   n.options.weaponsUnclickable ? "1" : "0",
@@ -6212,8 +6283,8 @@ var c_hasPressedCtrlRKey = false;
                 t.optionsScreen.renderThemeSwitch(),
                 (w.style.display =
                   0 === n.options.graphicSettings ? "block" : "none"),
-                (_.style.display = n.options.hideChat ? "block" : "none"),
-                (S.style.display = n.options.weaponsUnclickable
+                (S.style.display = n.options.hideChat ? "block" : "none"),
+                (_.style.display = n.options.weaponsUnclickable
                   ? "block"
                   : "none"),
                 (b.style.display = n.options.hideMinimap ? "block" : "none"),
@@ -6445,8 +6516,8 @@ var c_hasPressedCtrlRKey = false;
           x = i(7492),
           v = i(6214),
           w = document.getElementById("canvas"),
-          _ = document.getElementById("ingameEmotesDiv"),
-          S = document.getElementById("chatInputDiv"),
+          S = document.getElementById("ingameEmotesDiv"),
+          _ = document.getElementById("chatInputDiv"),
           b = document.getElementById("chatInput");
         (0, x.attachEmoteAutocomplete)(b);
         var C,
@@ -6700,7 +6771,7 @@ var c_hasPressedCtrlRKey = false;
               return e.which || e.keyCode;
             },
             MouseWheelHandler: function (e) {
-              if ("inline" !== S.style.display) {
+              if ("inline" !== _.style.display) {
                 if (
                   ((e = (e = window.event || e).wheelDelta || -e.detail),
                   p.root.game && p.root.game.iAmSpec)
@@ -6762,7 +6833,7 @@ var c_hasPressedCtrlRKey = false;
                 r = t.Input.keys[e];
               if (
                 ((t.Input.keys[e] = !0),
-                ("inline" !== S.style.display || e === C.ENTER) && !c_hasSocialUICoveredInGame)
+                ("inline" !== _.style.display || e === C.ENTER) && !c_hasSocialUICoveredInGame)
               ) {
                 if (e === C.F7)
                   return (
@@ -6857,21 +6928,21 @@ var c_hasPressedCtrlRKey = false;
                       )
                         p.root.game.interface_.hideUpgrades();
                       else if (e === C.ENTER)
-                        if ("inline" !== S.style.display)
-                          ((S.style.display = "inline"),
+                        if ("inline" !== _.style.display)
+                          ((_.style.display = "inline"),
                             (M.style.display = "inline"),
                             (T.scrollTop = T.scrollHeight),
                             b.focus());
                         else {
-                          var _ = b.value;
+                          var S = b.value;
                           (d.playerData.authLevel < n.AUTH_LEVEL.PLAYER
                             ? p.root.game.interface_.addMsg(
                                 "You need to log in to chat.",
                                 "red",
                               )
-                            : _ && _.length > 0 && B(_),
+                            : S && S.length > 0 && B(S),
                             (b.value = ""),
-                            (S.style.display = "none"),
+                            (_.style.display = "none"),
                             (M.style.display = "none"));
                         }
                       else if (t.commandKeys[I.ABILITY1] === e)
@@ -7051,7 +7122,7 @@ var c_hasPressedCtrlRKey = false;
                 n = (0, m.getMouseGamePlayY)(),
                 o = t.Input.getKeyCode(e);
               if (
-                ("none" !== _.style.display && (_.style.display = "none"),
+                ("none" !== S.style.display && (S.style.display = "none"),
                 1 === o)
               ) {
                 if (p.root.game.interface_.click()) return;
@@ -7410,20 +7481,21 @@ var c_hasPressedCtrlRKey = false;
                     this._appendMod(s, 10),
                     i.appendChild(s));
                 else
-                  for (var n = 0, r = t.levelUpFields.length; n < r; n++) {
-                    var s = document.createElement("p"),
-                      l = a[e],
-                      h = 0;
-                    (void 0 !== l &&
-                      void 0 !== l.attributes &&
-                      l.attributes.length > 0 &&
-                      (h = a[e].attributes[n]),
-                      (s.className = "have-" + h),
-                      (s.innerText = t.levelUpFieldsName[n]),
-                      this._appendModBtn(s, e, n),
-                      this._appendMod(s, t.levelUpMaxLvl[n]),
-                      i.appendChild(s));
-                  }
+                  for (var n = 0, r = t.levelUpFields.length; n < r; n++)
+                    if (!t.levelUpSurvivalOnly || !t.levelUpSurvivalOnly[n]) {
+                      var s = document.createElement("p"),
+                        l = a[e],
+                        h = 0;
+                      (void 0 !== l &&
+                        void 0 !== l.attributes &&
+                        l.attributes.length > 0 &&
+                        (h = a[e].attributes[n]),
+                        (s.className = "have-" + h),
+                        (s.innerText = t.levelUpFieldsName[n]),
+                        this._appendModBtn(s, e, n),
+                        this._appendMod(s, t.levelUpMaxLvl[n]),
+                        i.appendChild(s));
+                    }
                 return i;
               }),
               (e._setSubTreeClass = function (e, t, i) {
@@ -7729,8 +7801,8 @@ var c_hasPressedCtrlRKey = false;
           x = y.querySelector(".blueTeamSummary .teamScore"),
           v = y.querySelector(".redTeamSummary .teamName"),
           w = y.querySelector(".blueTeamSummary .teamName"),
-          _ = y.querySelector(".vote .timeToNext"),
-          S = y.querySelector(".victory"),
+          S = y.querySelector(".vote .timeToNext"),
+          _ = y.querySelector(".victory"),
           b = y.querySelector(".voteTitle"),
           C = y.querySelector(".rankArea"),
           I = document.getElementById("rankInGame_mapList"),
@@ -7813,7 +7885,7 @@ var c_hasPressedCtrlRKey = false;
         }
         ((t.rankInGame = {
           timeToNext: function (e) {
-            _.innerHTML = e;
+            S.innerHTML = e;
           },
           hideRank: function () {
             C.style.display = "none";
@@ -7849,7 +7921,7 @@ var c_hasPressedCtrlRKey = false;
               (y.style.display = "none"));
           },
           setVictoryMessage: function (e) {
-            S.innerHTML = e;
+            _.innerHTML = e;
           },
           setSurvivalState: function (e, t, i, a, o) {
             (y.classList.toggle("svLobby", e), y.classList.toggle("svHost", i));
@@ -7883,7 +7955,7 @@ var c_hasPressedCtrlRKey = false;
             (e
               ? (y.classList.remove("waiting"), y.classList.add("ongoing"))
               : (y.classList.remove("ongoing"), y.classList.add("waiting")),
-              _ && (_.innerHTML = t));
+              S && (S.innerHTML = t));
           },
           refreshTeamScore: function () {
             ((f.innerText = g.lang.get("rankInGame.summary.score", {
@@ -7990,7 +8062,7 @@ var c_hasPressedCtrlRKey = false;
               v = document.createElement("div");
               (x.appendChild(v), (v.className = "hover lite"));
             }
-            var _ = (u[e.id] = {
+            var S = (u[e.id] = {
               id: e.id,
               tr: i,
               kills: e.kills,
@@ -8003,7 +8075,7 @@ var c_hasPressedCtrlRKey = false;
               soulsTD: c,
               team: e.team,
             });
-            return (p[e.team].push(_), t.rankInGame.sortPlayers(), _);
+            return (p[e.team].push(S), t.rankInGame.sortPlayers(), S);
           },
           setPlayingPlayer: function (e) {
             var t = u[e.id];
@@ -8183,12 +8255,12 @@ var c_hasPressedCtrlRKey = false;
                   l.Network.send("svDiff$" + e.getAttribute("data-diff"));
               };
             },
-            H = 0,
-            U = L;
-          H < U.length;
-          H++
+            U = 0,
+            H = L;
+          U < H.length;
+          U++
         ) {
-          R(U[H]);
+          R(H[U]);
         }
       },
       1893: (e, t, i) => {
@@ -8632,24 +8704,24 @@ var c_hasPressedCtrlRKey = false;
                     )),
                     t.appendChild(v));
                   var w,
-                    _ = document.createElement("input");
-                  ((_.type = "password"),
-                    (_.style.marginTop = "10px"),
-                    (_.style.textAlign = "center"),
-                    (_.placeholder = h.lang.get(
+                    S = document.createElement("input");
+                  ((S.type = "password"),
+                    (S.style.marginTop = "10px"),
+                    (S.style.textAlign = "center"),
+                    (S.placeholder = h.lang.get(
                       "account.recover.reset.confirm_password.placeholder",
                     )),
-                    t.appendChild(_),
+                    t.appendChild(S),
                     ((w = document.createElement("button")).style.marginTop =
                       "40px"),
                     (w.style.textAlign = "center"),
                     (w.innerText = h.lang.get("account.recover.reset.submit")),
                     t.appendChild(w));
-                  var S = document.createElement("div");
-                  ((S.style.marginTop = "40px"),
-                    (S.style.textAlign = "center"),
-                    (S.style.width = "100%"),
-                    t.appendChild(S),
+                  var _ = document.createElement("div");
+                  ((_.style.marginTop = "40px"),
+                    (_.style.textAlign = "center"),
+                    (_.style.width = "100%"),
+                    t.appendChild(_),
                     (w.onclick = function () {
                       n.Sound.playSound("click2");
                       for (var e = null, t = 0, i = s; t < i.length; t++) {
@@ -8661,9 +8733,9 @@ var c_hasPressedCtrlRKey = false;
                       }
                       if (null !== e) {
                         var o = v.value;
-                        if (o === _.value)
+                        if (o === S.value)
                           if (o.length < 3 || o.length > 16)
-                            S.innerText = h.lang.get(
+                            _.innerText = h.lang.get(
                               "account.recover.reset.error.length",
                             );
                           else {
@@ -8688,21 +8760,21 @@ var c_hasPressedCtrlRKey = false;
                               .then(function (e) {
                                 (console.log(e),
                                   "valid" === e.recoveryState
-                                    ? (S.innerHTML = h.lang.get(
+                                    ? (_.innerHTML = h.lang.get(
                                         "account.recover.reset.success.reset",
                                       ))
-                                    : (S.innerHTML = e.message));
+                                    : (_.innerHTML = e.message));
                               })
                               .catch(function (e) {
                                 console.error("Error:", e);
                               });
                           }
                         else
-                          S.innerText = h.lang.get(
+                          _.innerText = h.lang.get(
                             "account.recover.reset.error.mismatch",
                           );
                       } else
-                        S.innerText = h.lang.get(
+                        _.innerText = h.lang.get(
                           "account.recover.reset.error.no_account",
                         );
                     }));
@@ -8927,15 +8999,15 @@ var c_hasPressedCtrlRKey = false;
                   this.muzzleFlashDisplayTime > e &&
                     this.weapon.muzzleFlashParticle)
                 ) {
-                  var _ = n.imgCoords[this.weapon.muzzleFlashParticle];
+                  var S = n.imgCoords[this.weapon.muzzleFlashParticle];
                   for (w = 0; w < 15; w++)
                     ((h.globalAlpha = 0.8 - ((1.7 * (e + w)) % 10) * 0.08),
                       h.drawImage(
                         a.imgs.miscSheet,
-                        _.x,
-                        _.y,
-                        _.w,
-                        _.h,
+                        S.x,
+                        S.y,
+                        S.w,
+                        S.h,
                         (d +
                           Math.cos(2 * Math.PI * (w / 20)) *
                             ((1.7 * (e + w)) % 10) *
@@ -8948,10 +9020,10 @@ var c_hasPressedCtrlRKey = false;
                             0.066 -
                           this.game.cameraY) *
                           this.game.FIELD_SIZE,
-                        _.w *
+                        S.w *
                           this.game.SCALE_FACTOR *
                           (2.2 - ((1.7 * (e + w)) % 10) * 0.1),
-                        _.h *
+                        S.h *
                           this.game.SCALE_FACTOR *
                           (2.2 - ((1.7 * (e + w)) % 10) * 0.1),
                       ));
@@ -8966,7 +9038,7 @@ var c_hasPressedCtrlRKey = false;
                       this.weapon.muzzleFlashLight2)
                   )
                     for (w = 0; w < 5; w++) {
-                      var S = Math.random() * Math.PI * 2,
+                      var _ = Math.random() * Math.PI * 2,
                         b = 0.09 * Math.random(),
                         C = Math.random() * Math.PI * 2,
                         I = 0.34 * Math.random();
@@ -8981,8 +9053,8 @@ var c_hasPressedCtrlRKey = false;
                           return Math.max(0, 0.5 - 0.025 * e);
                         },
                         age: 20 * (1.7 + Math.random()),
-                        r0: Math.cos(S),
-                        r1: Math.sin(S),
+                        r0: Math.cos(_),
+                        r1: Math.sin(_),
                         r2: b,
                         xFunction: function (e) {
                           return e * this.r0 * this.r2;
@@ -9002,8 +9074,8 @@ var c_hasPressedCtrlRKey = false;
                             return Math.max(0, 0.5 - 0.025 * e);
                           },
                           age: 20 * (1.7 + Math.random()),
-                          r0: Math.cos(S),
-                          r1: Math.sin(S),
+                          r0: Math.cos(_),
+                          r1: Math.sin(_),
                           r2: b,
                           xFunction: function (e) {
                             return e * this.r0 * this.r2;
@@ -9015,7 +9087,7 @@ var c_hasPressedCtrlRKey = false;
                     }
                   if (this.weapon.hitLight1 && this.weapon.hitLight2)
                     for (w = 0; w < 5; w++) {
-                      ((S = Math.random() * Math.PI * 2),
+                      ((_ = Math.random() * Math.PI * 2),
                         (b = 0.09 * Math.random()),
                         (C = Math.random() * Math.PI * 2),
                         (I = 0.34 * Math.random()));
@@ -9030,8 +9102,8 @@ var c_hasPressedCtrlRKey = false;
                           return Math.max(0, 0.5 - 0.025 * e);
                         },
                         age: 20 * (1.7 + Math.random()),
-                        r0: Math.cos(S),
-                        r1: Math.sin(S),
+                        r0: Math.cos(_),
+                        r1: Math.sin(_),
                         r2: b,
                         xFunction: function (e) {
                           return e * this.r0 * this.r2;
@@ -9051,8 +9123,8 @@ var c_hasPressedCtrlRKey = false;
                             return Math.max(0, 0.5 - 0.025 * e);
                           },
                           age: 20 * (1.7 + Math.random()),
-                          r0: Math.cos(S),
-                          r1: Math.sin(S),
+                          r0: Math.cos(_),
+                          r1: Math.sin(_),
                           r2: b,
                           xFunction: function (e) {
                             return e * this.r0 * this.r2;
@@ -9139,8 +9211,8 @@ var c_hasPressedCtrlRKey = false;
           x = i(9085),
           v = i(9178),
           w = i(7982),
-          _ = i(1337),
-          S = i(2978),
+          S = i(1337),
+          _ = i(2978),
           b = i(8117),
           C = i(6214),
           I = i(7604),
@@ -9296,12 +9368,12 @@ var c_hasPressedCtrlRKey = false;
               t.measureText(i).width > y)
             ) {
               for (
-                var x = i.split(" "), v = x[0], w = void 0, _ = 1;
-                t.measureText(v).width <= y && _ < x.length;
+                var x = i.split(" "), v = x[0], w = void 0, S = 1;
+                t.measureText(v).width <= y && S < x.length;
               )
-                ((w = v), (v = v + " " + x[_]), _++);
+                ((w = v), (v = v + " " + x[S]), S++);
               ((p = w || v),
-                x.splice(0, Math.max(_ - 1, 1)),
+                x.splice(0, Math.max(S - 1, 1)),
                 x.length > 0 &&
                   void 0 !== m &&
                   (f += e(
@@ -9320,17 +9392,17 @@ var c_hasPressedCtrlRKey = false;
                     g,
                   )));
             }
-            var S = t.measureText(p).width,
+            var _ = t.measureText(p).width,
               b = Math.floor(o),
               C = Math.floor(r);
             if (d && void 0 !== m) {
               var I = b;
               ("center" === l
-                ? (I -= (S + 6) / 2)
-                : "right" === l && (I -= S + 6),
+                ? (I -= (_ + 6) / 2)
+                : "right" === l && (I -= _ + 6),
                 (t.globalAlpha = h),
                 (t.fillStyle = d),
-                t.fillRect(I, C - 0.9 * m, S + 6, 1.1 * m));
+                t.fillRect(I, C - 0.9 * m, _ + 6, 1.1 * m));
             }
             return (
               h && (t.globalAlpha = h),
@@ -9358,7 +9430,7 @@ var c_hasPressedCtrlRKey = false;
             (x.Sound.playSound("click"),
               (k.style.display = "none"),
               h.playerData.authLevel >= o.AUTH_LEVEL.PLAYER &&
-                S.resourceBar.show(),
+                _.resourceBar.show(),
               (f.root.game = new c.Game(u.map1)),
               $(),
               y.rankInGame.hide(),
@@ -9492,8 +9564,8 @@ var c_hasPressedCtrlRKey = false;
           B = document.getElementById("friendsContainer"),
           O = document.getElementById("levelUp"),
           R = document.getElementById("openChest"),
-          H = document.getElementById("ladderDiv"),
-          U = document.getElementById("result"),
+          U = document.getElementById("ladderDiv"),
+          H = document.getElementById("result"),
           G = document.getElementById("respawn"),
           W = document.getElementById("ingameEmotesDiv"),
           z = document.getElementById("rankInGame"),
@@ -9525,9 +9597,9 @@ var c_hasPressedCtrlRKey = false;
               ")",
             )),
             (R.style.transform = "scale(".concat(t / 600, ")")),
-            (H.style.transform = "scale(".concat(t / 800, ")")),
-            (H.style.top = D.getBoundingClientRect().bottom + 10 + "px"),
-            (U.style.transform = "translate(-50%, 0%) scale(".concat(
+            (U.style.transform = "scale(".concat(t / 800, ")")),
+            (U.style.top = D.getBoundingClientRect().bottom + 10 + "px"),
+            (H.style.transform = "translate(-50%, 0%) scale(".concat(
               t / 700,
               ")",
             )),
@@ -9693,7 +9765,7 @@ var c_hasPressedCtrlRKey = false;
               (e.onchange = function () {
                 var t = e.files[0];
                 if (t) {
-                  _.optionsScreen.hideWindow();
+                  S.optionsScreen.hideWindow();
                   var i = new FileReader();
                   (i.readAsText(t),
                     (i.onload = function (e) {
@@ -9803,7 +9875,7 @@ var c_hasPressedCtrlRKey = false;
           (t.logout = function () {
             (x.Sound.playSound("click"),
               p.Network.send("logout"),
-              S.resourceBar.hide(),
+              _.resourceBar.hide(),
               (h.playerData.name = ""),
               (h.playerData.authLevel = o.AUTH_LEVEL.GUEST),
               (h.playerData.lvl = 1),
@@ -10648,11 +10720,11 @@ var c_hasPressedCtrlRKey = false;
                     x = u - 20 * h,
                     v = !1,
                     w = 0,
-                    _ = 0;
+                    S = 0;
                   if (this.flameDeath && !this.flameDeathAndNowBouncing) {
-                    var S = e - this.dieAt;
-                    ((w = Math.min(S / 50, 0.9)),
-                      S < 10 * (this.path.length - 1) &&
+                    var _ = e - this.dieAt;
+                    ((w = Math.min(_ / 50, 0.9)),
+                      _ < 10 * (this.path.length - 1) &&
                         (m = Math.floor((0.6 * e) % 8)));
                   } else if (this.dieAt || this.bouncePoints.length > 0)
                     (this.x !== this.x0
@@ -10716,10 +10788,10 @@ var c_hasPressedCtrlRKey = false;
                   }
                   (this.flameDeathAndNowBouncing && (w = 0.9),
                     this.hitUntil >= e &&
-                      (_ = Math.random() < 0.5 ? 0.95 : 0.1));
+                      (S = Math.random() < 0.5 ? 0.95 : 0.1));
                   var T = this.direction;
                   this.laserHitUntil >= e &&
-                    ((_ = 0.95), (T = this.lockDirection));
+                    ((S = 0.95), (T = this.lockDirection));
                   var E = this.getVanishingAlpha();
                   ((l.globalAlpha = 0.4 * E),
                     l.drawImage(o.imgs.shadow, f, x, 32 * h, 32 * h),
@@ -10830,8 +10902,8 @@ var c_hasPressedCtrlRKey = false;
                         32 * h * this.specialScale,
                         32 * h * this.specialScale,
                       ),
-                      _ > 0 &&
-                        ((l.globalAlpha = _),
+                      S > 0 &&
+                        ((l.globalAlpha = S),
                         l.drawImage(
                           o.imgs.miscSheetWhite,
                           R.x + 32 * O,
@@ -10848,7 +10920,7 @@ var c_hasPressedCtrlRKey = false;
                     this.lastTickFire + 12 > this._game.ticksCounter &&
                     !this.flameDeath
                   ) {
-                    var H = this._game.ticksCounter - this.lastTickFire;
+                    var U = this._game.ticksCounter - this.lastTickFire;
                     if (
                       ((T = (0, d.getDirectionFromAgle)(
                         this.x,
@@ -10868,7 +10940,7 @@ var c_hasPressedCtrlRKey = false;
                           32 * h,
                         ),
                         (l.globalAlpha = 1));
-                      N = H <= 4 ? 0 : 1;
+                      N = U <= 4 ? 0 : 1;
                       ((f = g - (this.frameW / 2) * h * this.specialScale),
                         (x =
                           u -
@@ -10886,8 +10958,8 @@ var c_hasPressedCtrlRKey = false;
                           this.frameW * h * this.specialScale,
                           this.frameW * h * this.specialScale,
                         ),
-                        _ > 0 &&
-                          ((l.globalAlpha = _),
+                        S > 0 &&
+                          ((l.globalAlpha = S),
                           l.drawImage(
                             this._specialImgWhite,
                             N * this.frameW,
@@ -10915,16 +10987,16 @@ var c_hasPressedCtrlRKey = false;
                         ),
                         this._drawBossBody(
                           l,
-                          Math.min(5 + H, 9),
+                          Math.min(5 + U, 9),
                           T,
                           g,
                           u,
                           y,
                           h,
-                          _,
+                          S,
                         ));
                     else {
-                      O = H < 4 ? 0 : 256;
+                      O = U < 4 ? 0 : 256;
                       ((m = 2),
                         l.drawImage(
                           o.legs[this.legs],
@@ -10937,8 +11009,8 @@ var c_hasPressedCtrlRKey = false;
                           32 * h,
                           32 * h,
                         ),
-                        _ > 0 &&
-                          ((l.globalAlpha = _),
+                        S > 0 &&
+                          ((l.globalAlpha = S),
                           l.drawImage(
                             o.legsWhite[this.legs],
                             32 * m,
@@ -10974,8 +11046,8 @@ var c_hasPressedCtrlRKey = false;
                             32 * h,
                             32 * h,
                           ),
-                        _ > 0 &&
-                          ((l.globalAlpha = _),
+                        S > 0 &&
+                          ((l.globalAlpha = S),
                           l.drawImage(
                             o.headsWhite[this.head + 1],
                             32 * T + O,
@@ -11005,8 +11077,8 @@ var c_hasPressedCtrlRKey = false;
                     ((l.globalAlpha = 0.4 * E),
                       l.drawImage(o.imgs.shadow, f, x + 4 * h, 32 * h, 32 * h),
                       (l.globalAlpha = 1));
-                    var U = this.isBug ? 0.9 : 0.6;
-                    N = 3 === m ? 0 : Math.floor(e * U) % this.moveFrames;
+                    var H = this.isBug ? 0.9 : 0.6;
+                    N = 3 === m ? 0 : Math.floor(e * H) % this.moveFrames;
                     if (
                       ((f = g - (this.frameW / 2) * h * this.specialScale),
                       (x =
@@ -11035,8 +11107,8 @@ var c_hasPressedCtrlRKey = false;
                           G,
                           G,
                         ),
-                        _ > 0 &&
-                          ((l.globalAlpha = _),
+                        S > 0 &&
+                          ((l.globalAlpha = S),
                           l.drawImage(
                             this._specialImgWhite,
                             N * this.frameW,
@@ -11062,8 +11134,8 @@ var c_hasPressedCtrlRKey = false;
                         this.frameW * h * this.specialScale,
                         this.frameW * h * this.specialScale,
                       ),
-                        _ > 0 &&
-                          ((l.globalAlpha = _),
+                        S > 0 &&
+                          ((l.globalAlpha = S),
                           l.drawImage(
                             this._specialImgWhite,
                             N * this.frameW + this.frameOffset,
@@ -11089,8 +11161,8 @@ var c_hasPressedCtrlRKey = false;
                           32 * h,
                           32 * h,
                         ),
-                        _ > 0 &&
-                          ((l.globalAlpha = _),
+                        S > 0 &&
+                          ((l.globalAlpha = S),
                           l.drawImage(
                             o.legsWhite[this.legs],
                             32 * m,
@@ -11111,7 +11183,7 @@ var c_hasPressedCtrlRKey = false;
                           u,
                           y + ((m % 2) * h) / 2,
                           h,
-                          _,
+                          S,
                         ))
                       : (l.drawImage(
                           o.legs[this.legs],
@@ -11138,8 +11210,8 @@ var c_hasPressedCtrlRKey = false;
                             32 * h,
                           ),
                           (l.globalAlpha = 1)),
-                        _ > 0 &&
-                          ((l.globalAlpha = _),
+                        S > 0 &&
+                          ((l.globalAlpha = S),
                           l.drawImage(
                             o.legsWhite[this.legs],
                             32 * m,
@@ -11201,8 +11273,8 @@ var c_hasPressedCtrlRKey = false;
                               32 * h,
                             ),
                           (l.globalAlpha = 1)),
-                        _ > 0 &&
-                          ((l.globalAlpha = _),
+                        S > 0 &&
+                          ((l.globalAlpha = S),
                           l.drawImage(
                             o.headsWhite[this.head],
                             32 * T,
@@ -11252,8 +11324,8 @@ var c_hasPressedCtrlRKey = false;
                             32 * h,
                           ),
                           (l.globalAlpha = 1)),
-                        _ > 0 &&
-                          ((l.globalAlpha = _),
+                        S > 0 &&
+                          ((l.globalAlpha = S),
                           l.drawImage(
                             o.imgs.handsWhite,
                             32 * m,
@@ -12224,7 +12296,11 @@ var c_hasPressedCtrlRKey = false;
       3599: (e, t, i) => {
         "use strict";
         (Object.defineProperty(t, "__esModule", { value: !0 }),
-          (t.MAP_TYPE_SETTINGS = t.SURVIVAL_ENABLED = t.MAP_TYPE = void 0));
+          (t.MAP_TYPE_SETTINGS =
+            t.SURVIVAL_ON_SERVER =
+            t.SURVIVAL_ENABLED =
+            t.MAP_TYPE =
+              void 0));
         var a,
           n = i(8890);
         (!(function (e) {
@@ -12237,6 +12313,7 @@ var c_hasPressedCtrlRKey = false;
             (e[(e.SURVIVAL = 6)] = "SURVIVAL"));
         })((a = t.MAP_TYPE || (t.MAP_TYPE = {}))),
           (t.SURVIVAL_ENABLED = !1),
+          (t.SURVIVAL_ON_SERVER = !0),
           (t.MAP_TYPE_SETTINGS = []),
           (t.MAP_TYPE_SETTINGS[a.DEATHMATCH] = {
             id: a.DEATHMATCH,
@@ -12708,8 +12785,8 @@ var c_hasPressedCtrlRKey = false;
           x = document.getElementById("inputLegacyName"),
           v = document.getElementById("inputLegacyPass"),
           w = document.getElementById("inputLegacyNewName"),
-          _ = document.getElementById("legacySubmit"),
-          S = document.getElementById("inputUserEmailRecover"),
+          S = document.getElementById("legacySubmit"),
+          _ = document.getElementById("inputUserEmailRecover"),
           b = document.getElementById("recSubmit"),
           C = document.getElementById("recoverTips"),
           I = document.getElementById("recoverIsLegacy"),
@@ -12776,7 +12853,7 @@ var c_hasPressedCtrlRKey = false;
               M.classList.remove("labelButtonStandardTabActivated"),
               k.classList.add("labelButtonStandardTab"),
               k.classList.remove("labelButtonStandardTabActivated"),
-              _.classList.remove("disabled"),
+              S.classList.remove("disabled"),
               (N.innerText = ""));
           },
           showRecover: function () {
@@ -12799,7 +12876,7 @@ var c_hasPressedCtrlRKey = false;
             ((h.style.display = "none"), l.homeScreen.render());
           },
           commitLegacyLogin: function () {
-            if (!_.classList.contains("disabled")) {
+            if (!S.classList.contains("disabled")) {
               var e = x.value,
                 t = v.value,
                 i = w.value;
@@ -12819,7 +12896,7 @@ var c_hasPressedCtrlRKey = false;
                   ),
                   null
                 );
-              (_.classList.add("disabled"), (N.innerText = ""));
+              (S.classList.add("disabled"), (N.innerText = ""));
               for (var a = 0; a < 36; a++) {
                 var n = document.createElement("span");
                 ((n.innerText = "."), N.appendChild(n), B());
@@ -12879,7 +12956,7 @@ var c_hasPressedCtrlRKey = false;
             if (
               !C.innerText.includes(s.lang.get("account.recover.processing"))
             ) {
-              var e = S.value,
+              var e = _.value,
                 t = I.checked;
               return (0, a.validateMail)(e)
                 ? (n.api.recoverAccount(e, t),
@@ -12907,7 +12984,7 @@ var c_hasPressedCtrlRKey = false;
           (x.onsubmit = t.loginScreen.commitLegacyLogin),
           (v.onsubmit = t.loginScreen.commitLegacyLogin),
           (w.onsubmit = t.loginScreen.commitLegacyLogin),
-          (_.onclick = t.loginScreen.commitLegacyLogin),
+          (S.onclick = t.loginScreen.commitLegacyLogin),
           (d.onsubmit = t.loginScreen.commitLogin),
           (m.onsubmit = t.loginScreen.commitLogin),
           (c.onclick = t.loginScreen.commitLogin),
@@ -12915,7 +12992,7 @@ var c_hasPressedCtrlRKey = false;
           (p.onsubmit = t.loginScreen.commitReg),
           (y.onsubmit = t.loginScreen.commitReg),
           (f.onclick = t.loginScreen.commitReg),
-          (S.onsubmit = t.loginScreen.commitRecover),
+          (_.onsubmit = t.loginScreen.commitRecover),
           (b.onclick = t.loginScreen.commitRecover),
           (M.onclick = t.loginScreen.showLogin),
           (T.onclick = t.loginScreen.showReg),
@@ -13473,10 +13550,10 @@ var c_hasPressedCtrlRKey = false;
             0 === d &&
               0 === m &&
               ((d = 0.01), (m = 0.01), (c = 0.01), (g = 0.02));
-            var _ = Math.sqrt(d * d + m * m);
+            var S = Math.sqrt(d * d + m * m);
             return {
-              x: (d *= g / _),
-              y: (m *= g / _),
+              x: (d *= g / S),
+              y: (m *= g / S),
               z: c,
               sound: u,
               volume: p,
@@ -13980,8 +14057,8 @@ var c_hasPressedCtrlRKey = false;
                   1 -
                   0.7 *
                     (Math.cos(this._game.ticksCounter / 100) / Math.PI + 0.5);
-                for (var _ = 0, S = t.players; _ < S.length; _++) {
-                  var b = S[_],
+                for (var S = 0, _ = t.players; S < _.length; S++) {
+                  var b = _[S],
                     C = -1;
                   if (t.type.zombies)
                     for (var I = 0, M = t.interface_.top3; I < M.length; I++) {
@@ -14817,7 +14894,14 @@ var c_hasPressedCtrlRKey = false;
               (e.nfo = "nfo"),
               (e.DropFlag = "dfx"),
               (e.Hello = "hello"),
-              (e.ReplayMap = "rMap"));
+              (e.ReplayMap = "rMap"),
+              (e.MapEditorList = "medList"),
+              (e.MapEditorLoad = "medLoad"),
+              (e.MapEditorSave = "medSave"),
+              (e.MapEditorError = "medErr"),
+              (e.SurvivalEnd = "svEnd"),
+              (e.SurvivalRanking = "svRank"),
+              (e.UnityOutdated = "unityOld"));
           })(t.NetworkCmd || (t.NetworkCmd = {})),
           (t.UPD_BINARY_TAG = 117),
           (t.UPD_BINARY_VERSION = 1),
@@ -14849,6 +14933,7 @@ var c_hasPressedCtrlRKey = false;
             t.spawnParamsOf =
             t.buildingTypes =
             t.NEST_ZOMBIE_LIMIT =
+            t.NEST_LEVEL_SCALE_MAX =
             t.NEST_LEVEL_SCALE =
             t.NEST_LEVEL_SPEED =
             t.NEST_LEVEL_DMG =
@@ -14880,10 +14965,11 @@ var c_hasPressedCtrlRKey = false;
             }
           }),
           (t.DEFAULT_UNIT_RADIUS = 10),
-          (t.NEST_LEVEL_HP = 1.12),
-          (t.NEST_LEVEL_DMG = 1.08),
-          (t.NEST_LEVEL_SPEED = 1.04),
-          (t.NEST_LEVEL_SCALE = 1.025),
+          (t.NEST_LEVEL_HP = 1.1),
+          (t.NEST_LEVEL_DMG = 1.065),
+          (t.NEST_LEVEL_SPEED = 1.03),
+          (t.NEST_LEVEL_SCALE = 1.02),
+          (t.NEST_LEVEL_SCALE_MAX = 1.5),
           (t.NEST_ZOMBIE_LIMIT = 60),
           (t.buildingTypes = [
             {
@@ -18979,7 +19065,7 @@ var c_hasPressedCtrlRKey = false;
           x = 0,
           v = 0,
           w = 0,
-          _ = (function () {
+          S = (function () {
             function e() {}
             return (
               (e.show = function () {
@@ -19419,7 +19505,7 @@ var c_hasPressedCtrlRKey = false;
               e
             );
           })();
-        t.Skin_ = _;
+        t.Skin_ = S;
       },
       5764: (e, t, i) => {
         "use strict";
@@ -19478,8 +19564,8 @@ var c_hasPressedCtrlRKey = false;
           x = i(6894),
           v = i(1893),
           w = i(9773),
-          _ = "playerProfileScreen",
-          S = function (e) {
+          S = "playerProfileScreen",
+          _ = function (e) {
             if (!e.online)
               return (function (e) {
                 var t = parseInt(e || "");
@@ -19715,15 +19801,15 @@ var c_hasPressedCtrlRKey = false;
                 spawnTime: "<span class='highlightedNum'>" + u + "</span>",
               }),
             );
-            var v = S(i),
-              _ =
+            var v = _(i),
+              S =
                 p.lang.get("profile.last_online.label", {
                   lastOnline: i.online
                     ? v
                     : "<span class='highlightedNum'>" + v + "</span>",
                 }) ||
                 "Last online: <span class='highlightedNum'>" + v + "</span>";
-            (l.Dom.createElement("div", e, void 0, "largeHalf", _),
+            (l.Dom.createElement("div", e, void 0, "largeHalf", S),
               n &&
                 e
                   .querySelector(".changeNick")
@@ -19882,7 +19968,7 @@ var c_hasPressedCtrlRKey = false;
               t.playerProfileScreen.renderPlayerDescription_(l, o),
               t.playerProfileScreen.renderOperationsButtons_(l, o),
               n.appendChild(l),
-              (0, v.showPopup)(_, {
+              (0, v.showPopup)(S, {
                 theme: "light",
                 content: n,
                 onClose: function () {
@@ -19903,7 +19989,7 @@ var c_hasPressedCtrlRKey = false;
               );
           },
           hide: function () {
-            (0, v.hidePopup)(_);
+            (0, v.hidePopup)(S);
           },
         };
         t._refreshFriendStatus = function (e, t, i, a) {
@@ -22624,8 +22710,8 @@ var c_hasPressedCtrlRKey = false;
           x = g.querySelector(".gameInfo .score"),
           v = g.querySelector(".gameInfo .score .value"),
           w = g.querySelector(".gameInfo .souls"),
-          _ = g.querySelector(".gameInfo .souls .value"),
-          S = g.querySelector(".gameInfo .kills .value"),
+          S = g.querySelector(".gameInfo .souls .value"),
+          _ = g.querySelector(".gameInfo .kills .value"),
           b = g.querySelector(".gameInfo .deaths .value"),
           C = g.querySelector(".gameInfo .eloDM"),
           I = g.querySelector(".gameInfo .eloDM .value"),
@@ -22689,11 +22775,11 @@ var c_hasPressedCtrlRKey = false;
                   d.root.game.type.souls
                     ? ((x.style.display = "none"),
                       (w.style.display = ""),
-                      (_.innerHTML = e.souls))
+                      (S.innerHTML = e.souls))
                     : ((x.style.display = ""),
                       (w.style.display = "none"),
                       (v.innerHTML = e.elo)),
-                  (S.innerHTML = e.kills),
+                  (_.innerHTML = e.kills),
                   (b.innerHTML = e.deaths),
                   d.root.game.type.deathmatchElo && !isNaN(e.eloDMChange))
                 ) {
@@ -22948,15 +23034,15 @@ var c_hasPressedCtrlRKey = false;
                   this.weapon === o.weapons[8])
                 ) {
                   for (
-                    var _ = this.x + 5.5 * this.drawLenX,
-                      S = this.y + 5.5 * this.drawLenY,
+                    var S = this.x + 5.5 * this.drawLenX,
+                      _ = this.y + 5.5 * this.drawLenY,
                       b = 0;
                     b < 5;
                     b++
                   )
                     new f.Sprite(this.game, {
-                      x: _ + 0.3 * Math.random() - 0.15,
-                      y: S - this.game.SHOT_HEIGHT + 0.3 * Math.random() - 0.15,
+                      x: S + 0.3 * Math.random() - 0.15,
+                      y: _ - this.game.SHOT_HEIGHT + 0.3 * Math.random() - 0.15,
                       img: m.imgCoords.dust1,
                       scaleFunction: function (e) {
                         return this.r1 - 0.01 * e;
@@ -22988,8 +23074,8 @@ var c_hasPressedCtrlRKey = false;
                     });
                   for (b = 1; b < 3; b++)
                     new f.Sprite(this.game, {
-                      x: _ + 0.3 * Math.random() - 0.15,
-                      y: S - this.game.SHOT_HEIGHT + 0.3 * Math.random() - 0.15,
+                      x: S + 0.3 * Math.random() - 0.15,
+                      y: _ - this.game.SHOT_HEIGHT + 0.3 * Math.random() - 0.15,
                       img: m.imgCoords.dust1,
                       scaleFunction: function (e) {
                         return this.r1 - 0.01 * e;
@@ -23021,8 +23107,8 @@ var c_hasPressedCtrlRKey = false;
                     });
                   for (b = 1; b < 3; b++)
                     new f.Sprite(this.game, {
-                      x: _ + 0.3 * Math.random() - 0.15,
-                      y: S - this.game.SHOT_HEIGHT + 0.3 * Math.random() - 0.15,
+                      x: S + 0.3 * Math.random() - 0.15,
+                      y: _ - this.game.SHOT_HEIGHT + 0.3 * Math.random() - 0.15,
                       img: m.imgCoords.dust2,
                       scaleFunction: function (e) {
                         return this.r1 - 0.01 * e;
@@ -23053,8 +23139,8 @@ var c_hasPressedCtrlRKey = false;
                       },
                     });
                   new f.Sprite(this.game, {
-                    x: _,
-                    y: S - this.game.SHOT_HEIGHT,
+                    x: S,
+                    y: _ - this.game.SHOT_HEIGHT,
                     img: m.imgCoords.light_yellow,
                     scaleFunction: function (e) {
                       return 5;
@@ -23063,10 +23149,10 @@ var c_hasPressedCtrlRKey = false;
                   });
                 }
                 if (this.weapon.isRocket) {
-                  for (_ = this.x, S = this.y, b = 0; b < 5; b++)
+                  for (S = this.x, _ = this.y, b = 0; b < 5; b++)
                     new f.Sprite(this.game, {
-                      x: _ + 0.3 * Math.random() - 0.15,
-                      y: S - this.game.SHOT_HEIGHT + 0.3 * Math.random() - 0.15,
+                      x: S + 0.3 * Math.random() - 0.15,
+                      y: _ - this.game.SHOT_HEIGHT + 0.3 * Math.random() - 0.15,
                       img: m.imgCoords.dust1,
                       scaleFunction: function (e) {
                         return this.r1 - 0.01 * e;
@@ -23099,9 +23185,9 @@ var c_hasPressedCtrlRKey = false;
                   if (!this.weapon.noRocketEffects)
                     for (b = 1; b < 3; b++)
                       new f.Sprite(this.game, {
-                        x: _ + 0.3 * Math.random() - 0.15,
+                        x: S + 0.3 * Math.random() - 0.15,
                         y:
-                          S -
+                          _ -
                           this.game.SHOT_HEIGHT +
                           0.3 * Math.random() -
                           0.15,
@@ -23137,9 +23223,9 @@ var c_hasPressedCtrlRKey = false;
                   if (!this.weapon.noRocketEffects)
                     for (b = 1; b < 3; b++)
                       new f.Sprite(this.game, {
-                        x: _ + 0.3 * Math.random() - 0.15,
+                        x: S + 0.3 * Math.random() - 0.15,
                         y:
-                          S -
+                          _ -
                           this.game.SHOT_HEIGHT +
                           0.3 * Math.random() -
                           0.15,
@@ -23216,8 +23302,8 @@ var c_hasPressedCtrlRKey = false;
                         },
                       });
                   new f.Sprite(this.game, {
-                    x: _,
-                    y: S - this.game.SHOT_HEIGHT,
+                    x: S,
+                    y: _ - this.game.SHOT_HEIGHT,
                     img: m.imgCoords[
                       this.weapon.spawnLight
                         ? this.weapon.spawnLight
@@ -23742,15 +23828,15 @@ var c_hasPressedCtrlRKey = false;
                     )
                       return;
                   }
-                  var _ = 50 * ((0 + r - l) / 2 - r),
-                    S = 50 * ((0 + s - h) / 2 - s);
+                  var S = 50 * ((0 + r - l) / 2 - r),
+                    _ = 50 * ((0 + s - h) / 2 - s);
                   if (
                     ((l = 50 * (0 - r)),
                     (h = 50 * (0 - s)),
                     this.weapon.normalProjectile)
                   ) {
                     for (
-                      var b = S > _ ? 1 : 0, C = _ > S ? 1 : 0, I = 0;
+                      var b = _ > S ? 1 : 0, C = S > _ ? 1 : 0, I = 0;
                       I < 9;
                       I++
                     )
@@ -23763,8 +23849,8 @@ var c_hasPressedCtrlRKey = false;
                         },
                         age: 10 + 30 * Math.random(),
                         r1: 0.6 * Math.random() + 0.7,
-                        r2: 0.6 * _ + 0.8 * Math.random() - 0.4,
-                        r3: 0.6 * S + 0.8 * Math.random() - 0.4,
+                        r2: 0.6 * S + 0.8 * Math.random() - 0.4,
+                        r3: 0.6 * _ + 0.8 * Math.random() - 0.4,
                         r4: 1 * Math.random() + 0.5,
                         zFunction: function (e) {
                           return (
@@ -23801,9 +23887,9 @@ var c_hasPressedCtrlRKey = false;
                         age: 20 + 10 * Math.random(),
                         r1: 0.6 * Math.random() + 0.7,
                         r2:
-                          (0.6 * _ + 0.4 * Math.random() - 0.2) * ((M + 1) / 3),
-                        r3:
                           (0.6 * S + 0.4 * Math.random() - 0.2) * ((M + 1) / 3),
+                        r3:
+                          (0.6 * _ + 0.4 * Math.random() - 0.2) * ((M + 1) / 3),
                         r4: 0.2 * Math.random() + 0.7,
                         xFunction: function (e) {
                           return (-5 / (0.9 * e + 2.5) + 2) * this.r2 * 0.5;
@@ -23971,8 +24057,8 @@ var c_hasPressedCtrlRKey = false;
                         f = 0.12 * Math.sin(y * e * 1.5);
                       ((l += (p * f) / y), (d += (u * f) / y));
                       var x = m.imgCoords.fire5,
-                        _ = l - 0.7 * this.drawLenX,
-                        S = d - 0.7 * this.drawLenY,
+                        S = l - 0.7 * this.drawLenX,
+                        _ = d - 0.7 * this.drawLenY,
                         b =
                           0.9 *
                           this.game.SCALE_FACTOR *
@@ -23984,17 +24070,17 @@ var c_hasPressedCtrlRKey = false;
                           x.y,
                           x.w,
                           x.h,
-                          (_ - this.game.cameraX) * this.game.FIELD_SIZE -
+                          (S - this.game.cameraX) * this.game.FIELD_SIZE -
                             (x.w / 2) * b,
-                          (S - this.game.cameraY) * this.game.FIELD_SIZE -
+                          (_ - this.game.cameraY) * this.game.FIELD_SIZE -
                             (x.h / 2) * b,
                           x.w * b,
                           x.h * b,
                         ),
                         (s.globalAlpha = 1),
                         (x = m.imgCoords.fire4),
-                        (_ = l - 1.05 * this.drawLenX),
-                        (S = d - 1.05 * this.drawLenY),
+                        (S = l - 1.05 * this.drawLenX),
+                        (_ = d - 1.05 * this.drawLenY),
                         (b =
                           0.9 *
                           this.game.SCALE_FACTOR *
@@ -24006,9 +24092,9 @@ var c_hasPressedCtrlRKey = false;
                           x.y,
                           x.w,
                           x.h,
-                          (_ - this.game.cameraX) * this.game.FIELD_SIZE -
+                          (S - this.game.cameraX) * this.game.FIELD_SIZE -
                             (x.w / 2) * b,
-                          (S - this.game.cameraY) * this.game.FIELD_SIZE -
+                          (_ - this.game.cameraY) * this.game.FIELD_SIZE -
                             (x.h / 2) * b,
                           x.w * b,
                           x.h * b,
@@ -24273,8 +24359,8 @@ var c_hasPressedCtrlRKey = false;
           x = document.getElementById("clanBG"),
           v = document.getElementById("clanCreateBG"),
           w = y.querySelector(".clanTag"),
-          _ = y.querySelector(".clanName"),
-          S = y.querySelector(".elo"),
+          S = y.querySelector(".clanName"),
+          _ = y.querySelector(".elo"),
           b = y.querySelector(".membersCount"),
           C = y.querySelector(".clanDescription"),
           I = document.getElementById("leaveButton"),
@@ -24307,8 +24393,8 @@ var c_hasPressedCtrlRKey = false;
               (F.style.display = ""),
               (x.style.display = ""),
               (w.innerText = e.tag),
-              (_.innerText = e.name),
-              (S.innerText = e.elo.toString()),
+              (S.innerText = e.name),
+              (_.innerText = e.elo.toString()),
               (b.innerText = e.countMembers.toString()),
               (C.innerText = e.description),
               (T.style.visibility =
@@ -24461,8 +24547,8 @@ var c_hasPressedCtrlRKey = false;
           (A.onclick = t.clanMain.showApps));
         var O = document.getElementById("clanCreateBG"),
           R = document.getElementById("createClanNameInput"),
-          H = document.getElementById("createClanTagInput"),
-          U = document.getElementById("createClanDescTextarea");
+          U = document.getElementById("createClanTagInput"),
+          H = document.getElementById("createClanDescTextarea");
         ((document.getElementById("clanCreateGold").innerText =
           a.CONST.CLAN_CREATION_GOLD_COST.toString()),
           (t.clanMain_create = {
@@ -24471,7 +24557,7 @@ var c_hasPressedCtrlRKey = false;
                 "CREATE CLAN",
                 m.lang.get("clanMain.create.confirm.content", {
                   gold: a.CONST.CLAN_CREATION_GOLD_COST,
-                  clanName: H.value,
+                  clanName: U.value,
                 }),
                 t.clanMain_create._create,
               );
@@ -24484,7 +24570,7 @@ var c_hasPressedCtrlRKey = false;
                       m.lang.get("clanMain.create.error.insufficient"),
                     )
                   : s.Network.send(
-                      "createClan$" + H.value + "$" + R.value + "$" + U.value,
+                      "createClan$" + U.value + "$" + R.value + "$" + H.value,
                     ));
             },
             onCreate: function () {
@@ -24526,7 +24612,7 @@ var c_hasPressedCtrlRKey = false;
               (l.root.currentClan.name = z.value),
               (l.root.currentClan.description = Y.value),
               (C.innerText = Y.value),
-              (_.innerText = z.value),
+              (S.innerText = z.value),
               t.clanMain_mine.back());
           },
           leave: function () {
@@ -24901,6 +24987,18 @@ var c_hasPressedCtrlRKey = false;
                 else if ("cure" === arr[0])
                   root_1.root.game.cureTick = parseInt(arr[1]);
                 else if ("playerList" === arr[0]) UI_1.UI.showPlayerList(arr);
+                else if (arr[0] === Protocol_2.NetworkCmd.SurvivalRanking)
+                  try {
+                    UI_1.UI.showSurvivalList(
+                      JSON.parse(
+                        msg.slice(
+                          Protocol_2.NetworkCmd.SurvivalRanking.length + 1,
+                        ),
+                      ),
+                    );
+                  } catch (e) {
+                    console.log(e);
+                  }
                 else if ("playerSearch" === arr[0])
                   UI_1.UI.showPlayerSearchResult(arr);
                 else if ("lvlUp" === arr[0]) UI_1.UI.lvlUp(arr);
@@ -25335,8 +25433,8 @@ var c_hasPressedCtrlRKey = false;
           x = i(1893),
           v = null,
           w = -1,
-          _ = [],
-          S = [];
+          S = [],
+          _ = [];
         t.roomCreateScreen = {
           renderGameModeSwitcher_: function (e) {
             var i = document.createElement("div");
@@ -25522,14 +25620,14 @@ var c_hasPressedCtrlRKey = false;
               e.appendChild(i));
           },
           listInit_: function () {
-            S.length = 0;
-            for (var e = null, i = 0; i < _.length; i++) {
+            _.length = 0;
+            for (var e = null, i = 0; i < S.length; i++) {
               i % 3 == 0 &&
                 ((e = document.createElement("div")).className = "mapListRow");
               var a = document.createElement("div");
               a.className = "mapListCell";
-              var n = t.roomCreateScreen.listCreateOne_(a, _[i]);
-              (S.push(n),
+              var n = t.roomCreateScreen.listCreateOne_(a, S[i]);
+              (_.push(n),
                 e.appendChild(a),
                 i % 3 == 2 &&
                   (document
@@ -25539,11 +25637,11 @@ var c_hasPressedCtrlRKey = false;
             }
             (null !== e &&
               document.getElementById("domTableMapListBody").appendChild(e),
-              _.length > 0 && t.roomCreateScreen.selectMap_(_[0].mapId, !0));
+              S.length > 0 && t.roomCreateScreen.selectMap_(S[0].mapId, !0));
           },
           listClear_: function () {
             ((document.getElementById("domTableMapListBody").innerHTML = ""),
-              (S.length = 0));
+              (_.length = 0));
           },
           listCreateOne_: function (e, i) {
             var a,
@@ -25631,13 +25729,13 @@ var c_hasPressedCtrlRKey = false;
               s.Network.send("req-map-list-4-create$" + v));
           },
           setNewMaps: function (e) {
-            ((_ = e),
+            ((S = e),
               (document.getElementById("domTableMapListBody").style.display =
                 "block"),
               (document.getElementById("mapListLoading").style.display =
                 "none"),
               document.getElementById("domLoadingIndicator").stopAnimation(),
-              _.forEach(function (e) {
+              S.forEach(function (e) {
                 e.mode = v;
               }),
               t.roomCreateScreen.listInit_());
@@ -25661,7 +25759,7 @@ var c_hasPressedCtrlRKey = false;
             }
           },
           getMapNodeById_: function (e) {
-            for (var t = 0, i = S; t < i.length; t++) {
+            for (var t = 0, i = _; t < i.length; t++) {
               var a = i[t];
               if (a.dataset.slayOneMapId == e.toString()) return a;
             }
@@ -25995,7 +26093,7 @@ var c_hasPressedCtrlRKey = false;
                         x,
                         v = e - this.tickOfBirth,
                         w = Math.max(0, Math.min(1, 1 - v / 9)),
-                        _ =
+                        S =
                           ((f = this.seed + Math.floor(2 * e)),
                           (x = (1664525 * f + 1013904223) >>> 0),
                           function () {
@@ -26004,7 +26102,7 @@ var c_hasPressedCtrlRKey = false;
                               4294967296
                             );
                           }),
-                        S = w * (0.75 + 0.25 * _()),
+                        _ = w * (0.75 + 0.25 * S()),
                         b = -p / y,
                         C = u / y,
                         I = Math.floor((Math.min(d, c) - a) * i) / i,
@@ -26026,7 +26124,7 @@ var c_hasPressedCtrlRKey = false;
                     ) {
                       var P = F / L,
                         N = Math.sin(P * Math.PI),
-                        D = 2 * (_() - 0.5) * Math.min(0.55, 0.18 * y) * N;
+                        D = 2 * (S() - 0.5) * Math.min(0.55, 0.18 * y) * N;
                       A.push(
                         (d + u * P + b * D - I) * i,
                         (m + p * P + C * D - M) * i,
@@ -26038,9 +26136,9 @@ var c_hasPressedCtrlRKey = false;
                     for (
                       var B = 0,
                         O = [
-                          [4.5, "rgba(90, 160, 255, " + 0.18 * S + ")"],
-                          [2, "rgba(150, 210, 255, " + 0.5 * S + ")"],
-                          [1, "rgba(255, 255, 255, " + S + ")"],
+                          [4.5, "rgba(90, 160, 255, " + 0.18 * _ + ")"],
+                          [2, "rgba(150, 210, 255, " + 0.5 * _ + ")"],
+                          [1, "rgba(255, 255, 255, " + _ + ")"],
                         ];
                       B < O.length;
                       B++
@@ -26054,23 +26152,23 @@ var c_hasPressedCtrlRKey = false;
                         k.lineTo(A[F], A[F + 1]);
                       k.stroke();
                     }
-                    var H = 1 + Math.floor(2 * _());
+                    var U = 1 + Math.floor(2 * S());
                     ((k.lineWidth = 1),
-                      (k.strokeStyle = "rgba(190, 225, 255, " + 0.6 * S + ")"));
-                    for (var U = 0; U < H; U++) {
-                      var G = 1 + Math.floor(_() * (L - 1)),
+                      (k.strokeStyle = "rgba(190, 225, 255, " + 0.6 * _ + ")"));
+                    for (var H = 0; H < U; H++) {
+                      var G = 1 + Math.floor(S() * (L - 1)),
                         W = A[2 * G],
                         z = A[2 * G + 1],
-                        Y = _() < 0.5 ? -1 : 1,
-                        q = (0.3 + 0.5 * _()) * i;
+                        Y = S() < 0.5 ? -1 : 1,
+                        q = (0.3 + 0.5 * S()) * i;
                       (k.beginPath(), k.moveTo(W, z));
                       for (var j = 0; j < 3; j++)
                         ((W +=
                           (((u / y) * 0.4 + b * Y) * q) / 3 +
-                          0.15 * (_() - 0.5) * i),
+                          0.15 * (S() - 0.5) * i),
                           (z +=
                             (((p / y) * 0.4 + C * Y) * q) / 3 +
-                            0.15 * (_() - 0.5) * i),
+                            0.15 * (S() - 0.5) * i),
                           k.lineTo(W, z));
                       k.stroke();
                     }
@@ -26084,7 +26182,7 @@ var c_hasPressedCtrlRKey = false;
                       X++
                     ) {
                       var V = Z[X],
-                        K = 7.2 * (0.8 + 0.3 * _()),
+                        K = 7.2 * (0.8 + 0.3 * S()),
                         $ = k.createRadialGradient(
                           V[0],
                           V[1],
@@ -26095,7 +26193,7 @@ var c_hasPressedCtrlRKey = false;
                         );
                       ($.addColorStop(
                         0,
-                        "rgba(200, 230, 255, " + 0.55 * S + ")",
+                        "rgba(200, 230, 255, " + 0.55 * _ + ")",
                       ),
                         $.addColorStop(1, "rgba(90, 160, 255, 0)"),
                         (k.fillStyle = $),
@@ -27710,10 +27808,10 @@ var c_hasPressedCtrlRKey = false;
             e
           );
         })();
-        function _(e) {
+        function S(e) {
           return e instanceof w ? e.native : e;
         }
-        function S() {
+        function _() {
           for (
             var e = CanvasRenderingContext2D.prototype,
               t = function (t) {
@@ -28491,8 +28589,8 @@ var c_hasPressedCtrlRKey = false;
               x,
               v,
               w,
-              _,
               S,
+              _,
               b,
               C,
               I,
@@ -28511,12 +28609,12 @@ var c_hasPressedCtrlRKey = false;
                   (T[k + 1] = 0 === L ? s : 1 === L ? h : 2 === L ? m : g),
                   (T[k + 2] = 0 === L || 3 === L ? u : y),
                   (T[k + 3] = L < 2 ? p : f),
-                  (E[k + 4] = 0 === L ? S : 1 === L ? b : 2 === L ? C : I),
+                  (E[k + 4] = 0 === L ? _ : 1 === L ? b : 2 === L ? C : I),
                   (T[k + 5] = M),
                   (T[k + 6] = x),
                   (T[k + 7] = v),
                   (T[k + 8] = w),
-                  (T[k + 9] = _),
+                  (T[k + 9] = S),
                   (k += a));
               this._n++;
             }),
@@ -28597,12 +28695,12 @@ var c_hasPressedCtrlRKey = false;
                 x = u.b * d,
                 v = u.c * m,
                 w = u.d * m,
-                _ = a / t,
-                S = o / i,
+                S = a / t,
+                _ = o / i,
                 b = (a + r) / t,
                 C = (o + s) / i,
-                I = _,
-                M = S,
+                I = S,
+                M = _,
                 T = b,
                 E = C;
               if (n && 0 === g) {
@@ -28616,8 +28714,8 @@ var c_hasPressedCtrlRKey = false;
                     (x *= 1 + 2 * L),
                     (v *= 1 + 2 * A),
                     (w *= 1 + 2 * A));
-                  var F = (b - _) * L,
-                    P = (C - S) * A;
+                  var F = (b - S) * L,
+                    P = (C - _) * A;
                   ((I -= F), (T += F), (M -= P), (E += P));
                 }
               }
@@ -28638,8 +28736,8 @@ var c_hasPressedCtrlRKey = false;
                 M,
                 T,
                 E,
-                _,
                 S,
+                _,
                 b,
                 C,
                 c,
@@ -29320,16 +29418,16 @@ var c_hasPressedCtrlRKey = false;
                       v < 0 && ((f += v), (v = -v)),
                       g < 0 && ((m += g), (g = -g)),
                       u < 0 && ((c += u), (u = -u)));
-                    var _,
-                      S = g / x,
+                    var S,
+                      _ = g / x,
                       b = u / v;
                     if (
-                      (y < 0 && ((m -= y * S), (g += y * S), (x += y), (y = 0)),
+                      (y < 0 && ((m -= y * _), (g += y * _), (x += y), (y = 0)),
                       f < 0 && ((c -= f * b), (u += f * b), (v += f), (f = 0)),
                       y + x > d.w)
                     )
-                      ((x -= _ = y + x - d.w), (g -= _ * S));
-                    if (f + v > d.h) ((v -= _ = f + v - d.h), (u -= _ * b));
+                      ((x -= S = y + x - d.w), (g -= S * _));
+                    if (f + v > d.h) ((v -= S = f + v - d.h), (u -= S * b));
                     if (!(x <= 0 || v <= 0)) {
                       this._prep(h.blend, h.smooth);
                       var C = p(h.alpha);
@@ -29374,9 +29472,9 @@ var c_hasPressedCtrlRKey = false;
                               k - M * I,
                               L - E,
                               A - k,
-                              m + (E - y) * S,
+                              m + (E - y) * _,
                               c + (k - f) * b,
-                              (L - E) * S,
+                              (L - E) * _,
                               (A - k) * b,
                               C,
                               32,
@@ -29863,13 +29961,13 @@ var c_hasPressedCtrlRKey = false;
                     v = e[2 * h + 1];
                   if (t || (0 !== h && h !== o - 1)) {
                     var w = (h - 1 + r) % r,
-                      _ = h % r;
-                    ((p = -l[w] - l[_]), (y = s[w] + s[_]));
-                    var S = Math.sqrt(p * p + y * y);
-                    if (S < 1e-6) ((p = -l[_]), (y = s[_]));
+                      S = h % r;
+                    ((p = -l[w] - l[S]), (y = s[w] + s[S]));
+                    var _ = Math.sqrt(p * p + y * y);
+                    if (_ < 1e-6) ((p = -l[S]), (y = s[S]));
                     else {
-                      y /= S;
-                      var b = (p /= S) * -l[_] + y * s[_];
+                      y /= _;
+                      var b = (p /= _) * -l[S] + y * s[S];
                       f = i / Math.max(b, 1 / 4);
                     }
                   } else {
@@ -29966,10 +30064,10 @@ var c_hasPressedCtrlRKey = false;
                 v = Math.min(this._w, Math.ceil(h + r)) - f,
                 w = Math.min(this._h, Math.ceil(d + r)) - x;
               if (v > 0 && w > 0) {
-                var S = this._subs,
+                var _ = this._subs,
                   b = this._raster(v, w, function (o) {
                     (o.setTransform(1, 0, 0, 1, -f, -x), o.beginPath());
-                    for (var r = 0, s = S; r < s.length; r++) {
+                    for (var r = 0, s = _; r < s.length; r++) {
                       var l = s[r];
                       if (!(l.p.length < 2)) {
                         o.moveTo(l.p[0], l.p[1]);
@@ -29980,7 +30078,7 @@ var c_hasPressedCtrlRKey = false;
                     }
                     (o.setTransform(i.a, i.b, i.c, i.d, i.e - f, i.f - x),
                       e
-                        ? ((o.strokeStyle = null !== a ? "#fff" : _(n)),
+                        ? ((o.strokeStyle = null !== a ? "#fff" : S(n)),
                           (o.lineWidth = i.lineWidth),
                           (o.lineCap = i.lineCap),
                           (o.lineJoin = i.lineJoin),
@@ -29988,7 +30086,7 @@ var c_hasPressedCtrlRKey = false;
                           o.setLineDash(i.dash),
                           (o.lineDashOffset = i.dashOffset),
                           o.stroke())
-                        : ((o.fillStyle = null !== a ? "#fff" : _(n)),
+                        : ((o.fillStyle = null !== a ? "#fff" : S(n)),
                           o.fill(t)));
                   });
                 null !== b &&
@@ -30086,21 +30184,21 @@ var c_hasPressedCtrlRKey = false;
                 ) {
                   var v = this._measSync().measureText(t),
                     w = 2 + f,
-                    S = -(v.actualBoundingBoxLeft + w),
+                    _ = -(v.actualBoundingBoxLeft + w),
                     b = v.actualBoundingBoxRight + w,
                     C = -(v.actualBoundingBoxAscent + w),
                     I = v.actualBoundingBoxDescent + w,
                     M = [
-                      o.a * S + o.c * C,
+                      o.a * _ + o.c * C,
                       o.a * b + o.c * C,
                       o.a * b + o.c * I,
-                      o.a * S + o.c * I,
+                      o.a * _ + o.c * I,
                     ],
                     T = [
-                      o.b * S + o.d * C,
+                      o.b * _ + o.d * C,
                       o.b * b + o.d * C,
                       o.b * b + o.d * I,
-                      o.b * S + o.d * I,
+                      o.b * _ + o.d * I,
                     ],
                     E = Math.floor(g + Math.min(M[0], M[1], M[2], M[3])),
                     k = Math.floor(y + Math.min(T[0], T[1], T[2], T[3])),
@@ -30120,7 +30218,7 @@ var c_hasPressedCtrlRKey = false;
                       (i.textBaseline = o.textBaseline),
                       (i.direction = o.direction),
                       e
-                        ? ((i.strokeStyle = null !== r ? "#fff" : _(s)),
+                        ? ((i.strokeStyle = null !== r ? "#fff" : S(s)),
                           (i.lineWidth = o.lineWidth),
                           (i.lineJoin = o.lineJoin),
                           (i.lineCap = o.lineCap),
@@ -30128,7 +30226,7 @@ var c_hasPressedCtrlRKey = false;
                           void 0 !== n
                             ? i.strokeText(t, 0, 0, n)
                             : i.strokeText(t, 0, 0))
-                        : ((i.fillStyle = null !== r ? "#fff" : _(s)),
+                        : ((i.fillStyle = null !== r ? "#fff" : S(s)),
                           void 0 !== n
                             ? i.fillText(t, 0, 0, n)
                             : i.fillText(t, 0, 0)));
@@ -30234,7 +30332,7 @@ var c_hasPressedCtrlRKey = false;
               return (
                 M.parentNode.insertBefore(t, M),
                 (M.style.opacity = "0"),
-                S(),
+                _(),
                 a
               );
             } catch (e) {
@@ -31054,15 +31152,15 @@ var c_hasPressedCtrlRKey = false;
                       void (this.isMine && this._drawBlink(e, x, v))
                     );
                   }
-                  var _ = e - this.tickOfBirth;
-                  if (_ < 25)
+                  var S = e - this.tickOfBirth;
+                  if (S < 25)
                     for (
-                      var S = 0, b = this.lightPillarsTop;
-                      S < b.length;
-                      S++
+                      var _ = 0, b = this.lightPillarsTop;
+                      _ < b.length;
+                      _++
                     ) {
-                      var C = b[S];
-                      this.updateAndDrawPillar(C, _);
+                      var C = b[_];
+                      this.updateAndDrawPillar(C, S);
                     }
                   c.globalAlpha = 1;
                   var I = this.game.SCALE_FACTOR * this.imgScale,
@@ -31095,7 +31193,7 @@ var c_hasPressedCtrlRKey = false;
                       (this.y + this.yOffset / 16 - 0.2 - this.game.cameraY) *
                         this.game.FIELD_SIZE +
                       (8 - M.h) * I;
-                  ((c.globalAlpha = _ < 8 ? Math.max(_ / 8, 0) : 1),
+                  ((c.globalAlpha = S < 8 ? Math.max(S / 8, 0) : 1),
                     c.drawImage(
                       u.imgs.miscSheet,
                       M.x,
@@ -31219,14 +31317,14 @@ var c_hasPressedCtrlRKey = false;
                         ));
                     }
                   }
-                  if (_ < 25)
+                  if (S < 25)
                     for (
                       var O = 0, R = this.lightPillarsBottom;
                       O < R.length;
                       O++
                     ) {
                       C = R[O];
-                      this.updateAndDrawPillar(C, _);
+                      this.updateAndDrawPillar(C, S);
                     }
                   if (((c.globalAlpha = 1), this.ability === a.abilities[0])) {
                     for (
@@ -31251,20 +31349,20 @@ var c_hasPressedCtrlRKey = false;
                         );
                       this.particles.length < this.countParticles;
                     ) {
-                      var H = Math.random() * Math.PI * 2;
+                      var U = Math.random() * Math.PI * 2;
                       this.particles.push({
-                        x: Math.sin(H) * this.aoe * Math.random() + this.x,
-                        y: Math.cos(H) * this.aoe * Math.random() + this.y,
+                        x: Math.sin(U) * this.aoe * Math.random() + this.x,
+                        y: Math.cos(U) * this.aoe * Math.random() + this.y,
                         tickOfCreation: e,
                         tickOfDeath: e + 40 * Math.random() + 20,
                         speed: (0.5 * Math.random() + 0.35) / 1e3,
                       });
                     }
                     c.lineWidth = this.game.SCALE_FACTOR;
-                    for (var U = 0; U < this.particles.length; U++) {
-                      var G = this.particles[U];
+                    for (var H = 0; H < this.particles.length; H++) {
+                      var G = this.particles[H];
                       if (G.tickOfDeath <= e)
-                        (this.particles.splice(U, 1), U--);
+                        (this.particles.splice(H, 1), H--);
                       else {
                         var W = 50 * (e - G.tickOfCreation),
                           z = (G.x - this.game.cameraX) * this.game.FIELD_SIZE,
@@ -31336,18 +31434,18 @@ var c_hasPressedCtrlRKey = false;
                       (c.strokeStyle = "rgba(0, 0, 0, 1)"),
                       (c.lineWidth = V));
                     for (
-                      U = h.CONST.HP_SEPERATOR_AMOUNT;
-                      U < this.maxHP &&
+                      H = h.CONST.HP_SEPERATOR_AMOUNT;
+                      H < this.maxHP &&
                       this.maxHP < h.CONST.HP_SEPERATOR_HIDE_FROM;
-                      U += h.CONST.HP_SEPERATOR_AMOUNT
+                      H += h.CONST.HP_SEPERATOR_AMOUNT
                     )
                       (c.beginPath(),
                         c.moveTo(
-                          o + 1 * V + (U / this.maxHP) * (K - 2) * V,
+                          o + 1 * V + (H / this.maxHP) * (K - 2) * V,
                           l + 5 * V,
                         ),
                         c.lineTo(
-                          o + 1 * V + (U / this.maxHP) * (K - 2) * V,
+                          o + 1 * V + (H / this.maxHP) * (K - 2) * V,
                           l + 7 * V,
                         ),
                         c.stroke());
@@ -31468,7 +31566,7 @@ var c_hasPressedCtrlRKey = false;
                 (v.innerText = w),
                 void 0 !== d[x])
               ) {
-                var _ =
+                var S =
                   ((o = d[x].x),
                   (m = d[x].y),
                   (c = d[x].w),
@@ -31479,15 +31577,15 @@ var c_hasPressedCtrlRKey = false;
                   (y.height = g),
                   y.getContext("2d").drawImage(u, o, m, c, g, 0, 0, c, g),
                   y);
-                ((_.className = "hotkeyImg"), v.appendChild(_));
+                ((S.className = "hotkeyImg"), v.appendChild(S));
               }
-              var S = document.createElement("button");
-              (S.setAttribute("data-key", x),
-                (S.className = "hotkey_button withClickSound"),
-                (S.id = "hotkey_" + x),
-                (S.innerText = (0, r.getKeyName)(r.commandKeys[x])),
-                (S.onclick = s.UI.changeHotkey1),
-                v.appendChild(S));
+              var _ = document.createElement("button");
+              (_.setAttribute("data-key", x),
+                (_.className = "hotkey_button withClickSound"),
+                (_.id = "hotkey_" + x),
+                (_.innerText = (0, r.getKeyName)(r.commandKeys[x])),
+                (_.onclick = s.UI.changeHotkey1),
+                v.appendChild(_));
             }
             (i.appendChild(f),
               (0, h.showPopup)(p, {
@@ -31590,8 +31688,8 @@ var c_hasPressedCtrlRKey = false;
           x = document.getElementById("chatDiv"),
           v = document.getElementById("chatDivContentInner"),
           w = document.getElementById("chatDivInput"),
-          _ = document.getElementById("chatDivTitle"),
-          S = document.getElementById("friendListFriendsButton"),
+          S = document.getElementById("chatDivTitle"),
+          _ = document.getElementById("friendListFriendsButton"),
           b = document.getElementById("friendListPendingButton"),
           C = document.getElementById("friendListFriendsButtonCount"),
           I = document.getElementById("friendListPendingButtonCount"),
@@ -31678,7 +31776,7 @@ var c_hasPressedCtrlRKey = false;
                   (h.clanSpan.style.display =
                     i.fUpd.clan_tag.length > 0 ? "" : "none")),
                 void 0 !== i.fUpd.serverIndex &&
-                  (h.serverTextSpan.innerText = U(i.fUpd.serverIndex)),
+                  (h.serverTextSpan.innerText = H(i.fUpd.serverIndex)),
                 void 0 !== i.fUpd.online &&
                   h.chatParticipant.isOnline !== i.fUpd.online &&
                   ((h.chatParticipant.isOnline = i.fUpd.online),
@@ -31756,7 +31854,7 @@ var c_hasPressedCtrlRKey = false;
               i = L.find(function (e) {
                 return e.friend.chatParticipant.id === t;
               });
-            void 0 !== i && ((N = i), (i.countUnreadMessages = 0), H());
+            void 0 !== i && ((N = i), (i.countUnreadMessages = 0), U());
           }),
           window.addEventListener("friendChatClosed", function (e) {
             var t = e.detail;
@@ -31789,10 +31887,10 @@ var c_hasPressedCtrlRKey = false;
                 null !== A && (A.close(), (A = null)),
                 (F = null),
                 (N = null),
-                (_.innerHTML = ""),
+                (S.innerHTML = ""),
                 (v.innerHTML = ""),
                 Z(),
-                H(),
+                U(),
                 window.dispatchEvent(new CustomEvent("chatAuthReset")),
                 t.socialService.connectGuest());
             },
@@ -31807,7 +31905,7 @@ var c_hasPressedCtrlRKey = false;
                 }));
             },
           }));
-        var H = function () {
+        var U = function () {
             for (var e = 0, t = L; e < t.length; e++) {
               var i = t[e];
               ((i.countUnreadMessagesSpan.innerText =
@@ -31818,7 +31916,7 @@ var c_hasPressedCtrlRKey = false;
                 i.countUnreadMessages);
             }
           },
-          U = function (e) {
+          H = function (e) {
             return (e in m.SERVERS ? m.SERVERS[e] : m.SERVERS[0]).name;
           },
           G = function (e, t) {
@@ -31923,7 +32021,7 @@ var c_hasPressedCtrlRKey = false;
                   (0, c.setChatMessageContent)(y, (0, d.censorProfanity)(e.m)),
                   r.appendChild(y),
                   N === n || (e.h && !e.u) || n.countUnreadMessages++,
-                  H(),
+                  U(),
                   o && (n.div.scrollTop = n.div.scrollHeight));
               }
             }
@@ -31978,7 +32076,7 @@ var c_hasPressedCtrlRKey = false;
                   j(h, !0),
                   w.focus(),
                   (v.scrollTop = v.scrollHeight),
-                  H());
+                  U());
               }),
               L.push(h),
               h
@@ -31996,7 +32094,7 @@ var c_hasPressedCtrlRKey = false;
               (e.countUnreadMessages = 0),
               z(e),
               X(e, !0),
-              t || _.prepend(e.titleDiv));
+              t || S.prepend(e.titleDiv));
           },
           X = function (e, t) {
             window.dispatchEvent(
@@ -32020,10 +32118,10 @@ var c_hasPressedCtrlRKey = false;
               (A.send(JSON.stringify(i)), (w.value = ""));
             }
           }),
-          (S.onclick = function () {
-            S.classList.contains("background") &&
+          (_.onclick = function () {
+            _.classList.contains("background") &&
               (r.Sound.playSound("click"),
-              S.classList.remove("background"),
+              _.classList.remove("background"),
               b.classList.add("background"),
               Z());
           }),
@@ -32031,7 +32129,7 @@ var c_hasPressedCtrlRKey = false;
             b.classList.contains("background") &&
               (r.Sound.playSound("click"),
               b.classList.remove("background"),
-              S.classList.add("background"),
+              _.classList.add("background"),
               Z());
           }));
         var Z = function () {
@@ -32090,11 +32188,11 @@ var c_hasPressedCtrlRKey = false;
                 f.appendChild(g.div);
               }
             }
-            for (var x = 0, v = 0, w = 0, _ = k; w < _.length; w++) {
-              var S = _[w];
-              S.chatParticipant.isOnline && S.status === n.FriendStatus.Friends
+            for (var x = 0, v = 0, w = 0, S = k; w < S.length; w++) {
+              var _ = S[w];
+              _.chatParticipant.isOnline && _.status === n.FriendStatus.Friends
                 ? x++
-                : S.status === n.FriendStatus.RequestReceived && v++;
+                : _.status === n.FriendStatus.RequestReceived && v++;
             }
             if (
               ((C.innerText = x.toString()),
@@ -32157,7 +32255,7 @@ var c_hasPressedCtrlRKey = false;
                 a.nameColors[200],
             );
             p.appendChild(w);
-            var _ = (function (e) {
+            var S = (function (e) {
                 var t = document.createElement("span");
                 t.className = "friendServer";
                 var i = document.createElement("span");
@@ -32167,16 +32265,16 @@ var c_hasPressedCtrlRKey = false;
                 var n = document.createElement("span");
                 return (
                   (n.className = "friendServerText"),
-                  (n.innerText = U(e)),
+                  (n.innerText = H(e)),
                   t.appendChild(i),
                   t.appendChild(n),
                   t.appendChild(a),
                   [t, n]
                 );
               })(null !== (s = e.serverIndex) && void 0 !== s ? s : 0),
-              S = _[0],
-              b = _[1];
-            g.appendChild(S);
+              _ = S[0],
+              b = S[1];
+            g.appendChild(_);
             var C = {
               chatParticipant: {
                 id: e.id,
@@ -32192,7 +32290,7 @@ var c_hasPressedCtrlRKey = false;
               clanSpan: x,
               clanTextSpan: v,
               nameSpan: w,
-              serverSpan: S,
+              serverSpan: _,
               serverTextSpan: b,
               onlineImg: u,
               status:
@@ -32208,7 +32306,7 @@ var c_hasPressedCtrlRKey = false;
               (M.onclick = function () {
                 r.Sound.playSound("click");
                 var e = q(C);
-                (j(e), (y.style.display = "none"), H());
+                (j(e), (y.style.display = "none"), U());
               }),
               I.appendChild(M));
             var T = document.createElement("button");
@@ -32333,8 +32431,8 @@ var c_hasPressedCtrlRKey = false;
           x = i(4092),
           v = i(1671),
           w = i(212),
-          _ = i(4949),
-          S = i(6543),
+          S = i(4949),
+          _ = i(6543),
           b = i(518),
           C = i(3625),
           I = i(614),
@@ -32351,8 +32449,8 @@ var c_hasPressedCtrlRKey = false;
           B = i(9319),
           O = i(7028),
           R = i(7899),
-          H = i(217),
-          U = i(6507),
+          U = i(217),
+          H = i(6507),
           G = i(1799),
           W = i(5572),
           z = i(5633),
@@ -33109,9 +33207,9 @@ var c_hasPressedCtrlRKey = false;
                       v < w.length;
                       v++
                     ) {
-                      var _ = w[v].getContext("2d");
-                      ((_.globalAlpha = n),
-                        _.drawImage(
+                      var S = w[v].getContext("2d");
+                      ((S.globalAlpha = n),
+                        S.drawImage(
                           a.imgs.miscSheet,
                           A.imgCoords.soot.x,
                           A.imgCoords.soot.y,
@@ -33126,7 +33224,7 @@ var c_hasPressedCtrlRKey = false;
                           A.imgCoords.soot.w,
                           A.imgCoords.soot.h,
                         ),
-                        (_.globalAlpha = 1));
+                        (S.globalAlpha = 1));
                     }
                 }
               }),
@@ -33777,14 +33875,14 @@ var c_hasPressedCtrlRKey = false;
                   m++
                 ) {
                   if (
-                    !(S = c[m]).type.ground &&
-                    !S.type.movable &&
-                    !S.type.blockVision
+                    !(_ = c[m]).type.ground &&
+                    !_.type.movable &&
+                    !_.type.blockVision
                   ) {
-                    var g = S.type;
-                    S.y + (null !== (t = g.h) && void 0 !== t ? t : 0) - 1 ===
+                    var g = _.type;
+                    _.y + (null !== (t = g.h) && void 0 !== t ? t : 0) - 1 ===
                       e &&
-                      (n.push(S),
+                      (n.push(_),
                       (o = Math.max(o, g.img.h)),
                       g.img2 && (r = 2));
                   }
@@ -33875,22 +33973,22 @@ var c_hasPressedCtrlRKey = false;
                 }
                 for (var x = [], v = 1; v <= r; v++) {
                   var w = document.createElement("canvas"),
-                    _ = w.getContext("2d", (0, re.worldSourceCtxSettings)());
+                    S = w.getContext("2d", (0, re.worldSourceCtxSettings)());
                   ((w.width = 16 * (this.map.x + 24)), (w.height = o));
                   for (h = 0; h < n.length; h++) {
-                    var S,
+                    var _,
                       b =
-                        "img" + v in (g = (S = n[h]).type)
+                        "img" + v in (g = (_ = n[h]).type)
                           ? g["img" + v]
                           : g.img,
                       C = Math.floor(
-                        16 * (S.x + 12) +
+                        16 * (_.x + 12) +
                           (16 * (null !== (i = g.w) && void 0 !== i ? i : 0) -
                             b.w) /
                             2,
                       ),
                       I = Math.floor(o - b.h);
-                    (_.drawImage(
+                    (S.drawImage(
                       a.imgs.tileSheet,
                       b.x,
                       b.y,
@@ -34268,17 +34366,17 @@ var c_hasPressedCtrlRKey = false;
                   );
                 if (y[f.corpses])
                   for (
-                    var w = this._initSegment(y, f.corpses), _ = 0;
-                    _ < w.length - 2;
-                    _ += 3
+                    var w = this._initSegment(y, f.corpses), S = 0;
+                    S < w.length - 2;
+                    S += 3
                   ) {
-                    var S = parseFloat(w[_]) / o.CONST.TRANSMUL,
-                      b = parseFloat(w[_ + 1]) / o.CONST.TRANSMUL;
+                    var _ = parseFloat(w[S]) / o.CONST.TRANSMUL,
+                      b = parseFloat(w[S + 1]) / o.CONST.TRANSMUL;
                     this.addCorpses(
                       new x.Corpse(
                         this,
-                        parseInt(w[_ + 2]),
-                        S,
+                        parseInt(w[S + 2]),
+                        _,
                         b,
                         0,
                         !1,
@@ -34289,102 +34387,102 @@ var c_hasPressedCtrlRKey = false;
                 ((this.players.length = 0), (this.zombies.length = 0));
                 var C = this._initSegment(y, f.players);
                 "" === C[0] && C.shift();
-                for (_ = 0; _ < C.length - 5; _ += a) {
-                  ((S = parseFloat(C[_ + 1]) / o.CONST.TRANSMUL),
-                    (b = parseFloat(C[_ + 2]) / o.CONST.TRANSMUL));
-                  var I = parseFloat(C[_ + 9]) / o.CONST.TRANSMUL,
-                    M = parseFloat(C[_ + 10]) / o.CONST.TRANSMUL,
-                    T = "1" === C[_ + 22],
-                    E = "1" === C[_ + 23],
-                    k = "1" === C[_ + 24],
-                    L = parseInt(C[_ + 17]),
-                    A = parseInt(C[_ + 27]);
+                for (S = 0; S < C.length - 5; S += a) {
+                  ((_ = parseFloat(C[S + 1]) / o.CONST.TRANSMUL),
+                    (b = parseFloat(C[S + 2]) / o.CONST.TRANSMUL));
+                  var I = parseFloat(C[S + 9]) / o.CONST.TRANSMUL,
+                    M = parseFloat(C[S + 10]) / o.CONST.TRANSMUL,
+                    T = "1" === C[S + 22],
+                    E = "1" === C[S + 23],
+                    k = "1" === C[S + 24],
+                    L = parseInt(C[S + 17]),
+                    A = parseInt(C[S + 27]);
                   (a <= 26 &&
                     ((A = 2), 4 === L ? (A = 100) : L >= 6 && (A = 200)),
                     this.players.push(
-                      new H.Player(
+                      new U.Player(
                         this,
-                        parseInt(C[_]),
-                        S,
+                        parseInt(C[S]),
+                        _,
                         b,
-                        C[_ + 3],
-                        parseFloat(C[_ + 4]),
-                        parseFloat(C[_ + 5]),
-                        parseInt(C[_ + 6]),
-                        parseInt(C[_ + 7]),
-                        parseInt(C[_ + 8]),
+                        C[S + 3],
+                        parseFloat(C[S + 4]),
+                        parseFloat(C[S + 5]),
+                        parseInt(C[S + 6]),
+                        parseInt(C[S + 7]),
+                        parseInt(C[S + 8]),
                         I,
                         M,
-                        parseInt(C[_ + 11]),
-                        parseInt(C[_ + 12]),
-                        "1" === C[_ + 13],
-                        parseFloat(C[_ + 14]),
-                        parseFloat(C[_ + 15]),
-                        C[_ + 16],
+                        parseInt(C[S + 11]),
+                        parseInt(C[S + 12]),
+                        "1" === C[S + 13],
+                        parseFloat(C[S + 14]),
+                        parseFloat(C[S + 15]),
+                        C[S + 16],
                         L,
-                        parseFloat(C[_ + 18]),
-                        parseFloat(C[_ + 19]),
-                        parseFloat(C[_ + 20]),
-                        parseInt(C[_ + 21]),
+                        parseFloat(C[S + 18]),
+                        parseFloat(C[S + 19]),
+                        parseFloat(C[S + 20]),
+                        parseInt(C[S + 21]),
                         T,
                         E,
                         k,
-                        parseInt(C[_ + 25]),
+                        parseInt(C[S + 25]),
                         A,
                       ),
                     ));
                 }
                 var F = this._initSegment(y, f.zombies);
-                for (_ = 0; _ + 11 < F.length; _ += 12) {
-                  ((S = parseFloat(F[_ + 1]) / o.CONST.TRANSMUL),
-                    (b = parseFloat(F[_ + 2]) / o.CONST.TRANSMUL),
-                    (I = parseFloat(F[_ + 4]) / o.CONST.TRANSMUL),
-                    (M = parseFloat(F[_ + 5]) / o.CONST.TRANSMUL));
+                for (S = 0; S + 11 < F.length; S += 12) {
+                  ((_ = parseFloat(F[S + 1]) / o.CONST.TRANSMUL),
+                    (b = parseFloat(F[S + 2]) / o.CONST.TRANSMUL),
+                    (I = parseFloat(F[S + 4]) / o.CONST.TRANSMUL),
+                    (M = parseFloat(F[S + 5]) / o.CONST.TRANSMUL));
                   this.zombies.push(
                     new ne.Zombie(
                       this,
-                      parseInt(F[_]),
-                      S,
+                      parseInt(F[S]),
+                      _,
                       b,
-                      parseFloat(F[_ + 3]),
+                      parseFloat(F[S + 3]),
                       I,
                       M,
-                      parseFloat(F[_ + 6]),
-                      parseFloat(F[_ + 7]),
-                      parseFloat(F[_ + 8]),
-                      parseFloat(F[_ + 9]),
+                      parseFloat(F[S + 6]),
+                      parseFloat(F[S + 7]),
+                      parseFloat(F[S + 8]),
+                      parseFloat(F[S + 9]),
                       0,
-                      F[_ + 10],
-                      parseInt(F[_ + 11]) || 0,
+                      F[S + 10],
+                      parseInt(F[S + 11]) || 0,
                     ),
                   );
                 }
                 var P = this._initSegment(y, f.items);
-                for (_ = 0; _ < P.length - 1; _ += 2)
+                for (S = 0; S < P.length - 1; S += 2)
                   for (d = 0; d < h.length; d++)
-                    h[d].id === parseInt(P[_]) &&
+                    h[d].id === parseInt(P[S]) &&
                       ((h[d].isActive = !1),
                       (h[d].respawnAt =
-                        this.ticksCounter + parseInt(P[_ + 1]) - 2),
+                        this.ticksCounter + parseInt(P[S + 1]) - 2),
                       (d = h.length));
                 var D = this._initSegment(y, f.objects);
-                for (_ = 0; _ < D.length - 5; _ += 10) {
-                  var O = D[_ + 9].split("_"),
-                    U = parseInt(O[0]),
+                for (S = 0; S < D.length - 5; S += 10) {
+                  var O = D[S + 9].split("_"),
+                    H = parseInt(O[0]),
                     Y = O.length > 1 ? parseInt(O[1]) : void 0;
                   this.objects.push(
                     new R.Object_(
                       this,
-                      parseInt(D[_]),
-                      this.getPlayerFromID(parseInt(D[_ + 4])),
-                      n.abilities[parseInt(D[_ + 3])],
-                      parseFloat(D[_ + 1]),
-                      parseFloat(D[_ + 2]),
-                      parseFloat(D[_ + 5]),
-                      parseFloat(D[_ + 6]),
-                      parseInt(D[_ + 7]),
-                      parseFloat(D[_ + 8]),
-                      U,
+                      parseInt(D[S]),
+                      this.getPlayerFromID(parseInt(D[S + 4])),
+                      n.abilities[parseInt(D[S + 3])],
+                      parseFloat(D[S + 1]),
+                      parseFloat(D[S + 2]),
+                      parseFloat(D[S + 5]),
+                      parseFloat(D[S + 6]),
+                      parseInt(D[S + 7]),
+                      parseFloat(D[S + 8]),
+                      H,
                       0,
                       0,
                       Y,
@@ -34393,21 +34491,21 @@ var c_hasPressedCtrlRKey = false;
                 }
                 if (y[5]) {
                   var j = this._initSegment(y, f.movable);
-                  for (_ = 0; _ < j.length - 5; _ += 7) {
-                    ((S = parseFloat(j[_ + 1]) / o.CONST.TRANSMUL),
-                      (b = parseFloat(j[_ + 2]) / o.CONST.TRANSMUL),
-                      (I = parseFloat(j[_ + 3]) / o.CONST.TRANSMUL),
-                      (M = parseFloat(j[_ + 4]) / o.CONST.TRANSMUL));
-                    var X = parseFloat(j[_ + 6]);
+                  for (S = 0; S < j.length - 5; S += 7) {
+                    ((_ = parseFloat(j[S + 1]) / o.CONST.TRANSMUL),
+                      (b = parseFloat(j[S + 2]) / o.CONST.TRANSMUL),
+                      (I = parseFloat(j[S + 3]) / o.CONST.TRANSMUL),
+                      (M = parseFloat(j[S + 4]) / o.CONST.TRANSMUL));
+                    var X = parseFloat(j[S + 6]);
                     this.movableObjects.push(
                       new B.MovableObject(
                         this,
-                        parseInt(j[_]),
-                        S,
+                        parseInt(j[S]),
+                        _,
                         b,
                         I,
                         M,
-                        c.tileTypes[parseInt(j[_ + 5])],
+                        c.tileTypes[parseInt(j[S + 5])],
                         X,
                       ),
                     );
@@ -34427,12 +34525,12 @@ var c_hasPressedCtrlRKey = false;
                 W.root.preStore.pid &&
                   W.root.preStore.pid.time + 5e3 > ee &&
                   this.setPlayingPlayerID(W.root.preStore.pid.value);
-                for (_ = 0; W.root.preStore.newPlayers.length; _++)
-                  W.root.preStore.newPlayers[_].time + 5e3 > ee &&
-                    this.newPlayer(W.root.preStore.newPlayers[_].value);
-                for (_ = 0; W.root.preStore.newZombies.length; _++)
-                  W.root.preStore.newZombies[_].time + 5e3 > ee &&
-                    this.newZombie(W.root.preStore.newZombies[_].value);
+                for (S = 0; W.root.preStore.newPlayers.length; S++)
+                  W.root.preStore.newPlayers[S].time + 5e3 > ee &&
+                    this.newPlayer(W.root.preStore.newPlayers[S].value);
+                for (S = 0; W.root.preStore.newZombies.length; S++)
+                  W.root.preStore.newZombies[S].time + 5e3 > ee &&
+                    this.newZombie(W.root.preStore.newZombies[S].value);
                 ((W.root.preStore = {
                   newPlayers: [],
                   newZombies: [],
@@ -34466,7 +34564,7 @@ var c_hasPressedCtrlRKey = false;
                 }
                 for (var n = 0, o = this.projectiles; n < o.length; n++) {
                   var r = o[n];
-                  r instanceof U.Projectile &&
+                  r instanceof H.Projectile &&
                     0 === r.dieAt &&
                     e.push({
                       x:
@@ -34757,12 +34855,12 @@ var c_hasPressedCtrlRKey = false;
                   }
                 if (((this.buildings.length = 0), e.buildings))
                   for (var h = 0; h < e.buildings.length; h++) {
-                    var d = _.buildingTypes[e.buildings[h].type];
+                    var d = S.buildingTypes[e.buildings[h].type];
                     d &&
                       this.buildings.push(
                         new w.Building(
                           this,
-                          _.BUILDING_ID_BASE + h,
+                          S.BUILDING_ID_BASE + h,
                           e.buildings[h],
                           d,
                         ),
@@ -34830,7 +34928,7 @@ var c_hasPressedCtrlRKey = false;
                     this._fairies.length < i;
                   )
                     this._fairies.push(
-                      new S.Fairy(
+                      new _.Fairy(
                         this,
                         Math.random() * this.map.x,
                         Math.random() * this.map.y,
@@ -35008,9 +35106,9 @@ var c_hasPressedCtrlRKey = false;
                   x++
                 ) {
                   var w = v[x],
-                    _ = c.tileTypes[w.id];
-                  _ &&
-                    _.movable &&
+                    S = c.tileTypes[w.id];
+                  S &&
+                    S.movable &&
                     this.movableObjects.push(
                       new B.MovableObject(
                         this,
@@ -35019,7 +35117,7 @@ var c_hasPressedCtrlRKey = false;
                         w.y + 0.5,
                         w.x + 0.5,
                         w.y + 0.5,
-                        _,
+                        S,
                       ),
                     );
                 }
@@ -35036,8 +35134,8 @@ var c_hasPressedCtrlRKey = false;
                       ((this.blueFlag.carriedBy = null),
                       this.addToObjectsToDraw(this.blueFlag))),
                   this.resetPlayingPlayerStats());
-                for (var S = 0, b = this._torches; S < b.length; S++) {
-                  b[S].nextEmit = 1;
+                for (var _ = 0, b = this._torches; _ < b.length; _++) {
+                  b[_].nextEmit = 1;
                 }
                 for (var C = 0, I = this.objectsToDraw; C < I.length; C++) {
                   var M;
@@ -35367,7 +35465,7 @@ var c_hasPressedCtrlRKey = false;
                   a += 5
                 )
                   this.projectiles.push(
-                    new U.Projectile(
+                    new H.Projectile(
                       this,
                       parseFloat(e[a + 1]),
                       parseFloat(e[a + 2]),
@@ -35684,7 +35782,7 @@ var c_hasPressedCtrlRKey = false;
                   }
                 } else
                   (this.projectiles.push(
-                    new U.Projectile(
+                    new H.Projectile(
                       this,
                       parseFloat(e[1]),
                       parseFloat(e[2]),
@@ -35773,7 +35871,7 @@ var c_hasPressedCtrlRKey = false;
                   r = parseInt(e[18]);
                 e.length < 19 &&
                   ((r = 2), 4 === n ? (r = 100) : n >= 6 && (r = 200));
-                var s = new H.Player(
+                var s = new U.Player(
                   this,
                   parseInt(e[1]),
                   t,
@@ -35988,7 +36086,7 @@ var c_hasPressedCtrlRKey = false;
                     t && t instanceof ne.Zombie && t.performHit(a),
                     t &&
                       (t instanceof ne.Zombie ||
-                        (t instanceof H.Player && t.isHumanZombie)) &&
+                        (t instanceof U.Player && t.isHumanZombie)) &&
                       q.Sound.playSound("mech_impact", a.x, a.y, 0.7),
                     a.hp <= 0 && (a.die(), this.objects.splice(i, 1)),
                     "1" === e[3])
@@ -36095,7 +36193,7 @@ var c_hasPressedCtrlRKey = false;
                       null === i ||
                       !(
                         i instanceof ne.Zombie ||
-                        (i instanceof H.Player && i.isHumanZombie)
+                        (i instanceof U.Player && i.isHumanZombie)
                       ) ||
                       i.performHit(t),
                     t.hpUpdate(
@@ -36135,7 +36233,7 @@ var c_hasPressedCtrlRKey = false;
                       ),
                     parseFloat(e[8]) > 0 &&
                       i &&
-                      i instanceof H.Player &&
+                      i instanceof U.Player &&
                       i.performLifesteal(parseFloat(e[8]))),
                   "true" === e[4])
                 )
@@ -36164,15 +36262,15 @@ var c_hasPressedCtrlRKey = false;
                 x,
                 v,
                 w,
-                _,
                 S,
+                _,
                 b,
                 C,
                 I,
               ) {
                 u &&
                   (new Y.Splash(this, e.x, e.y, A.imgCoords.splash, 2),
-                  e instanceof H.Player && (e.noDraw = !0));
+                  e instanceof U.Player && (e.noDraw = !0));
                 var M = this.getGrenadeOrProjectileById(i),
                   E = null;
                 if (w && w >= 0)
@@ -36189,8 +36287,8 @@ var c_hasPressedCtrlRKey = false;
                       v,
                       t,
                       null != E ? E : void 0,
-                      _,
                       S,
+                      _,
                       b,
                       C,
                       I,
@@ -36200,7 +36298,7 @@ var c_hasPressedCtrlRKey = false;
                   if (e instanceof ne.Zombie) {
                     if (t instanceof ne.Zombie) return;
                     return (
-                      t instanceof H.Player &&
+                      t instanceof U.Player &&
                         (t.setSouls(d, e.x, e.y),
                         t === this.playingPlayer &&
                           e.masterId !== f.playerData.db_id &&
@@ -36218,14 +36316,14 @@ var c_hasPressedCtrlRKey = false;
                   (void 0 !== t.masterId &&
                     (t = this.getHumanoidFromID(t.masterId)),
                     this.type.ingameElo &&
-                      (t instanceof H.Player && (L = t.setElo(c, e.x, e.y)),
-                      e instanceof H.Player && (F = e.setElo(g, e.x, e.y))));
-                  var P = e instanceof H.Player ? e.souls : 0;
-                  (t instanceof H.Player && t.setKills(a),
-                    e instanceof H.Player && e.setDeaths(r),
-                    t instanceof H.Player && t.setSouls(d, e.x, e.y),
-                    e instanceof H.Player && e.setSouls(m));
-                  var N = P - (e instanceof H.Player ? e.souls : 0);
+                      (t instanceof U.Player && (L = t.setElo(c, e.x, e.y)),
+                      e instanceof U.Player && (F = e.setElo(g, e.x, e.y))));
+                  var P = e instanceof U.Player ? e.souls : 0;
+                  (t instanceof U.Player && t.setKills(a),
+                    e instanceof U.Player && e.setDeaths(r),
+                    t instanceof U.Player && t.setSouls(d, e.x, e.y),
+                    e instanceof U.Player && e.setSouls(m));
+                  var N = P - (e instanceof U.Player ? e.souls : 0);
                   if ((this.refreshUIs(), e === t))
                     e === this.playingPlayer &&
                       (this.interface_.setMainKillMsg(
@@ -36278,7 +36376,7 @@ var c_hasPressedCtrlRKey = false;
                               "#FF3232",
                               "textInRed",
                             )
-                          : t instanceof H.Player &&
+                          : t instanceof U.Player &&
                             this.interface_.setMainKillMsg(
                               ae.lang.get("game.msg.killed_by_player", {
                                 playerName: t.name,
@@ -36294,8 +36392,8 @@ var c_hasPressedCtrlRKey = false;
                               "textInRed",
                             ))
                       : t === this.playingPlayer &&
-                        t instanceof H.Player &&
-                        e instanceof H.Player &&
+                        t instanceof U.Player &&
+                        e instanceof U.Player &&
                         (0 !== t.team && t.team === e.team
                           ? (this.interface_.setMainKillMsg(
                               ae.lang.get("game.msg.killed_teammate", {
@@ -36342,7 +36440,7 @@ var c_hasPressedCtrlRKey = false;
                           "textInBlue",
                           !0,
                         ))
-                      : t instanceof H.Player &&
+                      : t instanceof U.Player &&
                         (q.Sound.playSound("frag1", void 0, void 0, 0.5),
                         this.interface_.setMainKillMsg(
                           ae.lang.get(o.killStreaks[l].msg_start_others, {
@@ -36361,8 +36459,8 @@ var c_hasPressedCtrlRKey = false;
                       return null;
                     })(h);
                     D &&
-                      e instanceof H.Player &&
-                      t instanceof H.Player &&
+                      e instanceof U.Player &&
+                      t instanceof U.Player &&
                       (t === this.playingPlayer
                         ? this.interface_.setMainKillMsg(
                             ae.lang.get(o.killStreaks[l].msg_ended_self, {
@@ -36389,9 +36487,9 @@ var c_hasPressedCtrlRKey = false;
                             !0,
                           ));
                   }
-                  t instanceof H.Player &&
+                  t instanceof U.Player &&
                     e &&
-                    e instanceof H.Player &&
+                    e instanceof U.Player &&
                     this.interface_.addKillMsg(
                       t,
                       e,
@@ -36738,8 +36836,8 @@ var c_hasPressedCtrlRKey = false;
                       y.height * this.SCALE_FACTOR,
                     ),
                     w = A.imgCoords.fog.w / 16,
-                    _ = A.imgCoords.fog,
-                    S =
+                    S = A.imgCoords.fog,
+                    _ =
                       null !== re.glWorld &&
                       0 === this._groundLightCanvasses.length &&
                       re.glWorld.groundPass({
@@ -36760,17 +36858,17 @@ var c_hasPressedCtrlRKey = false;
                             ? null
                             : {
                                 sheet: a.imgs.tileSheet,
-                                x: _.x,
-                                y: _.y,
-                                w: _.w,
-                                h: _.h,
+                                x: S.x,
+                                y: S.y,
+                                w: S.w,
+                                h: S.h,
                                 alpha: 0.06,
                                 offX: (l / 67) % w,
                                 offY: (l / 63.23) % w,
                               },
                       });
                   if (
-                    (S ||
+                    (_ ||
                       i.drawImage(
                         y,
                         16 * (this.cameraX - this.groundMinX),
@@ -36853,9 +36951,9 @@ var c_hasPressedCtrlRKey = false;
                     if (D.time + 30 > this.ticksCounter) {
                       var B = l - D.time,
                         R = D.img,
-                        U = 6 * B,
-                        G = this.g2rx(D.x) - (R.w / 2) * U,
-                        W = this.g2ry(D.y) - (R.h / 2) * U;
+                        H = 6 * B,
+                        G = this.g2rx(D.x) - (R.w / 2) * H,
+                        W = this.g2ry(D.y) - (R.h / 2) * H;
                       ((i.globalAlpha = Math.max(0.4 - B / 20, 0)),
                         i.drawImage(
                           a.imgs.miscSheet,
@@ -36865,13 +36963,13 @@ var c_hasPressedCtrlRKey = false;
                           R.h,
                           G,
                           W,
-                          R.w * U,
-                          R.h * U,
+                          R.w * H,
+                          R.h * H,
                         ),
                         (i.globalAlpha = 1));
                     } else (this._whiteCircles.splice(P, 1), P--);
                   }
-                  S ||
+                  _ ||
                     (null !== re.glWorld && (re.glWorld.edgeAA = !1),
                     this.drawFog(l, w),
                     null !== re.glWorld && (re.glWorld.edgeAA = !0));
@@ -36889,7 +36987,7 @@ var c_hasPressedCtrlRKey = false;
                       this.cameraY2,
                       this._percentageOfCurrentTickPassed,
                     ),
-                      j instanceof H.Player &&
+                      j instanceof U.Player &&
                         j !== this.playingPlayer &&
                         j.weapon &&
                         j.weapon.hasLine &&
@@ -36910,7 +37008,7 @@ var c_hasPressedCtrlRKey = false;
                       ),
                       this.targetLockedPlayer)
                     ) {
-                      U =
+                      H =
                         this.SCALE_FACTOR *
                         (1.7 - (Math.floor(0.4 * this.ticksCounter) % 4) * 0.1);
                       var X =
@@ -36918,13 +37016,13 @@ var c_hasPressedCtrlRKey = false;
                             this._percentageOfCurrentTickPassed * (c.x - c.x0) -
                             this.cameraX) *
                             this.FIELD_SIZE -
-                          (A.imgCoords.aimLock.w / 2) * U,
+                          (A.imgCoords.aimLock.w / 2) * H,
                         Z =
                           (c.y0 +
                             this._percentageOfCurrentTickPassed * (c.y - c.y0) -
                             this.cameraY) *
                             this.FIELD_SIZE -
-                          0.75 * A.imgCoords.aimLock.h * U;
+                          0.75 * A.imgCoords.aimLock.h * H;
                       i.drawImage(
                         a.imgs.miscSheet,
                         A.imgCoords.aimLock.x,
@@ -36933,8 +37031,8 @@ var c_hasPressedCtrlRKey = false;
                         A.imgCoords.aimLock.h,
                         X,
                         Z,
-                        U * A.imgCoords.aimLock.w,
-                        U * A.imgCoords.aimLock.h,
+                        H * A.imgCoords.aimLock.w,
+                        H * A.imgCoords.aimLock.h,
                       );
                     }
                   } else this.targetLockedPlayer = null;
@@ -36950,7 +37048,7 @@ var c_hasPressedCtrlRKey = false;
                         this.playingPlayer.weapon.autoAimRange,
                       ))
                     ) {
-                      ((U =
+                      ((H =
                         this.SCALE_FACTOR *
                         (1.7 -
                           (Math.floor(0.4 * this.ticksCounter) % 4) * 0.1)),
@@ -36959,13 +37057,13 @@ var c_hasPressedCtrlRKey = false;
                             this._percentageOfCurrentTickPassed * (c.x - c.x0) -
                             this.cameraX) *
                             this.FIELD_SIZE -
-                          (A.imgCoords.aimLockGreen.w / 2) * U),
+                          (A.imgCoords.aimLockGreen.w / 2) * H),
                         (Z =
                           (c.y0 +
                             this._percentageOfCurrentTickPassed * (c.y - c.y0) -
                             this.cameraY) *
                             this.FIELD_SIZE -
-                          0.75 * A.imgCoords.aimLockGreen.h * U));
+                          0.75 * A.imgCoords.aimLockGreen.h * H));
                       i.drawImage(
                         a.imgs.miscSheet,
                         A.imgCoords.aimLockGreen.x,
@@ -36974,8 +37072,8 @@ var c_hasPressedCtrlRKey = false;
                         A.imgCoords.aimLockGreen.h,
                         X,
                         Z,
-                        U * A.imgCoords.aimLockGreen.w,
-                        U * A.imgCoords.aimLockGreen.h,
+                        H * A.imgCoords.aimLockGreen.w,
+                        H * A.imgCoords.aimLockGreen.h,
                       );
                     }
                   for (var V = 0, K = this.floatingTexts; V < K.length; V++) {
@@ -37091,19 +37189,19 @@ var c_hasPressedCtrlRKey = false;
                     if (te) {
                       var ie = h.objects[F.Input.activeAbility.object],
                         ne = h.animationData[ie.animation];
-                      ((U =
+                      ((H =
                         this.SCALE_FACTOR * (ie.imgScale ? ie.imgScale : 1)),
                         (R = A.imgCoords[ie.img[0]]),
                         (d =
                           (te.x - this.cameraX) * this.FIELD_SIZE +
-                          (-R.w / 2) * U),
+                          (-R.w / 2) * H),
                         (m =
                           (te.y +
                             (ie.yOffset ? ie.yOffset : 0) / 16 -
                             0.2 -
                             this.cameraY) *
                             this.FIELD_SIZE +
-                          (8 - R.h) * U));
+                          (8 - R.h) * H));
                       if (
                         (i.drawImage(
                           a.imgs.miscSheet,
@@ -37113,18 +37211,18 @@ var c_hasPressedCtrlRKey = false;
                           R.h,
                           d,
                           m,
-                          R.w * U,
-                          R.h * U,
+                          R.w * H,
+                          R.h * H,
                         ),
                         ne && ne.imgTurret01)
                       ) {
                         R = ne.imgTurret01;
                         var oe =
                             (te.x - this.cameraX) * this.FIELD_SIZE +
-                            (-R.w / 2) * U,
+                            (-R.w / 2) * H,
                           le =
                             (te.y - 0.2 - this.cameraY) * this.FIELD_SIZE +
-                            (8 - R.h) * U;
+                            (8 - R.h) * H;
                         i.drawImage(
                           a.imgs.miscSheet,
                           R.x,
@@ -37133,8 +37231,8 @@ var c_hasPressedCtrlRKey = false;
                           R.h,
                           oe,
                           le,
-                          R.w * U,
-                          R.h * U,
+                          R.w * H,
+                          R.h * H,
                         );
                       }
                     }
@@ -37156,10 +37254,10 @@ var c_hasPressedCtrlRKey = false;
                       re.glWorld.overlayPass({
                         fog: {
                           sheet: a.imgs.tileSheet,
-                          x: _.x,
-                          y: _.y,
-                          w: _.w,
-                          h: _.h,
+                          x: S.x,
+                          y: S.y,
+                          w: S.w,
+                          h: S.h,
                           alpha: 0.05,
                           originX:
                             ($ + 1.5 * (J - $) - this.cameraX) *
@@ -37169,7 +37267,7 @@ var c_hasPressedCtrlRKey = false;
                               1.5 * (Q - this.cameraY2) -
                               this.cameraY) *
                             this.FIELD_SIZE,
-                          cell: 1.5 * this.SCALE_FACTOR * _.w,
+                          cell: 1.5 * this.SCALE_FACTOR * S.w,
                           countX: Math.ceil((this.map.x + w - J) / w),
                           countY: Math.ceil((this.map.y + w - Q) / w),
                         },
@@ -37921,8 +38019,8 @@ var c_hasPressedCtrlRKey = false;
           x = i(7028),
           v = i(1799),
           w = i(5572),
-          _ = i(9085),
-          S = i(6214),
+          S = i(9085),
+          _ = i(6214),
           b = i(7604),
           C = document.createElement("canvas"),
           I = C.getContext("2d"),
@@ -38106,7 +38204,7 @@ var c_hasPressedCtrlRKey = false;
                     ),
                     (l.innerHTML =
                       e === t
-                        ? S.lang.get("game.msg.killed_self_broadcast", {
+                        ? _.lang.get("game.msg.killed_self_broadcast", {
                             playerName: d,
                           })
                         : d + " <img src='" + c.toDataURL() + "' /> " + m),
@@ -38144,7 +38242,7 @@ var c_hasPressedCtrlRKey = false;
                       E.appendChild(r),
                       k.appendChild(s),
                       "none" !== E.style.display &&
-                        _.Sound.playSound("chat", void 0, void 0, 0.5));
+                        S.Sound.playSound("chat", void 0, void 0, 0.5));
                   }
                 }
               }),
@@ -38184,7 +38282,7 @@ var c_hasPressedCtrlRKey = false;
                             (this.selectedChoiceUntil = e + 500),
                             (this.upgradeChoicesAvailable = !1),
                             (this.abilityPoints -= this.hoverChoice.cost),
-                            _.Sound.playSound("beebeep"),
+                            S.Sound.playSound("beebeep"),
                             this.game.playingPlayer.createAtributeEffect()),
                           !0)
                         : this.upgNotificationStart > 0 &&
@@ -38195,21 +38293,21 @@ var c_hasPressedCtrlRKey = false;
                             : this.unskipButtonHover
                               ? (this.shopUpgrades(), !0)
                               : this.provisionalReplayPos >= 0
-                                ? (_.Sound.playSound("click"),
+                                ? (S.Sound.playSound("click"),
                                   this.replayJumpTo(),
                                   !0)
                                 : this.gifButtonIsHovered
-                                  ? (_.Sound.playSound("click"),
+                                  ? (S.Sound.playSound("click"),
                                     this.recordGIF
                                       ? this.endGIF()
                                       : this.startGIF(),
                                     !0)
                                   : this.replayPlusHover
-                                    ? (_.Sound.playSound("click"),
+                                    ? (S.Sound.playSound("click"),
                                       (0, g.changeReplaySpeed)(1),
                                       !0)
                                     : !!this.replayMinusHover &&
-                                      (_.Sound.playSound("click"),
+                                      (S.Sound.playSound("click"),
                                       (0, g.changeReplaySpeed)(-1),
                                       !0);
               }),
@@ -38218,11 +38316,11 @@ var c_hasPressedCtrlRKey = false;
                   (this.currentUpgChoicesEnd =
                     this.currentUpgChoicesStart + 9999999),
                   (this.upgNotificationStart = -9999),
-                  _.Sound.playSound("beebeep"));
+                  S.Sound.playSound("beebeep"));
               }),
               (e.prototype.hideUpgrades = function () {
                 ((this.currentUpgChoicesEnd = Date.now() + 200),
-                  _.Sound.playSound("beebeep"),
+                  S.Sound.playSound("beebeep"),
                   (this.hoverChoice = null));
               }),
               (e.prototype.setRespawnCounter = function (e) {
@@ -38232,36 +38330,36 @@ var c_hasPressedCtrlRKey = false;
                 if (void 0 !== e)
                   if (y.Input.activeAbility === e)
                     ((y.Input.activeAbility = null),
-                      _.Sound.playSound("switch"));
+                      S.Sound.playSound("switch"));
                   else {
                     var i = !1;
                     (this.game.getAbilityFieldValue(e, "energy") >
                     this.game.playingPlayerEnergy
                       ? ((i = !0),
-                        this.addMsg(S.lang.get("game.msg.no_energy"), "red"),
-                        _.Sound.playSound("negative", 0.8))
+                        this.addMsg(_.lang.get("game.msg.no_energy"), "red"),
+                        S.Sound.playSound("negative", 0.8))
                       : this.game.lastAbilityUses[t] + e.cooldown >
                           this.game.ticksCounter
                         ? ((i = !0),
                           this.addMsg(
-                            S.lang.get("game.msg.no_cooldown"),
+                            _.lang.get("game.msg.no_cooldown"),
                             "red",
                           ),
-                          _.Sound.playSound("negative", 0.8))
+                          S.Sound.playSound("negative", 0.8))
                         : e.type === o.AbilityType.Blink &&
                           this.game.playingPlayer &&
                           this.game.playingPlayer.carriesFlag() &&
                           ((i = !0),
                           this.addMsg(
-                            S.lang.get("game.skills.teleport.disabled_in_ctf"),
+                            _.lang.get("game.skills.teleport.disabled_in_ctf"),
                             "red",
                           ),
-                          _.Sound.playSound("negative", 0.8)),
+                          S.Sound.playSound("negative", 0.8)),
                       e.isInstant
                         ? i ||
                           (x.Network.send("ab$" + e.id),
                           (y.Input.activeAbility = null))
-                        : (i || _.Sound.playSound("switch"),
+                        : (i || S.Sound.playSound("switch"),
                           (y.Input.activeAbility = e)));
                   }
               }),
@@ -38420,9 +38518,9 @@ var c_hasPressedCtrlRKey = false;
                     this.game.playingPlayerIsZombie) &&
                   !this.game.playingPlayer.dieAt
                 ) {
-                  var _ = p.imgCoords.weaponFrame2,
-                    k = window.innerWidth - (_.w + 1) * u,
-                    P = window.innerHeight - (_.h + 1) * u;
+                  var S = p.imgCoords.weaponFrame2,
+                    k = window.innerWidth - (S.w + 1) * u,
+                    P = window.innerHeight - (S.h + 1) * u;
                   this.hoverWeapon = -1;
                   var N = p.imgCoords.weaponFrameCurrent;
                   for (l = 0; l < w.length; l++) {
@@ -38435,7 +38533,7 @@ var c_hasPressedCtrlRKey = false;
                         !D.noWeapon) ||
                       (D === h.weapons[12] && this.game.playingPlayerIsZombie)
                     ) {
-                      _ =
+                      S =
                         B > 0 || D === h.weapons[12]
                           ? p.imgCoords.weaponFrame2Green
                           : p.imgCoords.weaponFrame2;
@@ -38446,14 +38544,14 @@ var c_hasPressedCtrlRKey = false;
                       ((T.globalAlpha = f),
                         T.drawImage(
                           O,
-                          _.x,
-                          _.y,
-                          _.w,
-                          _.h,
+                          S.x,
+                          S.y,
+                          S.w,
+                          S.h,
                           k,
                           P,
-                          _.w * u,
-                          _.h * u,
+                          S.w * u,
+                          S.h * u,
                         ),
                         (this.game.playingPlayer.weapon !== D &&
                           D !== h.weapons[12]) ||
@@ -38475,13 +38573,13 @@ var c_hasPressedCtrlRKey = false;
                         R.y,
                         R.w,
                         R.h,
-                        k + _.w * u * 0.4 - 0.5 * R.w * u * 1.3,
-                        P + (_.h - 3) * u - R.h * u * 1.3,
+                        k + S.w * u * 0.4 - 0.5 * R.w * u * 1.3,
+                        P + (S.h - 3) * u - R.h * u * 1.3,
                         R.w * u * 1.3,
                         R.h * u * 1.3,
                       );
-                      var H = p.imgCoords[D.ammoImgSmall],
-                        U =
+                      var U = p.imgCoords[D.ammoImgSmall],
+                        H =
                           1.2 *
                           u *
                           (null !== (t = D.ammoImgSmallScale) && void 0 !== t
@@ -38489,14 +38587,14 @@ var c_hasPressedCtrlRKey = false;
                             : 1);
                       T.drawImage(
                         O,
-                        H.x,
-                        H.y,
-                        H.w,
-                        H.h,
-                        k + _.w * u * 0.25 - H.w * U,
-                        P + _.h * u * 0.2 - 0.5 * H.h * U,
-                        H.w * U,
-                        H.h * U,
+                        U.x,
+                        U.y,
+                        U.w,
+                        U.h,
+                        k + S.w * u * 0.25 - U.w * H,
+                        P + S.h * u * 0.2 - 0.5 * U.h * H,
+                        U.w * H,
+                        U.h * H,
                       );
                       var G = D.startAmmoSize
                         ? "INF"
@@ -38512,8 +38610,8 @@ var c_hasPressedCtrlRKey = false;
                             ? "#4FAC43"
                             : "rgba(255, 255, 255, " + 0.7 * f + ")",
                           7.5 * u,
-                          k + _.w * u * 0.35,
-                          P + 0.55 * _.h,
+                          k + S.w * u * 0.35,
+                          P + 0.55 * S.h,
                         ),
                         !D.hideHotkey)
                       ) {
@@ -38526,8 +38624,8 @@ var c_hasPressedCtrlRKey = false;
                           "[" + y.keyNames[W] + "]",
                           z,
                           6 * u,
-                          k + _.w * u * 0.8,
-                          P + _.h * u * 0.8,
+                          k + S.w * u * 0.8,
+                          P + S.h * u * 0.8,
                           10 * u,
                           "right",
                         );
@@ -38536,7 +38634,7 @@ var c_hasPressedCtrlRKey = false;
                         !d.options.weaponsUnclickable &&
                           y.Input.x >= k &&
                           y.Input.y >= P &&
-                          y.Input.y <= P + _.h * u &&
+                          y.Input.y <= P + S.h * u &&
                           ((this.hoverWeapon = D.id),
                           (T.fillStyle = "rgba(0, 0, 0, 0.8)"),
                           T.fillRect(
@@ -38585,7 +38683,7 @@ var c_hasPressedCtrlRKey = false;
                             N.h * u,
                           ),
                           (T.globalAlpha = 1)),
-                        (P -= (_.h + 2) * u));
+                        (P -= (S.h + 2) * u));
                     }
                   }
                 }
@@ -38604,19 +38702,19 @@ var c_hasPressedCtrlRKey = false;
                       if (!(V <= 0 && K <= 0) || $) {
                         var J = V + K > 0;
                         ((O = J ? n.imgs.miscSheet : n.imgs.miscSheetGrey),
-                          (_ = J
+                          (S = J
                             ? p.imgCoords.weaponFrame2Green
                             : p.imgCoords.weaponFrame2));
                         (T.drawImage(
                           O,
-                          _.x,
-                          _.y,
-                          _.w,
-                          _.h,
+                          S.x,
+                          S.y,
+                          S.w,
+                          S.h,
                           X,
                           Z,
-                          _.w * u,
-                          _.h * u,
+                          S.w * u,
+                          S.h * u,
                         ),
                           $ &&
                             T.drawImage(
@@ -38637,13 +38735,13 @@ var c_hasPressedCtrlRKey = false;
                           R.y,
                           R.w,
                           R.h,
-                          X + _.w * u * 0.4 - 0.5 * R.w * u * 1.3,
-                          Z + (_.h - 3) * u - R.h * u * 1.3,
+                          X + S.w * u * 0.4 - 0.5 * R.w * u * 1.3,
+                          Z + (S.h - 3) * u - R.h * u * 1.3,
                           R.w * u * 1.3,
                           R.h * u * 1.3,
                         );
-                        ((H = p.imgCoords[D.ammoImgSmall]),
-                          (U =
+                        ((U = p.imgCoords[D.ammoImgSmall]),
+                          (H =
                             1.2 *
                             u *
                             (null !== (i = D.ammoImgSmallScale) && void 0 !== i
@@ -38651,14 +38749,14 @@ var c_hasPressedCtrlRKey = false;
                               : 1)));
                         T.drawImage(
                           O,
-                          H.x,
-                          H.y,
-                          H.w,
-                          H.h,
-                          X + _.w * u * 0.25 - H.w * U,
-                          Z + _.h * u * 0.2 - 0.5 * H.h * U,
-                          H.w * U,
-                          H.h * U,
+                          U.x,
+                          U.y,
+                          U.w,
+                          U.h,
+                          X + S.w * u * 0.25 - U.w * H,
+                          Z + S.h * u * 0.2 - 0.5 * U.h * H,
+                          U.w * H,
+                          U.h * H,
                         );
                         var Q = D.startAmmoSize ? "INF" : V + " (" + K + ")";
                         ((0, g.drawText)(
@@ -38666,10 +38764,10 @@ var c_hasPressedCtrlRKey = false;
                           Q,
                           J ? "#4FAC43" : "rgba(255, 255, 255, 0.7)",
                           7.5 * u,
-                          X + _.w * u * 0.35,
-                          Z + 0.55 * _.h,
+                          X + S.w * u * 0.35,
+                          Z + 0.55 * S.h,
                         ),
-                          (Z -= (_.h + 2) * u));
+                          (Z -= (S.h + 2) * u));
                       }
                     }
                   }
@@ -38754,17 +38852,17 @@ var c_hasPressedCtrlRKey = false;
                       T.globalAlpha = f;
                       var te = this.game.pl_active_abilities[l],
                         ie = this.game.getAbilityFieldValue(te, "energy");
-                      ((_ =
+                      ((S =
                         this.game.playingPlayerEnergy >= ie
                           ? p.imgCoords.abilityFrameGreen
                           : p.imgCoords.abilityFrame),
                         (k =
                           window.innerWidth -
                           c *
-                            (_.w + 1) *
+                            (S.w + 1) *
                             (this.game.pl_active_abilities.length - l) -
                           (p.imgCoords.weaponFrame.w + 6) * u),
-                        (P = window.innerHeight - (_.h + 1) * c),
+                        (P = window.innerHeight - (S.h + 1) * c),
                         (O =
                           ie <= this.game.playingPlayerEnergy &&
                           this.game.lastAbilityUses[l] + te.cooldown <=
@@ -38773,19 +38871,19 @@ var c_hasPressedCtrlRKey = false;
                             : n.imgs.miscSheetGrey));
                       T.drawImage(
                         O,
-                        _.x,
-                        _.y,
-                        _.w,
-                        _.h,
+                        S.x,
+                        S.y,
+                        S.w,
+                        S.h,
                         k,
                         P,
-                        _.w * c,
-                        _.h * c,
+                        S.w * c,
+                        S.h * c,
                       );
                       var ae = p.imgCoords[te.icon],
-                        ne = ((_.w - 6) * c) / Math.max(ae.w, ae.h),
-                        oe = k + (_.w * c - ae.w * ne) / 2,
-                        re = P + 0.2 * (_.h * c - ae.h * ne);
+                        ne = ((S.w - 6) * c) / Math.max(ae.w, ae.h),
+                        oe = k + (S.w * c - ae.w * ne) / 2,
+                        re = P + 0.2 * (S.h * c - ae.h * ne);
                       T.drawImage(
                         O,
                         ae.x,
@@ -38806,27 +38904,27 @@ var c_hasPressedCtrlRKey = false;
                         (0, y.getKeyName)(W),
                         z,
                         3.5 * m,
-                        k + _.w * c * 0.5,
+                        k + S.w * c * 0.5,
                         P + 38 * c,
-                        _.w,
+                        S.w,
                         "center",
                       ),
                         !d.options.weaponsUnclickable &&
                           y.Input.x > k &&
-                          y.Input.x < k + _.w * c &&
-                          y.Input.y > window.innerHeight - (_.h + 1) * c &&
+                          y.Input.x < k + S.w * c &&
+                          y.Input.y > window.innerHeight - (S.h + 1) * c &&
                           ((this.hoverAbility = l),
                           (T.globalAlpha = 0.3),
                           T.drawImage(
                             n.imgs.miscSheetWhite,
-                            _.x,
-                            _.y,
-                            _.w,
-                            _.h,
+                            S.x,
+                            S.y,
+                            S.w,
+                            S.h,
                             k,
                             P,
-                            _.w * c,
-                            _.h * c,
+                            S.w * c,
+                            S.h * c,
                           ),
                           (T.globalAlpha = 1),
                           (T.fillStyle = "rgba(0, 0, 0, 0.8)"),
@@ -38846,7 +38944,7 @@ var c_hasPressedCtrlRKey = false;
                           ),
                           (0, g.drawText)(
                             T,
-                            S.lang.get("game.skills.misc.energy_cost", {
+                            _.lang.get("game.skills.misc.energy_cost", {
                               energy: Math.round(ie),
                             }),
                             "#DD52CE",
@@ -38879,13 +38977,13 @@ var c_hasPressedCtrlRKey = false;
                           Math.floor(se / 20).toString(),
                           "red",
                           9 * m,
-                          k + _.w * c * 0.5,
+                          k + S.w * c * 0.5,
                           P + 25 * c,
-                          _.w,
+                          S.w,
                           "center",
                           1,
                           "rgba(0, 0, 0, 0.65)",
-                          _.h,
+                          S.h,
                         );
                     }
                 this.game.playingPlayer &&
@@ -38894,7 +38992,7 @@ var c_hasPressedCtrlRKey = false;
                   this.game.ticksCounter > 0 &&
                   (0, g.drawText)(
                     T,
-                    S.lang.get("game.msg.invincible", {
+                    _.lang.get("game.msg.invincible", {
                       seconds: Math.ceil(
                         (this.game.playingPlayer.invincibleUntil -
                           this.game.ticksCounter) /
@@ -39010,7 +39108,7 @@ var c_hasPressedCtrlRKey = false;
                 !this.game.playingPlayer.dieAt &&
                 this.game.showEnemiesOnMinimapUntil >= this.game.ticksCounter
                   ? this.scanMsg(
-                      S.lang.get("game.skills.scan.countdown", {
+                      _.lang.get("game.skills.scan.countdown", {
                         seconds: Math.floor(
                           (this.game.showEnemiesOnMinimapUntil -
                             this.game.ticksCounter) /
@@ -39022,7 +39120,7 @@ var c_hasPressedCtrlRKey = false;
                     )
                   : this.game.type.flag
                     ? this.scanMsg(
-                        S.lang.get(this.game.getFlagText()),
+                        _.lang.get(this.game.getFlagText()),
                         "rgba(255, 246, 173, " +
                           (0.55 + 0.15 * Math.sin(0.4 * e)) +
                           ")",
@@ -39069,7 +39167,7 @@ var c_hasPressedCtrlRKey = false;
                   ((ae = p.imgCoords.newStatsFrame),
                     (N = p.imgCoords.soulsBar));
                   var we = p.imgCoords.hpBar1,
-                    _e = p.imgCoords.energyBar;
+                    Se = p.imgCoords.energyBar;
                   if (
                     ((fe = window.innerHeight - (ae.h + 1) * m),
                     (xe = 1 * m),
@@ -39194,10 +39292,10 @@ var c_hasPressedCtrlRKey = false;
                     ),
                     T.drawImage(
                       n.imgs.miscSheet,
-                      _e.x,
-                      _e.y,
-                      _e.w,
-                      _e.h,
+                      Se.x,
+                      Se.y,
+                      Se.w,
+                      Se.h,
                       xe + 69 * m,
                       fe + 28 * m,
                       73 * m * (this.game.playingPlayerEnergy / 100),
@@ -39211,11 +39309,11 @@ var c_hasPressedCtrlRKey = false;
                   )
                     return;
                   if (this.upgNotificationStart > 0) {
-                    var Se = ((this.game.ticksCounter / 3) % 3) + 1;
-                    ae = p.imgCoords["newUps" + Math.floor(Se)];
+                    var _e = ((this.game.ticksCounter / 3) % 3) + 1;
+                    ae = p.imgCoords["newUps" + Math.floor(_e)];
                     var be = a - this.upgNotificationStart,
                       Ce = Math.min(ae.h, (be / 400) * ae.h);
-                    ((T.globalAlpha = 1 - (Se % 1)),
+                    ((T.globalAlpha = 1 - (_e % 1)),
                       T.drawImage(
                         n.imgs.miscSheet,
                         ae.x,
@@ -39227,8 +39325,8 @@ var c_hasPressedCtrlRKey = false;
                         ae.w * m,
                         Ce * m,
                       ),
-                      (ae = p.imgCoords["newUps" + ((Math.floor(Se) % 3) + 1)]),
-                      (T.globalAlpha = Se % 1),
+                      (ae = p.imgCoords["newUps" + ((Math.floor(_e) % 3) + 1)]),
+                      (T.globalAlpha = _e % 1),
                       T.drawImage(
                         n.imgs.miscSheet,
                         ae.x,
@@ -39243,7 +39341,7 @@ var c_hasPressedCtrlRKey = false;
                       (T.globalAlpha = 1),
                       (0, g.drawText)(
                         T,
-                        S.lang.get("game.msg.choose_upgrade"),
+                        _.lang.get("game.msg.choose_upgrade"),
                         "#4BA6FA",
                         8 * m,
                         xe + 5 * m,
@@ -39257,7 +39355,7 @@ var c_hasPressedCtrlRKey = false;
                       ),
                       (0, g.drawText)(
                         T,
-                        S.lang.get("game.msg.upgrade_shortcut", {
+                        _.lang.get("game.msg.upgrade_shortcut", {
                           key: y.keyNames[
                             y.commandKeys[y.COMMAND.PICK_UPGRADE]
                           ],
@@ -39276,9 +39374,9 @@ var c_hasPressedCtrlRKey = false;
                       y.Input.x <= ae.w * m &&
                         y.Input.y >= fe &&
                         ((this.upgNotificationHovered = !0),
-                        (Se = ((this.game.ticksCounter / 5) % 4) + 1),
-                        (ae = p.imgCoords["newUpsFrame" + Math.floor(Se)]),
-                        (T.globalAlpha = 1 - (Se % 1)),
+                        (_e = ((this.game.ticksCounter / 5) % 4) + 1),
+                        (ae = p.imgCoords["newUpsFrame" + Math.floor(_e)]),
+                        (T.globalAlpha = 1 - (_e % 1)),
                         T.drawImage(
                           n.imgs.miscSheet,
                           ae.x,
@@ -39292,9 +39390,9 @@ var c_hasPressedCtrlRKey = false;
                         ),
                         (ae =
                           p.imgCoords[
-                            "newUpsFrame" + ((Math.floor(Se) % 4) + 1)
+                            "newUpsFrame" + ((Math.floor(_e) % 4) + 1)
                           ]),
-                        (T.globalAlpha = Se % 1),
+                        (T.globalAlpha = _e % 1),
                         T.drawImage(
                           n.imgs.miscSheet,
                           ae.x,
@@ -39423,7 +39521,7 @@ var c_hasPressedCtrlRKey = false;
                       ),
                       (0, g.drawText)(
                         T,
-                        S.lang.get("game.msg.hideskip_shortcut", {
+                        _.lang.get("game.msg.hideskip_shortcut", {
                           key: y.keyNames[
                             y.commandKeys[y.COMMAND.PICK_UPGRADE]
                           ],
@@ -39479,7 +39577,7 @@ var c_hasPressedCtrlRKey = false;
                         ),
                         (0, g.drawText)(
                           T,
-                          S.lang.get("game.msg.show_upgrades_shortcut", {
+                          _.lang.get("game.msg.show_upgrades_shortcut", {
                             key: y.keyNames[
                               y.commandKeys[y.COMMAND.PICK_UPGRADE]
                             ],
@@ -39579,7 +39677,7 @@ var c_hasPressedCtrlRKey = false;
                     ae.w * ke,
                     ae.h * ke,
                   );
-                  var Le = S.lang.get("game.buttons.cure");
+                  var Le = _.lang.get("game.buttons.cure");
                   ((Le +=
                     " ( " +
                     Math.floor(
@@ -40009,7 +40107,7 @@ var c_hasPressedCtrlRKey = false;
                   this.game.ticksCounter < 139 &&
                   this.ladderEndAt <= 0
                 ) {
-                  var He = 0;
+                  var Ue = 0;
                   if (
                     (ce = ["5", "4", "3", "2", "1", "Go!"][
                       Math.floor(this.game.ticksCounter / 20)
@@ -40024,7 +40122,7 @@ var c_hasPressedCtrlRKey = false;
                         40 * this.game.SCALE_FACTOR_BASE +
                           this.game.SCALE_FACTOR_BASE,
                       ),
-                      (He = 1));
+                      (Ue = 1));
                     z =
                       "rgba(100, 255, 100, " +
                       (1 - 0.3 * (be = (this.game.ticksCounter / 20) % 1)) +
@@ -40042,7 +40140,7 @@ var c_hasPressedCtrlRKey = false;
                     );
                   } else {
                     be = 1 - (this.game.ticksCounter % 20) / 20;
-                    ((He = Math.max(0.5 * be, 0)),
+                    ((Ue = Math.max(0.5 * be, 0)),
                       (T.fillStyle =
                         "rgba(0, 0, 0, " + Math.max(0.5 * be, 0) + ")"),
                       T.fillRect(
@@ -40058,7 +40156,7 @@ var c_hasPressedCtrlRKey = false;
                     ((0, g.drawText)(
                       T,
                       this.game.players[0].name,
-                      "rgba(255, 255, 255, " + He + ")",
+                      "rgba(255, 255, 255, " + Ue + ")",
                       7 * this.game.SCALE_FACTOR_BASE,
                       0.5 * window.innerWidth - 8 * this.game.SCALE_FACTOR_BASE,
                       0.5 * window.innerHeight +
@@ -40069,7 +40167,7 @@ var c_hasPressedCtrlRKey = false;
                     (0, g.drawText)(
                       T,
                       "vs",
-                      "rgba(255, 255, 100, " + He + ")",
+                      "rgba(255, 255, 100, " + Ue + ")",
                       7 * this.game.SCALE_FACTOR_BASE,
                       0.5 * window.innerWidth,
                       0.5 * window.innerHeight +
@@ -40080,7 +40178,7 @@ var c_hasPressedCtrlRKey = false;
                     (0, g.drawText)(
                       T,
                       this.game.players[1].name,
-                      "rgba(255, 255, 255, " + He + ")",
+                      "rgba(255, 255, 255, " + Ue + ")",
                       7 * this.game.SCALE_FACTOR_BASE,
                       0.5 * window.innerWidth + 8 * this.game.SCALE_FACTOR_BASE,
                       0.5 * window.innerHeight +
@@ -40090,7 +40188,7 @@ var c_hasPressedCtrlRKey = false;
                     (0, g.drawText)(
                       T,
                       "First player who dies 5 times, loses.",
-                      "rgba(180, 180, 180, " + He + ")",
+                      "rgba(180, 180, 180, " + Ue + ")",
                       3 * this.game.SCALE_FACTOR_BASE,
                       0.5 * window.innerWidth,
                       0.5 * window.innerHeight +
@@ -41324,6 +41422,8 @@ var c_hasPressedCtrlRKey = false;
             noSmokeExplosion: !0,
             explosionSoundName: "impulse",
             spawns: o.ZombieSpecialType.None,
+            zombieDmg: 1,
+            zombieHp: 1,
           },
           mine: {
             name: "Mine",
@@ -41668,50 +41768,52 @@ var c_hasPressedCtrlRKey = false;
           s = i(4425),
           l = i(3599),
           h = i(4902),
-          d = i(7602),
-          m = i(2054),
-          c = i(262),
-          g = i(2399),
-          u = i(8166),
-          p = i(1626),
-          y = i(6409),
-          f = i(9622),
-          x = i(7028),
-          v = i(1799),
-          w = i(5572),
+          d = i(772),
+          m = i(7602),
+          c = i(2054),
+          g = i(262),
+          u = i(2399),
+          p = i(8166),
+          y = i(1626),
+          f = i(6409),
+          x = i(9622),
+          v = i(7028),
+          w = i(1799),
+          S = i(5572),
           _ = i(9085),
-          S = i(8231),
-          b = i(6894),
-          C = i(4483),
-          I = i(3562),
-          M = i(7982),
-          T = i(9216),
-          E = i(436),
-          k = i(1337),
-          L = i(2978),
-          A = i(9923),
-          F = i(1893),
-          P = i(6968),
-          N = i(8117),
-          D = i(4180),
-          B = i(9038),
-          O = i(6214),
-          R = i(5306),
+          b = i(8231),
+          C = i(6894),
+          I = i(4483),
+          M = i(3562),
+          T = i(7982),
+          E = i(9216),
+          k = i(436),
+          L = i(1337),
+          A = i(2978),
+          F = i(9923),
+          P = i(1893),
+          N = i(6968),
+          D = i(8117),
+          B = i(4180),
+          O = i(9038),
+          R = i(6214),
+          U = i(5306),
           H = document.getElementById("lpd"),
-          U = H.querySelector("img"),
-          G = H.querySelector("button"),
-          W = document.getElementById("ingameEmotesDiv"),
-          z = document.getElementById("ingameEmotesDivContent"),
-          Y = document.getElementById("optionsWindow"),
-          q = document.getElementById("unlockDiv"),
-          j = document.getElementById("menuButtonContainer"),
-          X = document.getElementById("friendsContainer"),
-          Z = { term: "" },
-          V = [
+          G = H.querySelector("img"),
+          W = H.querySelector("button"),
+          z = document.getElementById("ingameEmotesDiv"),
+          Y = document.getElementById("ingameEmotesDivContent"),
+          q = document.getElementById("optionsWindow"),
+          j = document.getElementById("unlockDiv"),
+          X = document.getElementById("menuButtonContainer"),
+          Z = document.getElementById("friendsContainer"),
+          V = { term: "" },
+          K = [
             { list: "0", label: "ranking.tabs.players_xp" },
             { list: "1", label: "ranking.tabs.players_elo" },
             { list: "2", label: "ranking.tabs.players_elo_dm" },
-          ];
+          ],
+          $ = { players: 1, difficulty: d.SURVIVAL_DIFFICULTY.NORMAL };
         ((t.authLevelNames = []),
           (t.authLevelNames[o.AUTH_LEVEL.NONE] = "Member"),
           (t.authLevelNames[o.AUTH_LEVEL.GUEST] = ""),
@@ -41725,16 +41827,16 @@ var c_hasPressedCtrlRKey = false;
               (e[(e.NameColor = 3)] = "NameColor"));
           })((a = t.UnlockType || (t.UnlockType = {}))),
           (t.unlocks2Show = []));
-        var K = {
+        var J = {
           exitGame: {
             widget: "iconButton",
             cssId: "btnExitGame",
             iconClass: "iconButtonExitGame",
             onClick: function () {
-              return Q();
+              return te();
             },
             methodShouldShow: function () {
-              return (0, g.isInGame)();
+              return (0, u.isInGame)();
             },
             label: "top.buttons.exit_game.tooltip",
           },
@@ -41752,10 +41854,10 @@ var c_hasPressedCtrlRKey = false;
             cssId: "btnSeparate",
             iconClass: "iconButtonFullScreen",
             onClick: function () {
-              return (0, g.toggleFullscreen)(document.documentElement);
+              return (0, u.toggleFullscreen)(document.documentElement);
             },
             methodShouldShow: function () {
-              return !c.options.hideFullscreenButton;
+              return !g.options.hideFullscreenButton;
             },
             label: "options.btn_fullscreen.tooltip",
           },
@@ -41768,10 +41870,10 @@ var c_hasPressedCtrlRKey = false;
             },
             methodShouldShow: function () {
               return (
-                (0, g.isInGame)() &&
-                c.playerData.authLevel >= o.AUTH_LEVEL.PLAYER &&
+                (0, u.isInGame)() &&
+                g.playerData.authLevel >= o.AUTH_LEVEL.PLAYER &&
                 o.CONST.ENABLE_EMOTES &&
-                !c.options.hideIngameEmotesButton
+                !g.options.hideIngameEmotesButton
               );
             },
             label: "Emotes",
@@ -41784,7 +41886,7 @@ var c_hasPressedCtrlRKey = false;
               return t.UI.togglePlayerList(0);
             },
             methodShouldShow: function () {
-              return !(0, g.isInGame)();
+              return !(0, u.isInGame)();
             },
             label: "top.buttons.ranking.tooltip",
           },
@@ -41793,12 +41895,12 @@ var c_hasPressedCtrlRKey = false;
             cssId: "btnClanList",
             iconClass: "iconButtonClanList",
             onClick: function () {
-              return b.clanMain.show();
+              return C.clanMain.show();
             },
             methodShouldShow: function () {
               return (
-                !(0, g.isInGame)() &&
-                c.playerData.authLevel >= o.AUTH_LEVEL.PLAYER
+                !(0, u.isInGame)() &&
+                g.playerData.authLevel >= o.AUTH_LEVEL.PLAYER
               );
             },
             label: "top.buttons.myclan.tooltip",
@@ -41808,12 +41910,12 @@ var c_hasPressedCtrlRKey = false;
             cssId: "btnEmotes",
             iconClass: "iconButtonEmotes",
             onClick: function () {
-              return I.emotesWindow.show();
+              return M.emotesWindow.show();
             },
             methodShouldShow: function () {
               return (
-                !(0, g.isInGame)() &&
-                c.playerData.authLevel >= o.AUTH_LEVEL.PLAYER &&
+                !(0, u.isInGame)() &&
+                g.playerData.authLevel >= o.AUTH_LEVEL.PLAYER &&
                 o.CONST.ENABLE_EMOTES
               );
             },
@@ -41827,7 +41929,7 @@ var c_hasPressedCtrlRKey = false;
               return t.UI.showChangelog();
             },
             methodShouldShow: function () {
-              return !(0, g.isInGame)();
+              return !(0, u.isInGame)();
             },
             label: "top.buttons.changelog.tooltip",
           },
@@ -41839,7 +41941,7 @@ var c_hasPressedCtrlRKey = false;
               return window.open("https://ko-fi.com/L3L51IP4SD", "_blank");
             },
             methodShouldShow: function () {
-              return !(0, g.isInGame)();
+              return !(0, u.isInGame)();
             },
             label: "top.buttons.support.tooltip",
           },
@@ -41848,16 +41950,16 @@ var c_hasPressedCtrlRKey = false;
             cssId: "btnFriends",
             iconClass: "iconButtonFriends",
             onClick: function () {
-              return M.socialService.toggleFriendsList();
+              return T.socialService.toggleFriendsList();
             },
             methodShouldShow: function () {
               return (
-                !(0, g.isInGame)() &&
-                c.playerData.authLevel >= o.AUTH_LEVEL.PLAYER
+                !(0, u.isInGame)() &&
+                g.playerData.authLevel >= o.AUTH_LEVEL.PLAYER
               );
             },
             label: "top.buttons.friends.tooltip",
-            parent: X,
+            parent: Z,
           },
         };
         t.UI = {
@@ -41866,7 +41968,7 @@ var c_hasPressedCtrlRKey = false;
           profileSkin: null,
           profileWeapon: null,
           showChangelog: function () {
-            (0, F.showInfoScreen)({
+            (0, P.showInfoScreen)({
               title: "Changelog",
               content:
                 "<p>9.7.2026</p><p>- Bug Launcher:</p><p>- increased range from 8.5 to 9.5.</p><p>- reduced cooldown from 4 to 3.5 seconds.</p><p>- bugs dont deal damage to their owner anymore.</p><p>- bugs now have a lifetime of 15 seconds.</p><p>&nbsp;</p><p>3.7.2026</p><p>- added a new weapon.</p><p>- fixed trailing barrels.</p><p>- fixed invisible blockers bug.</p><p>- acid and slow grenades now affect zombies.</p><p>- fixed projectiles visually not bouncing off walls / turrets.</p><p>- fixed lifesteal not being affected by all abilities vs all types of targets.</p><p>- emotes can now be used in global / clan / personal chat.</p><p>- improved bot movement.</p><p>&nbsp;</p><p>14.5.2026</p><p>- added multiple build slots.</p><p>- wall: energy cost increased from 13 to 16.</p><p>&nbsp;</p><p>28.4.2026</p><p>- added global chat.</p><p>- added several name colors.</p><p>&nbsp;</p><p>16.11.2025</p><p>- teleport: increased base range from 4 to 5.85.</p><p>- he grenade: increased base range from 10 to 12.</p><p>- reflection shield: increased energy cost from 22 to 28.</p><p>&nbsp;</p><p>19.10.2025</p><p>- added password recovery feature.</p><p>- shotgun: reduced base dmg per pellet from 7 to 6.</p><p>- wall: removed hp upgrade; reduced hp from 80 to 70.</p><p>- grenade launcher: reduced dmg from 60 to 55.</p><p>&nbsp;</p><p>20.7.2025</p><p>- guests cant chat anymore (too much spam).</p><p>- when time runs out in 1v1 mode, now the player with more deaths loses instead of a draw.</p><p>- fixed a bug where zombies and turrets of the same player would attack each other.</p><p>&nbsp;</p><p>28.6.2023</p><p>- Added friend and chat system.</p><p>&nbsp;</p><p>23.7.2022</p><p>- too lazy to write patchnotes. Still updates coming though, just consider everything hidden changes.</p><p>&nbsp;</p><p>28.11.2021</p><p>- refactored some of the code.</p><p>- added new skins.</p><p>&nbsp;</p><p>22.8.2019</p><p>- rebuilding the game. Several features are still missing and bugs are in the game. Once everything is back to normal, new stuff is gonna be added.</p><p>&nbsp;</p><p>22.3.2019</p><p>- added some new skins</p><p>&nbsp;</p><p>6.3.2019</p><p>- added some new skins</p><p>- added ingame changelog</p><p>- fixed some issues with custom builds not working in infection mode</p><p>- fixed a bug that would cause zombies in infection mode to become invincible after been thrown into water</p><p>- in team games, when a team has 2 player more than the other team (or more than 2 players) one random player is switched now</p><p>&nbsp;</p><p>26.2.2019</p><p>- playing a game on a map that is not in the vote rotation will not have map voting anymore but replay the same map instead</p><p>- fixed an issue that made joining the game via the 'play' button would not put a player in the most crowded game for some maps</p><p>- guests now can pick names instead of being called 'abc'</p><p>- guests dont have a '*' prior to their name anymore</p><p>- removed skin builds from the game, all modes are now custom build, skins are purely for cosmetics; chests only grant gold</p><p>&nbsp;</p><p>25.1.2019</p><p>- added some new skins</p><p>- changed color of enemy sniper line from red to orange</p><p>- fixed a display bug in the custom build UI</p><p>- shooting now removes your spawn-invulnerability</p><p>- default bot count down to 4; max bot count set to 8 (except for infection mode)</p><p>- fixed a bug that made it impossible for some players to join normal Deathmatch mode</p><p>&nbsp;</p><p>15.1.2019</p><p>- added several new skins</p><p>- default Deathmatch is now 'custom build' instead of 'skin-based build' mode</p><p>- fixed heal aura heal animation</p><p>- fixed turret rotation animation</p><p>- fixed shotgun not cancelling invisibility</p><p>- reduced wall hp from 120 (+45) to 80 (+40)</p><p>- lifesteal now also regenerates life when target has armor and when doing damage with acid grenades</p><p>- shield: increased energy cost from 30 to 33</p><p>- increased the height at which players are affected by an explosion</p><p>- heal gun does not kill rockets anymore</p><p>- energy rifle: reduced ammo size from 40 to 28; reduced clip size from 20 to 14; 1st fire mode is not hitscan anymore, but a projectile with high speed; 1st fire mode doesnt collide with rockets anymore</p><p>- landing on the edge of water doesnt cause drowning anymore (this also means its not possible to drown in 1-tile-wide water anymore, like the 'health islands' on forest for example)</p><p>- when aiming with sniper rifle, every player can see the dotted sniper line now</p>",
@@ -41874,44 +41976,44 @@ var c_hasPressedCtrlRKey = false;
           },
           renderMainMenu_: function () {
             var e, t;
-            for (var i in K) {
-              var a = K[i];
+            for (var i in J) {
+              var a = J[i];
               ("iconButton" === a.widget
-                ? ((a.instance = (0, D.iconButton)(
-                    null !== (e = a.parent) && void 0 !== e ? e : j,
+                ? ((a.instance = (0, B.iconButton)(
+                    null !== (e = a.parent) && void 0 !== e ? e : X,
                     {
                       cssId: a.cssId,
                       iconClassName: a.iconClass,
                       onClick: a.onClick,
-                      tip: a.labelDirect ? a.labelDirect : O.lang.get(a.label),
+                      tip: a.labelDirect ? a.labelDirect : R.lang.get(a.label),
                     },
                   )),
                   a.additionalClass &&
                     a.instance.classList.add(a.additionalClass))
                 : "labelButton" === a.widget &&
-                  (a.instance = (0, B.labelButton)(
-                    null !== (t = a.parent) && void 0 !== t ? t : j,
+                  (a.instance = (0, O.labelButton)(
+                    null !== (t = a.parent) && void 0 !== t ? t : X,
                     {
                       cssId: a.cssId,
                       iconClassName: a.iconClass,
                       onClick: a.onClick,
-                      label: O.lang.get(a.iconLabel),
+                      label: R.lang.get(a.iconLabel),
                       multiline: a.multiline,
-                      tip: O.lang.get(a.label),
+                      tip: R.lang.get(a.label),
                       theme: a.theme,
                     },
                   )),
                 (a.instance.style.display = "none"));
             }
-            document.body.appendChild(j);
+            document.body.appendChild(X);
           },
           loadLatestReplays: function () {
-            (_.Sound.playSound("click"), x.Network.send("getVODs"));
+            (_.Sound.playSound("click"), v.Network.send("getVODs"));
             var e = document.getElementById("slayTV");
             ((e.className = ""),
               (e.onclick = null),
               setInterval(function () {
-                x.Network.send("getVODs");
+                v.Network.send("getVODs");
               }, 102e4));
           },
           showLatestReplays: function (e) {
@@ -41938,15 +42040,15 @@ var c_hasPressedCtrlRKey = false;
               var l = document.createElement("span");
               ((l.className = "watchRepLink pseudoLink withClickSound"),
                 (l.style.color = "rgb(255, 255, 120)"),
-                (l.innerText = " " + O.lang.get("ladder.view")),
-                (l.onclick = g.watchLaddergame),
+                (l.innerText = " " + R.lang.get("ladder.view")),
+                (l.onclick = u.watchLaddergame),
                 l.setAttribute("data-laddergameId", e[a]),
                 n.appendChild(l),
                 i.appendChild(n));
             }
           },
           requestMyClanInfo: function (e) {
-            b.clanMain.show(e);
+            C.clanMain.show(e);
           },
           requestMyClanInfo0: function (e) {
             null !== e.target &&
@@ -41954,16 +42056,16 @@ var c_hasPressedCtrlRKey = false;
           },
           togglePlayerList: function (e, t) {
             (void 0 === t && (t = "0"),
-              (Z.term = ""),
-              (Y.style.display = "inline"),
-              x.Network.send("playerList$" + (e || "0") + "$" + t));
+              (V.term = ""),
+              (q.style.display = "inline"),
+              v.Network.send("playerList$" + (e || "0") + "$" + t));
           },
           togglePlayerList0: function (e) {
             var i;
             if (null !== e.target) {
               var a = e.target.getAttribute("data-list") || "0";
-              Z.term.length > 0
-                ? t.UI.searchPlayerList(Z.term, a)
+              V.term.length > 0
+                ? t.UI.searchPlayerList(V.term, a)
                 : t.UI.togglePlayerList(
                     null !==
                       (i = parseInt(e.target.getAttribute("data-page"))) &&
@@ -41979,13 +42081,205 @@ var c_hasPressedCtrlRKey = false;
             var a = e.trim();
             a.length <= 0
               ? t.UI.togglePlayerList(0, i)
-              : ((Z.term = a),
-                (Y.style.display = "inline"),
-                x.Network.send("playerSearch$" + i + "$" + a));
+              : ((V.term = a),
+                (q.style.display = "inline"),
+                v.Network.send("playerSearch$" + i + "$" + a));
+          },
+          toggleSurvivalList: function (e, t, i) {
+            (($.players = e),
+              ($.difficulty = t),
+              (q.style.display = "inline"),
+              v.Network.send(
+                h.NetworkCmd.SurvivalRanking +
+                  "$" +
+                  e +
+                  "$" +
+                  t +
+                  "$" +
+                  Math.max(0, i || 0),
+              ));
+          },
+          toggleSurvivalList0: function (e) {
+            var i = e.currentTarget,
+              a = function (e, t) {
+                var a = parseInt(i.getAttribute(e) || "");
+                return isNaN(a) ? t : a;
+              };
+            t.UI.toggleSurvivalList(
+              a("data-players", $.players),
+              a("data-difficulty", $.difficulty),
+              a("data-page", 0),
+            );
+          },
+          showSurvivalList: function (e) {
+            if (e.players === $.players && e.difficulty === $.difficulty) {
+              var i = document.createElement("div");
+              t.UI.appendRankingTabs(i, "survival");
+              var a = function (e) {
+                  var i = document.createElement("div");
+                  return (
+                    (i.className = "svFilterLine"),
+                    e.forEach(function (e, a) {
+                      if (
+                        (a > 0 && i.appendChild(t.UI.getSeperartinDash()), e.on)
+                      ) {
+                        var n = document.createElement("span");
+                        ((n.innerText = e.label), i.appendChild(n));
+                      } else {
+                        var o = document.createElement("a");
+                        ((o.className = "pseudoLink withClickSound"),
+                          o.setAttribute("data-players", e.players.toString()),
+                          o.setAttribute(
+                            "data-difficulty",
+                            e.difficulty.toString(),
+                          ),
+                          o.setAttribute("data-page", "0"),
+                          (o.onclick = t.UI.toggleSurvivalList0),
+                          (o.innerText = e.label),
+                          i.appendChild(o));
+                      }
+                    }),
+                    i
+                  );
+                },
+                n = document.createElement("div");
+              n.id = "survivalFilters";
+              for (var o = [], r = 1; r <= d.SURVIVAL_RANKING_MAX_PLAYERS; r++)
+                o.push({
+                  label:
+                    1 === r
+                      ? R.lang.get("ranking.survival.solo")
+                      : R.lang.get("ranking.survival.players", { count: r }),
+                  players: r,
+                  difficulty: e.difficulty,
+                  on: r === e.players,
+                });
+              (n.appendChild(a(o)),
+                n.appendChild(
+                  a(
+                    d.SURVIVAL_DIFFICULTIES.map(function (t) {
+                      return {
+                        label: R.lang.get(t.langLabel),
+                        players: e.players,
+                        difficulty: t.id,
+                        on: t.id === e.difficulty,
+                      };
+                    }),
+                  ),
+                ),
+                i.appendChild(n));
+              var s = document.createElement("div");
+              if (
+                ((s.id = "survivalDesktopNote"),
+                (s.innerText = R.lang.get("ranking.survival.desktop")),
+                i.appendChild(s),
+                0 === e.rows.length)
+              ) {
+                var l = document.createElement("div");
+                ((l.id = "survivalEmpty"),
+                  (l.innerText = R.lang.get("ranking.survival.empty")),
+                  i.appendChild(l));
+              } else {
+                var h = document.createElement("table");
+                ((h.id = "playerListTable"),
+                  (h.className = "survival"),
+                  i.appendChild(h));
+                var m = document.createElement("tr");
+                ((m.id = "headTR"), h.appendChild(m));
+                for (
+                  var c = 0,
+                    g = [
+                      "ranking.header.rank",
+                      "ranking.header.name",
+                      "ranking.header.result",
+                    ];
+                  c < g.length;
+                  c++
+                ) {
+                  var p = g[c],
+                    y = document.createElement("td");
+                  ((y.innerText = R.lang.get(p)), m.appendChild(y));
+                }
+                for (
+                  var f = function (e) {
+                      ((m = document.createElement("tr")), h.appendChild(m));
+                      var i = document.createElement("td");
+                      ((i.innerText = e.rank.toString()),
+                        m.appendChild(i),
+                        (i = document.createElement("td")),
+                        e.members.forEach(function (e, a) {
+                          a > 0 && i.appendChild(document.createTextNode(", "));
+                          var n = document.createElement("a");
+                          ((n.className = "pseudoLink withClickSound"),
+                            x.NameColorUI.setStyleFromColorIndex(
+                              e.name,
+                              n,
+                              e.color,
+                            ),
+                            n.setAttribute("data-playerId", e.id.toString()),
+                            (n.onclick = t.UI.showPlayerInfoById0),
+                            i.appendChild(n));
+                        }),
+                        m.appendChild(i),
+                        ((i = document.createElement("td")).className =
+                          e.cleared ? "svCleared" : "svSurvived"),
+                        (i.innerText = R.lang.get(
+                          e.cleared
+                            ? "ranking.survival.cleared"
+                            : "ranking.survival.survived",
+                          { time: (0, u.ticks2TimeStr)(e.ticks) },
+                        )),
+                        m.appendChild(i));
+                    },
+                    v = 0,
+                    w = e.rows;
+                  v < w.length;
+                  v++
+                ) {
+                  f(w[v]);
+                }
+              }
+              var S = document.getElementById("optionsWindow");
+              ((S.innerHTML = ""),
+                S.appendChild(i),
+                S.appendChild(t.UI.createCloseButton()),
+                S.setAttribute("data-windowtype", "survivallist"));
+              var _ = Math.ceil(e.total / 10);
+              if (_ > 1) {
+                var b = document.createElement("div");
+                b.id = "pageSystem";
+                for (var C = 0, I = 0; I < _; I++)
+                  if (
+                    I <= 1 ||
+                    I >= _ - 2 ||
+                    (I >= e.page - 3 && I <= e.page + 3)
+                  ) {
+                    if (C > 0 && C !== I - 1)
+                      (((M = document.createElement("span")).innerText =
+                        " ... "),
+                        b.appendChild(M));
+                    if (I === e.page) {
+                      var M;
+                      (((M = document.createElement("span")).innerText =
+                        " " + (I + 1) + " "),
+                        b.appendChild(M));
+                    } else {
+                      var T = document.createElement("button");
+                      ((T.className = "withClickSound"),
+                        (T.onclick = t.UI.toggleSurvivalList0),
+                        T.setAttribute("data-page", I.toString()),
+                        (T.innerText = (I + 1).toString()),
+                        b.appendChild(T));
+                    }
+                    C = I;
+                  }
+                S.appendChild(b);
+              }
+            }
           },
           toggleClanList: function (e) {
-            ((Y.style.display = "inline"),
-              x.Network.send("clanList$$" + (e || "0") + "$10"));
+            ((q.style.display = "inline"),
+              v.Network.send("clanList$$" + (e || "0") + "$10"));
           },
           toggleClanList0: function (e) {
             var i;
@@ -41998,20 +42292,20 @@ var c_hasPressedCtrlRKey = false;
               );
           },
           showLobby: function (e) {
-            (0, F.showPopup)("lobby", {
+            (0, P.showPopup)("lobby", {
               theme: "tabbed",
               initTabIndex: e || 0,
-              title: O.lang.get("lobby.title"),
+              title: R.lang.get("lobby.title"),
               tabs: [
                 {
-                  label: O.lang.get("lobby.tabs.browse.label"),
+                  label: R.lang.get("lobby.tabs.browse.label"),
                   view: "roomsListScreen",
-                  tip: O.lang.get("lobby.tabs.browse.tooltip"),
+                  tip: R.lang.get("lobby.tabs.browse.tooltip"),
                 },
                 {
-                  label: O.lang.get("lobby.tabs.create.label"),
+                  label: R.lang.get("lobby.tabs.create.label"),
                   view: "roomCreateScreen",
-                  tip: O.lang.get("lobby.tabs.create.tooltip"),
+                  tip: R.lang.get("lobby.tabs.create.tooltip"),
                 },
               ],
             });
@@ -42019,62 +42313,62 @@ var c_hasPressedCtrlRKey = false;
           showHotkeyWindow: function () {
             var e = document.createElement("div");
             for (var i in ((e.className = "hreader"),
-            (e.innerText = O.lang.get("hotkey.title")),
-            p.commandNames)) {
+            (e.innerText = R.lang.get("hotkey.title")),
+            y.commandNames)) {
               var a = document.createElement("div");
               ((a.className = "hotkeySubDiv"),
                 e.appendChild(a),
-                (a.innerText = p.commandNames[i]));
+                (a.innerText = y.commandNames[i]));
               var n = document.createElement("button");
               (n.setAttribute("data-key", i),
                 (n.className = "hotkey_button withClickSound"),
                 (n.id = "hotkey_" + i),
-                (n.innerText = p.keyNames[p.commandKeys[i]]),
+                (n.innerText = y.keyNames[y.commandKeys[i]]),
                 (n.onclick = t.UI.changeHotkey1),
                 a.appendChild(n));
             }
-            ((Y.innerHTML = ""),
-              Y.appendChild(e),
-              Y.appendChild(t.UI.createCloseButton()),
-              Y.setAttribute("data-windowtype", "hotkeys"));
+            ((q.innerHTML = ""),
+              q.appendChild(e),
+              q.appendChild(t.UI.createCloseButton()),
+              q.setAttribute("data-windowtype", "hotkeys"));
           },
           toggleOptionsMenu: function () {
-            k.optionsScreen.showWindow();
+            L.optionsScreen.showWindow();
           },
           toggleImprint: function () {
-            (0, F.showInfoScreen)({
+            (0, P.showInfoScreen)({
               title: "Imprint",
               content:
                 '<div>Slay.one is a free indie 2D multiplayer topdown shooter for browsers. For more info, you can check out our <a class=\'withClickSound\' href="https://www.reddit.com/r/WebGames/comments/5b48nw/slayone_a_multiplayer_topdown_shooter_were_the/" target="_blank">Reddit AMA</a>.<br><br>Publisher:<br><br>KingsGroup Holding<br>San Francisco, CA, USA<br><br>Contact Email: <a class=\'withClickSound\' href="mailto:support@slay.one">support@slay.one</a><br></div>',
             });
           },
           toggleAGB: function () {
-            (0, g.ajax)("legalities/agb.html", function (e) {
-              (0, F.showInfoScreen)({
+            (0, u.ajax)("legalities/agb.html", function (e) {
+              (0, P.showInfoScreen)({
                 title: "General Terms and Conditions",
                 content: e,
               });
             });
           },
           showAGB2: function () {
-            (0, g.ajax)("legalities/agb.html", function (e) {
-              (0, F.showInfoScreen)({
+            (0, u.ajax)("legalities/agb.html", function (e) {
+              (0, P.showInfoScreen)({
                 title: "General Terms and Conditions",
                 content: e,
               });
             });
           },
           toggleWRE: function () {
-            (0, g.ajax)("legalities/wre.html", function (e) {
-              (0, F.showInfoScreen)({
+            (0, u.ajax)("legalities/wre.html", function (e) {
+              (0, P.showInfoScreen)({
                 title: "Cancellation Policy",
                 content: e,
               });
             });
           },
           toggleDSE: function () {
-            (0, g.ajax)("legalities/dse.html", function (e) {
-              (0, F.showInfoScreen)({ title: "Privacy Policy", content: e });
+            (0, u.ajax)("legalities/dse.html", function (e) {
+              (0, P.showInfoScreen)({ title: "Privacy Policy", content: e });
             });
           },
           changeHotkey1: function (e) {
@@ -42096,35 +42390,48 @@ var c_hasPressedCtrlRKey = false;
               (e.className = "pseudoLink withClickSound"),
               (e.onclick = t.UI.toggleClanList0),
               e.setAttribute("data-page", "-1"),
-              (e.innerText = O.lang.get("ranking.tabs.clans")),
+              (e.innerText = R.lang.get("ranking.tabs.clans")),
               e
             );
           },
           getClansText: function () {
             var e = document.createElement("span");
-            return ((e.innerText = O.lang.get("ranking.tabs.clans")), e);
+            return ((e.innerText = R.lang.get("ranking.tabs.clans")), e);
           },
           getSeperartinDash: function () {
             var e = document.createElement("span");
             return ((e.innerText = " | "), e);
           },
           appendRankingTabs: function (e, i) {
-            for (var a = [], n = 0, o = V; n < o.length; n++) {
-              var r = o[n];
-              if (r.list === i) {
-                var s = document.createElement("span");
-                ((s.innerText = O.lang.get(r.label)), a.push(s));
-              } else {
-                var l = document.createElement("a");
-                ((l.className = "pseudoLink withClickSound"),
-                  (l.onclick = t.UI.togglePlayerList0),
-                  l.setAttribute("data-page", "-1"),
-                  l.setAttribute("data-list", r.list),
-                  (l.innerText = O.lang.get(r.label)),
-                  a.push(l));
-              }
+            for (var a = [], n = 0, o = K; n < o.length; n++) {
+              var r,
+                s,
+                l = o[n];
+              if (l.list === i)
+                (((r = document.createElement("span")).innerText = R.lang.get(
+                  l.label,
+                )),
+                  a.push(r));
+              else
+                (((s = document.createElement("a")).className =
+                  "pseudoLink withClickSound"),
+                  (s.onclick = t.UI.togglePlayerList0),
+                  s.setAttribute("data-page", "-1"),
+                  s.setAttribute("data-list", l.list),
+                  (s.innerText = R.lang.get(l.label)),
+                  a.push(s));
             }
-            a.push(null === i ? t.UI.getClansText() : t.UI.getClansLink());
+            (a.push(null === i ? t.UI.getClansText() : t.UI.getClansLink()),
+            "survival" === i)
+              ? (((r = document.createElement("span")).innerText = R.lang.get(
+                  "ranking.tabs.survival",
+                )),
+                a.push(r))
+              : (((s = document.createElement("a")).className =
+                  "pseudoLink withClickSound"),
+                (s.onclick = t.UI.toggleSurvivalList0),
+                (s.innerText = R.lang.get("ranking.tabs.survival")),
+                a.push(s));
             for (var h = 0; h < a.length; h++)
               (h > 0 &&
                 e.appendChild(
@@ -42137,9 +42444,9 @@ var c_hasPressedCtrlRKey = false;
           getRankingSearchBar: function (e) {
             var i = document.createElement("div");
             i.id = "rankingSearchBar";
-            var a = (0, R.standardTextInput)(i, {
+            var a = (0, U.standardTextInput)(i, {
               size: 14,
-              placeholder: O.lang.get("ranking.search.placeholder"),
+              placeholder: R.lang.get("ranking.search.placeholder"),
               cssId: "rankingSearchInput",
               skin: "standard",
               customClassName: "rankingSearchInput",
@@ -42149,8 +42456,8 @@ var c_hasPressedCtrlRKey = false;
             });
             return (
               (a.maxLength = 20),
-              (a.value = Z.term),
-              (0, D.iconButton)(i, {
+              (a.value = V.term),
+              (0, B.iconButton)(i, {
                 customClassName: "rankingSearchBtn",
                 iconClassName: "nameFilterSearchBtnIcon",
                 theme: "small",
@@ -42171,20 +42478,20 @@ var c_hasPressedCtrlRKey = false;
             ((n.id = "headTR"), a.appendChild(n));
             var o = document.createElement("td");
             return (
-              (o.innerText = O.lang.get("ranking.header.rank")),
+              (o.innerText = R.lang.get("ranking.header.rank")),
               n.appendChild(o),
-              ((o = document.createElement("td")).innerText = O.lang.get(
+              ((o = document.createElement("td")).innerText = R.lang.get(
                 "ranking.header.name",
               )),
               n.appendChild(o),
-              ((o = document.createElement("td")).innerText = O.lang.get(
+              ((o = document.createElement("td")).innerText = R.lang.get(
                 "ranking.header.clan",
               )),
               n.appendChild(o),
               ((o = document.createElement("td")).innerText =
                 "0" === e
-                  ? O.lang.get("ranking.header.level")
-                  : O.lang.get("ranking.header.elo")),
+                  ? R.lang.get("ranking.header.level")
+                  : R.lang.get("ranking.header.elo")),
               n.appendChild(o),
               { mainDiv: i, table: a }
             );
@@ -42196,7 +42503,7 @@ var c_hasPressedCtrlRKey = false;
             ((m.innerText = i.toString()), d.appendChild(m));
             var c = document.createElement("a");
             ((c.className = "pseudoLink withClickSound"),
-              f.NameColorUI.setStyleFromColorIndex(n, c, l),
+              x.NameColorUI.setStyleFromColorIndex(n, c, l),
               c.setAttribute("data-playerId", a),
               (c.onclick = t.UI.showPlayerInfoById0),
               (m = document.createElement("td")).appendChild(c),
@@ -42242,14 +42549,14 @@ var c_hasPressedCtrlRKey = false;
             if (o.rows.length <= 1) {
               var s = document.createElement("div");
               ((s.id = "rankingSearchNoResults"),
-                (s.innerText = O.lang.get("ranking.search.no_results")),
+                (s.innerText = R.lang.get("ranking.search.no_results")),
                 n.appendChild(s));
             }
-            ((Y.innerHTML = ""),
-              (Y.style.display = "inline"),
-              Y.appendChild(n),
-              Y.appendChild(t.UI.createCloseButton()),
-              Y.setAttribute("data-windowtype", "playerlist"));
+            ((q.innerHTML = ""),
+              (q.style.display = "inline"),
+              q.appendChild(n),
+              q.appendChild(t.UI.createCloseButton()),
+              q.setAttribute("data-windowtype", "playerlist"));
             var l = document.getElementById("rankingSearchInput");
             null !== l &&
               (l.focus(), l.setSelectionRange(l.value.length, l.value.length));
@@ -42323,20 +42630,20 @@ var c_hasPressedCtrlRKey = false;
             var l = document.createElement("tr");
             ((l.id = "headTR"), s.appendChild(l));
             var h = document.createElement("td");
-            ((h.innerText = O.lang.get("ranking.header.rank")),
+            ((h.innerText = R.lang.get("ranking.header.rank")),
               l.appendChild(h),
               ((h = document.createElement("td")).innerText =
-                O.lang.get("ranking.header.tag")),
+                R.lang.get("ranking.header.tag")),
               l.appendChild(h),
-              ((h = document.createElement("td")).innerText = O.lang.get(
+              ((h = document.createElement("td")).innerText = R.lang.get(
                 "ranking.header.name",
               )),
               l.appendChild(h),
-              ((h = document.createElement("td")).innerText = O.lang.get(
+              ((h = document.createElement("td")).innerText = R.lang.get(
                 "ranking.header.members",
               )),
               l.appendChild(h),
-              ((h = document.createElement("td")).innerText = O.lang.get(
+              ((h = document.createElement("td")).innerText = R.lang.get(
                 "ranking.header.score",
               )),
               l.appendChild(h));
@@ -42373,11 +42680,11 @@ var c_hasPressedCtrlRKey = false;
                 d++);
             }
             if (
-              ((Y.innerHTML = ""),
-              (Y.style.display = "inline"),
-              Y.appendChild(r),
-              Y.appendChild(t.UI.createCloseButton()),
-              Y.setAttribute("data-windowtype", "playerlist"),
+              ((q.innerHTML = ""),
+              (q.style.display = "inline"),
+              q.appendChild(r),
+              q.appendChild(t.UI.createCloseButton()),
+              q.setAttribute("data-windowtype", "playerlist"),
               o > 1)
             ) {
               var f = document.createElement("div");
@@ -42402,14 +42709,14 @@ var c_hasPressedCtrlRKey = false;
                   }
                   n = x;
                 }
-              Y.appendChild(f);
+              q.appendChild(f);
             }
-            var _ = document.querySelector(".F-popUpLayer");
-            _ && _.parentNode.removeChild(_);
+            var S = document.querySelector(".F-popUpLayer");
+            S && S.parentNode.removeChild(S);
           },
           showPlayerInfoById0: function (e) {
             null !== e.currentTarget &&
-              m.api.getPlayerProfile(
+              c.api.getPlayerProfile(
                 parseInt(e.currentTarget.getAttribute("data-playerId")),
               );
           },
@@ -42422,32 +42729,32 @@ var c_hasPressedCtrlRKey = false;
                   role: t.authLevelNames[parseInt(e[a + 2])],
                   roleNumber: parseInt(e[a + 2]),
                 });
-              b.clanMain.renderClanMembers(i);
+              C.clanMain.renderClanMembers(i);
             } else {
               var n = [];
               for (a = 2; a < e.length; a += 3)
                 n.push({ id: parseInt(e[a]), text: e[a + 2], name: e[a + 1] });
-              b.clanMain.renderClanApps(n);
+              C.clanMain.renderClanApps(n);
             }
           },
           rejectMember: function (e) {
-            x.Network.send(
+            v.Network.send(
               "rejectClanMember$" +
                 e.currentTarget.getAttribute("data-playerId"),
             );
           },
           acceptMember: function (e) {
-            x.Network.send(
+            v.Network.send(
               "acceptClanMember$" +
                 e.currentTarget.getAttribute("data-playerId"),
             );
           },
           kickMember: function (e, t) {
-            C.confirmPrompt.show(
+            I.confirmPrompt.show(
               "Kick",
-              O.lang.get("myClan.kick.confirm", { playerName: t }),
+              R.lang.get("myClan.kick.confirm", { playerName: t }),
               function () {
-                (x.Network.send("kickMember$" + e), C.confirmPrompt.hide());
+                (v.Network.send("kickMember$" + e), I.confirmPrompt.hide());
               },
             );
           },
@@ -42458,13 +42765,13 @@ var c_hasPressedCtrlRKey = false;
             );
           },
           demoteMember: function (e) {
-            x.Network.send("demote$" + e);
+            v.Network.send("demote$" + e);
           },
           demoteMember0: function (e) {
             t.UI.demoteMember(parseInt(e.target.getAttribute("data-playerId")));
           },
           promoteMember: function (e) {
-            x.Network.send("promote$" + e);
+            v.Network.send("promote$" + e);
           },
           promoteMember0: function (e) {
             t.UI.promoteMember(
@@ -42481,7 +42788,7 @@ var c_hasPressedCtrlRKey = false;
               (t.onclick = function () {
                 ((this.parentNode.style.display = "none"), e && e());
               }),
-              (0, P.clickable)(t),
+              (0, N.clickable)(t),
               t
             );
           },
@@ -42499,7 +42806,7 @@ var c_hasPressedCtrlRKey = false;
               s && (d.onmouseout = s),
               l && (d.name = l),
               h && d.setAttribute("data-att1", h),
-              (0, P.clickable)(d),
+              (0, N.clickable)(d),
               d
             );
           },
@@ -42507,13 +42814,13 @@ var c_hasPressedCtrlRKey = false;
             var e = document.getElementById("playerNameInput").value,
               t = document.getElementById("playerPwInput").value,
               i = document.getElementById("stayLoggedIn").checked;
-            x.Network.send(["login", e, t, i].join("$"));
+            v.Network.send(["login", e, t, i].join("$"));
           },
           register: function () {
             var e = document.getElementById("playerNameInput").value,
               t = document.getElementById("playerPwInput").value,
               i = document.getElementById("emailInput").value;
-            x.Network.send(["register", e, t, i, "", ""].join("$"));
+            v.Network.send(["register", e, t, i, "", ""].join("$"));
           },
           crateGamesListTable: function () {
             var e = document.createElement("table");
@@ -42521,11 +42828,11 @@ var c_hasPressedCtrlRKey = false;
             var t = document.createElement("tr");
             ((t.innerHTML =
               "<tr><td>" +
-              O.lang.get("lobby.views.browse.list.header.map.label") +
+              R.lang.get("lobby.views.browse.list.header.map.label") +
               "</td><td>" +
-              O.lang.get("lobby.views.browse.list.header.players.label") +
+              R.lang.get("lobby.views.browse.list.header.players.label") +
               "</td><td>" +
-              O.lang.get("lobby.views.browse.list.header.mode.label") +
+              R.lang.get("lobby.views.browse.list.header.mode.label") +
               "</td><td></td>"),
               e.appendChild(t),
               (document.getElementById("gamesDiv").innerHTML = ""),
@@ -42539,14 +42846,14 @@ var c_hasPressedCtrlRKey = false;
             (t.setAttribute("data-mode-id", a.toString()),
               (t.innerHTML =
                 "<span>" + l.MAP_TYPE_SETTINGS[a].name + "</span>"),
-              (c.options.defaultGameMode = a),
+              (g.options.defaultGameMode = a),
               localStorage.setItem(
                 "defaultGameMode",
-                c.options.defaultGameMode.toString(),
+                g.options.defaultGameMode.toString(),
               ));
           },
           showMainScene: function () {
-            (T.homeScreen.render(), t.UI.refreshMenuButtons());
+            (E.homeScreen.render(), t.UI.refreshMenuButtons());
             var e = document.getElementById("chatInputDiv"),
               i = document.getElementById("chatlog");
             ((e.style.display = "none"), (i.style.display = "none"));
@@ -42555,80 +42862,80 @@ var c_hasPressedCtrlRKey = false;
             var e = document.getElementById("playerNameDiv");
             if (e) {
               var t = "";
-              (c.playerData.clanTag &&
-                c.playerData.clanTag.length > 0 &&
+              (g.playerData.clanTag &&
+                g.playerData.clanTag.length > 0 &&
                 (t +=
                   "[<span id='playerClanDiv' class='yellow withClickSound' onclick='uiManager.requestMyClanInfo();'>" +
-                  c.playerData.clanTag +
+                  g.playerData.clanTag +
                   "</span>] "),
                 (t +=
                   "<span onclick='uiManager.showPlayerInfoById(\"" +
-                  c.playerData.db_id +
+                  g.playerData.db_id +
                   "\");'>" +
-                  (0, g.escapeHtml)(c.playerData.name) +
+                  (0, u.escapeHtml)(g.playerData.name) +
                   "</span>"),
                 (e.innerHTML = t));
             }
-            T.homeScreen.refreshWelcomeMessage();
+            E.homeScreen.refreshWelcomeMessage();
           },
           refreshWelcomeDiv: function () {
             var e = document.getElementById("welcomeName");
             if (e) {
               var t =
-                c.playerData.clanTag && c.playerData.clanTag.length > 0
+                g.playerData.clanTag && g.playerData.clanTag.length > 0
                   ? "[<span class='yellow withClickSound' onclick='uiManager.requestMyClanInfo();'>" +
-                    c.playerData.clanTag +
+                    g.playerData.clanTag +
                     "</span>] "
                   : "";
-              e.innerHTML = t + c.playerData.name;
+              e.innerHTML = t + g.playerData.name;
             }
           },
           refreshMenuButtons: function () {
-            for (var e in K) {
-              var t = K[e];
+            for (var e in J) {
+              var t = J[e];
               !t.methodShouldShow || t.methodShouldShow()
                 ? (t.instance.style.display = "inline-block")
                 : (t.instance.style.display = "none");
             }
           },
           setXP: function (e) {
-            ((c.playerData.xp = e), T.homeScreen.refreshExp());
+            ((g.playerData.xp = e), E.homeScreen.refreshExp());
           },
           showDeathScreen: function (e, t) {
-            (A.respawn.show(e, t), (0, F.showAd)());
+            (F.respawn.show(e, t), (0, P.showAd)());
           },
           hideDeathScreen: function () {
-            A.respawn.hide();
+            F.respawn.hide();
           },
           countDownDeath: function (e) {
-            A.respawn.progress(e);
+            F.respawn.progress(e);
           },
           closeAchivementWindow: function () {
             (_.Sound.playSound("click"),
-              (q.style.animationName = "fadeOut2"),
-              (q.style.animationDuration = "0.4s"),
-              (q.style.animationFillMode = "forwards"),
+              (j.style.animationName = "fadeOut2"),
+              (j.style.animationDuration = "0.4s"),
+              (j.style.animationFillMode = "forwards"),
               setTimeout(function () {
-                q.style.display = "none";
+                j.style.display = "none";
               }, 500),
               setTimeout(t.UI.showAchivement, 1e3));
           },
           showAchivement: function () {
-            if (t.unlocks2Show.length > 0 && "inline" !== q.style.display) {
+            if (t.unlocks2Show.length > 0 && "inline" !== j.style.display) {
               if (t.unlocks2Show[0].type === a.Lvlup) {
                 var e =
                   "<button id='unlockCloseButton'>X</button><div id='lvlUpDiv1'>" +
-                  O.lang.get("unlock.level.title") +
+                  R.lang.get("unlock.level.title") +
                   "</div><div id='lvlUpDiv2'>";
                 ((e +=
-                  O.lang.get("unlock.level.reached", {
+                  R.lang.get("unlock.level.reached", {
                     level:
                       "<span class='green'>" +
                       t.unlocks2Show[0].lvl +
                       "</span>",
                   }) +
                   "</div><div id='lvlUpDiv3'>" +
-                  O.lang.get("unlock.level.gold", {
+                  R.lang.get("unlock.level.gold", {
                     gold:
                       "<span class='yellow'>" +
                       t.unlocks2Show[0].gold +
@@ -42636,23 +42943,23 @@ var c_hasPressedCtrlRKey = false;
                   }) +
                   "</div>"),
                   (document.getElementById("unlockDivInner").innerHTML = e),
-                  (q.style.display = "inline"),
-                  (q.style.animationName = "fadeIn"),
-                  (q.style.animationDuration = "0.65s"),
-                  (q.style.animationFillMode = "forwards"));
+                  (j.style.display = "inline"),
+                  (j.style.animationName = "fadeIn"),
+                  (j.style.animationDuration = "0.65s"),
+                  (j.style.animationFillMode = "forwards"));
                 var i = document.getElementById("lvlUpDiv1");
                 ((i.style.animationName = "shine"),
                   (i.style.animationDuration = "0.8s"),
                   (i.style.animationIterationCount = "infinite"),
                   _.Sound.playSound("lvlup"),
-                  (c.playerData.gold = t.unlocks2Show[0].gold),
-                  L.resourceBar.refresh(),
+                  (g.playerData.gold = t.unlocks2Show[0].gold),
+                  A.resourceBar.refresh(),
                   (document.getElementById("unlockCloseButton").onclick =
                     t.UI.closeAchivementWindow));
               } else {
                 ((document.getElementById("unlockDivInner").innerHTML =
                   "<button id='unlockCloseButton' onclick='closeAchivementWindow();'>X</button>"),
-                  (q.style.display = "inline"));
+                  (j.style.display = "inline"));
                 var o = document.createElement("canvas");
                 (document.getElementById("unlockDivInner").appendChild(o),
                   (o.id = "unlockCanvas"),
@@ -42723,7 +43030,7 @@ var c_hasPressedCtrlRKey = false;
                       32 * h,
                       32 * h,
                     ),
-                    (s.innerHTML = O.lang.get("unlock.skin", {
+                    (s.innerHTML = R.lang.get("unlock.skin", {
                       skin: "<span class='green'>" + l.name + "</span>",
                     })));
                 } else if (void 0 !== t.unlocks2Show[0].emote) {
@@ -42741,31 +43048,31 @@ var c_hasPressedCtrlRKey = false;
                     m.w * h,
                     m.h * h,
                   ),
-                    (s.innerHTML = O.lang.get("unlock.emote", {
+                    (s.innerHTML = R.lang.get("unlock.emote", {
                       emote: "<span class='green'>" + d.name + "</span>",
                     })),
                     (s.innerHTML +=
                       "<div class='emoteDescDiv'>" +
-                      O.lang.get("unlock.emote.use", {
+                      R.lang.get("unlock.emote.use", {
                         code:
                           "<span class='highlightSpan'>" + d.code + "</span>",
                       }) +
                       "</div>"));
                 } else if (void 0 !== t.unlocks2Show[0].nameColor) {
-                  var g = t.unlocks2Show[0].nameColor;
-                  s.innerHTML = O.lang.get("unlock.nameColor", {
-                    nameColor: f.NameColorUI.getHTMLCodeFromColor(
-                      g.name,
+                  var c = t.unlocks2Show[0].nameColor;
+                  s.innerHTML = R.lang.get("unlock.nameColor", {
+                    nameColor: x.NameColorUI.getHTMLCodeFromColor(
+                      c.name,
                       "span",
-                      g,
+                      c,
                     ),
                   });
                 }
                 ((s.className = "fontSize20px"),
                   document.getElementById("unlockDivInner").appendChild(s),
-                  (q.style.animationName = "fadeIn"),
-                  (q.style.animationDuration = "0.65s"),
-                  (q.style.animationFillMode = "forwards"),
+                  (j.style.animationName = "fadeIn"),
+                  (j.style.animationDuration = "0.65s"),
+                  (j.style.animationFillMode = "forwards"),
                   _.Sound.playSound("unlock"),
                   (document.getElementById("unlockCloseButton").onclick =
                     t.UI.closeAchivementWindow));
@@ -42774,8 +43081,8 @@ var c_hasPressedCtrlRKey = false;
             }
           },
           lvlUp: function (e) {
-            ((c.playerData.gold = parseInt(e[3])),
-              (c.playerData.gems = parseInt(e[5])));
+            ((g.playerData.gold = parseInt(e[3])),
+              (g.playerData.gems = parseInt(e[5])));
             var t = parseInt(e[1]),
               i = [];
             (e[7] && i.push({ id: parseInt(e[6]), type: "chest", value: e[7] }),
@@ -42792,35 +43099,35 @@ var c_hasPressedCtrlRKey = false;
                 var s = r[o];
                 i.push({ type: "hat", value: s });
               }
-            (L.resourceBar.refresh(), E.levelUp.show(t, i));
+            (A.resourceBar.refresh(), k.levelUp.show(t, i));
           },
           unlock: function (e) {
-            var i = d.hats[parseInt(e[1])];
-            ((c.playerData.skinsUnlocked += ";" + i.id),
+            var i = m.hats[parseInt(e[1])];
+            ((g.playerData.skinsUnlocked += ";" + i.id),
               t.unlocks2Show.push({ type: a.Skin, skin: i }),
               t.UI.showAchivement(),
               e[2] &&
-                ((c.playerData.gold = parseInt(e[2])),
-                L.resourceBar.refresh()));
+                ((g.playerData.gold = parseInt(e[2])),
+                A.resourceBar.refresh()));
           },
           lpd: function (e) {
-            ((U.src = e), (H.style.display = ""));
+            ((G.src = e), (H.style.display = ""));
           },
         };
         t.toggleEmotesQuickUseWindow = function (e, t) {
-          "none" === W.style.display
-            ? $(null != e ? e : 5, null != t ? t : 75)
-            : (W.style.display = "none");
+          "none" === z.style.display
+            ? Q(null != e ? e : 5, null != t ? t : 75)
+            : (z.style.display = "none");
         };
-        var $ = function (e, t) {
-            z.innerHTML = "";
+        var Q = function (e, t) {
+            Y.innerHTML = "";
             for (var i = !1, a = 0; a < r.emotes.length; a++)
-              if ((0, s.arrayContains)(c.playerData.emotes, a)) {
+              if ((0, s.arrayContains)(g.playerData.emotes, a)) {
                 var o = r.emotes[a],
                   l = document.createElement("div");
                 ((l.className = "inGameEmoteButton"),
                   l.setAttribute("data-emote-id", a.toString()),
-                  (l.onclick = J));
+                  (l.onclick = ee));
                 var h = document.createElement("canvas"),
                   d = h.getContext("2d");
                 ((h.width = 50),
@@ -42840,42 +43147,42 @@ var c_hasPressedCtrlRKey = false;
                   3 * o.img.w,
                   3 * o.img.h,
                 ),
-                  z.appendChild(l),
+                  Y.appendChild(l),
                   (i = !0));
               }
             i &&
-              ((W.style.display = ""),
-              (W.style.left =
-                Math.min(e, window.innerWidth - W.offsetWidth) + "px"),
-              (W.style.top =
-                Math.min(t, window.innerHeight - W.offsetHeight) + "px"));
+              ((z.style.display = ""),
+              (z.style.left =
+                Math.min(e, window.innerWidth - z.offsetWidth) + "px"),
+              (z.style.top =
+                Math.min(t, window.innerHeight - z.offsetHeight) + "px"));
           },
-          J = function (e) {
+          ee = function (e) {
             var t = e.currentTarget.getAttribute("data-emote-id");
-            (x.Network.send(h.NetworkCmd.Emote + "$" + t),
-              (W.style.display = "none"));
+            (v.Network.send(h.NetworkCmd.Emote + "$" + t),
+              (z.style.display = "none"));
           };
-        function Q() {
-          if (w.root.game.replayMode)
+        function te() {
+          if (S.root.game.replayMode)
             !(function () {
               (_.Sound.playSound("click"),
-                (Y.style.display = "none"),
-                (W.style.display = "none"),
-                c.playerData.authLevel >= o.AUTH_LEVEL.PLAYER &&
-                  L.resourceBar.show());
-              ((w.root.game = new u.Game(y.map1)),
-                v.rankInGame.hide(),
-                S.bottomBar.show(),
-                (0, F.showAd)(),
+                (q.style.display = "none"),
+                (z.style.display = "none"),
+                g.playerData.authLevel >= o.AUTH_LEVEL.PLAYER &&
+                  A.resourceBar.show());
+              ((S.root.game = new p.Game(f.map1)),
+                w.rankInGame.hide(),
+                b.bottomBar.show(),
+                (0, P.showAd)(),
                 t.UI.refreshMenuButtons(),
                 t.UI.showMainScene());
             })();
           else {
-            if (w.root.game.ticksCounter < 0 || !w.root.game.playingPlayer)
+            if (S.root.game.ticksCounter < 0 || !S.root.game.playingPlayer)
               return i();
-            var e = (0, F.showPrompt)({
-              title: O.lang.get("msg.leave_game.confirm.title"),
-              content: O.lang.get("msg.leave_game.confirm.content"),
+            var e = (0, P.showPrompt)({
+              title: R.lang.get("msg.leave_game.confirm.title"),
+              content: R.lang.get("msg.leave_game.confirm.content"),
               buttons: ["cancel", "ok"],
               onClick: function (t) {
                 (e.close(), "ok" === t && i());
@@ -42883,19 +43190,19 @@ var c_hasPressedCtrlRKey = false;
             });
           }
           function i() {
-            (x.Network.send("leave-game"),
+            (v.Network.send("leave-game"),
               t.UI.hideDeathScreen(),
-              (w.root.leavingGame = !0),
-              (w.root.startLeavingGameTicksCounter = w.root.game.ticksCounter),
-              (0, N.floatTip)(
+              (S.root.leavingGame = !0),
+              (S.root.startLeavingGameTicksCounter = S.root.game.ticksCounter),
+              (0, D.floatTip)(
                 "error",
-                O.lang.get("msg.leave_game", { seconds: "" }),
+                R.lang.get("msg.leave_game", { seconds: "" }),
               ));
           }
         }
-        ((t.attemptExitGame = Q),
+        ((t.attemptExitGame = te),
           (document.getElementById("slayTV").onclick = t.UI.loadLatestReplays),
-          (G.onclick = function () {
+          (W.onclick = function () {
             (_.Sound.playSound("click"), (H.style.display = "none"));
           }),
           (document.getElementById("imprintLink").onclick = t.UI.toggleImprint),
@@ -42924,8 +43231,8 @@ var c_hasPressedCtrlRKey = false;
           x = i(6968),
           v = i(8976),
           w = i(9038),
-          _ = i(6214),
-          S = i(5306),
+          S = i(6214),
+          _ = i(5306),
           b = i(4055),
           C = i(3906),
           I = i(9167),
@@ -42951,8 +43258,8 @@ var c_hasPressedCtrlRKey = false;
           (0, f.attachEmoteAutocomplete)(A));
         var O = null,
           R = !1,
-          H = !1,
           U = !1,
+          H = !1,
           G = "global",
           W = { global: [], clan: [] },
           z = {
@@ -43037,8 +43344,8 @@ var c_hasPressedCtrlRKey = false;
               (0, b.tooltip)(t, {
                 tip:
                   o.playerData.authLevel >= 6
-                    ? _.lang.get("home.buttons.slayer.tooltip")
-                    : _.lang.get("home.buttons.slayer.tooltip.locked"),
+                    ? S.lang.get("home.buttons.slayer.tooltip")
+                    : S.lang.get("home.buttons.slayer.tooltip.locked"),
                 align: "center",
               }),
               (0, x.clickable)(t),
@@ -43160,13 +43467,13 @@ var c_hasPressedCtrlRKey = false;
               n = Math.floor((100 * e) / i);
             t.homeScreen.levelBar.innerHTML =
               '<div class="levelHeader">' +
-              _.lang.get("profile.level.label", { level: o.playerData.lvl }) +
+              S.lang.get("profile.level.label", { level: o.playerData.lvl }) +
               '</div><div class="levelProgressBar"><div class="progressIndicator" style="width: ' +
               n +
               '%;"></div></div><div class="standardTooltip">' +
-              _.lang.get("home.level.exp", { current: e, next: i }) +
+              S.lang.get("home.level.exp", { current: e, next: i }) +
               "<br /><br />" +
-              _.lang.get("home.tooltip.exp") +
+              S.lang.get("home.tooltip.exp") +
               "</div>";
           },
           renderWelcomeMessage_: function (e) {
@@ -43174,7 +43481,7 @@ var c_hasPressedCtrlRKey = false;
             ((i.className = "homeWelcomeMsgWrapper"),
               (i.innerHTML =
                 '<div class="msgHead">' +
-                _.lang.get("home.welcome.prefix") +
+                S.lang.get("home.welcome.prefix") +
                 "</div>"),
               e.appendChild(i));
             var a = document.createElement("div");
@@ -43217,9 +43524,9 @@ var c_hasPressedCtrlRKey = false;
               e.appendChild(t));
           },
           renderNickNameTextInput_: function (e) {
-            (0, S.standardTextInput)(e, {
+            (0, _.standardTextInput)(e, {
               size: 10,
-              placeholder: _.lang.get("home.input.nickname.placeholder"),
+              placeholder: S.lang.get("home.input.nickname.placeholder"),
               cssId: "inputNickname",
               skin: "shadowed",
             });
@@ -43233,9 +43540,9 @@ var c_hasPressedCtrlRKey = false;
             if (
               ((r.className = "homeBottomButton"),
               (0, w.labelButton)(r, {
-                label: _.lang.get("home.buttons.play.label"),
+                label: S.lang.get("home.buttons.play.label"),
                 theme: "StandardYellow",
-                tip: _.lang.get("home.buttons.play.tooltip"),
+                tip: S.lang.get("home.buttons.play.tooltip"),
                 onClick: function () {
                   var e = document.getElementById("inputNickname"),
                     t = "";
@@ -43251,9 +43558,9 @@ var c_hasPressedCtrlRKey = false;
               var l = document.createElement("div");
               ((l.className = "homeBottomButton buttonLobby"),
                 (0, w.labelButton)(l, {
-                  label: _.lang.get("home.buttons.lobby.label"),
+                  label: S.lang.get("home.buttons.lobby.label"),
                   theme: "StandardGreen",
-                  tip: _.lang.get("home.buttons.lobby.tooltip"),
+                  tip: S.lang.get("home.buttons.lobby.tooltip"),
                   tipAlign: "center",
                   onClick: function () {
                     p.UI.showLobby();
@@ -43263,8 +43570,8 @@ var c_hasPressedCtrlRKey = false;
               var h = document.createElement("div");
               ((h.className = "homeBottomButton"),
                 (0, w.labelButton)(h, {
-                  label: _.lang.get("home.buttons.logout.label"),
-                  tip: _.lang.get("home.buttons.logout.tooltip"),
+                  label: S.lang.get("home.buttons.logout.label"),
+                  tip: S.lang.get("home.buttons.logout.tooltip"),
                   tipAlign: "right",
                   theme: "StandardGreen",
                   onClick: s.logout,
@@ -43275,8 +43582,8 @@ var c_hasPressedCtrlRKey = false;
               var d = document.createElement("div");
               ((d.className = "homeBottomButton"),
                 (0, w.labelButton)(d, {
-                  label: _.lang.get("home.buttons.login.label"),
-                  tip: _.lang.get("home.buttons.login.tooltip"),
+                  label: S.lang.get("home.buttons.login.label"),
+                  tip: S.lang.get("home.buttons.login.tooltip"),
                   tipAlign: "center",
                   theme: "StandardGreen",
                   onClick: function () {
@@ -43287,8 +43594,8 @@ var c_hasPressedCtrlRKey = false;
               var m = document.createElement("div");
               m.className = "homeBottomButton";
               (0, w.labelButton)(m, {
-                label: _.lang.get("home.buttons.signup.label"),
-                tip: _.lang.get("home.buttons.signup.tooltip"),
+                label: S.lang.get("home.buttons.signup.label"),
+                tip: S.lang.get("home.buttons.signup.tooltip"),
                 tipAlign: "right",
                 theme: "StandardGreen",
                 onClick: function () {
@@ -43300,7 +43607,7 @@ var c_hasPressedCtrlRKey = false;
             e.appendChild(n);
           },
           hideWindow: function (e) {
-            ((R = !!e), (H = !1), (T.style.display = "none"));
+            ((R = !!e), (U = !1), (T.style.display = "none"));
           },
           showWindow: function () {
             c_homeUIElement.style.display = "block";
@@ -43321,10 +43628,10 @@ var c_hasPressedCtrlRKey = false;
             var n = t.homeScreen.getActiveFriendChatId(),
               r = null !== n ? Y[n] : null;
             for (var s in ((A.placeholder = e
-              ? _.lang.get("home.chat.input.placeholder", {
+              ? S.lang.get("home.chat.input.placeholder", {
                   channel: r ? r.name : G,
                 })
-              : _.lang.get("home.chat.input.placeholder.locked")),
+              : S.lang.get("home.chat.input.placeholder.locked")),
             F.classList.toggle("active", "global" === G),
             P.classList.toggle("active", "clan" === G),
             Y))
@@ -43360,7 +43667,7 @@ var c_hasPressedCtrlRKey = false;
               var n = document.createElement("div");
               return (
                 (n.className = "globalChatSystemMessage"),
-                (n.innerText = _.lang.get("home.chat.empty")),
+                (n.innerText = S.lang.get("home.chat.empty")),
                 void L.appendChild(n)
               );
             }
@@ -43443,7 +43750,7 @@ var c_hasPressedCtrlRKey = false;
               i.appendChild(r),
               i.appendChild(s),
               i.appendChild(l),
-              o.playerData.authLevel >= a.AUTH_LEVEL.MOD && U)
+              o.playerData.authLevel >= a.AUTH_LEVEL.MOD && H)
             ) {
               var u = document.createElement("span"),
                 f = document.createElement("button"),
@@ -43756,16 +44063,16 @@ var c_hasPressedCtrlRKey = false;
           }),
           window.addEventListener("keydown", function (e) {
             e.altKey &&
-              !U &&
-              ((U = !0), t.homeScreen.renderActiveChatMessages());
+              !H &&
+              ((H = !0), t.homeScreen.renderActiveChatMessages());
           }),
           window.addEventListener("keyup", function (e) {
             "Alt" === e.key &&
-              U &&
-              ((U = !1), ee(), t.homeScreen.renderActiveChatMessages());
+              H &&
+              ((H = !1), ee(), t.homeScreen.renderActiveChatMessages());
           }),
           window.addEventListener("blur", function () {
-            U && ((U = !1), ee(), t.homeScreen.renderActiveChatMessages());
+            H && ((H = !1), ee(), t.homeScreen.renderActiveChatMessages());
           }),
           window.addEventListener("friendChatOpen", function (e) {
             var i = e.detail;
@@ -43777,8 +44084,8 @@ var c_hasPressedCtrlRKey = false;
           }),
           (L.onscroll = function () {
             L.scrollTop > 50 ||
-              ("global" !== t.homeScreen.activeChatChannel && "clan" !== t.homeScreen.activeChatChannel) ||
-              t.homeScreen.requestOlderChatMessages(t.homeScreen.activeChatChannel);
+              ("global" !== G && "clan" !== G) ||
+              t.homeScreen.requestOlderChatMessages(G);
           }));
       },
       9288: (e, t, i) => {
@@ -44383,14 +44690,14 @@ var c_hasPressedCtrlRKey = false;
                   var i = (t.URL || t.webkitURL || t).createObjectURL(e);
                   return (m.push(i), i);
                 },
-                _ = function () {
+                S = function () {
                   c(f, "writestart progress write writeend".split(" "));
                 },
-                S = function () {
+                _ = function () {
                   ((!v && l) || (l = w()),
                     g ? (g.location.href = l) : window.open(l, "_blank"),
                     (f.readyState = f.DONE),
-                    _());
+                    S());
                 },
                 b = function (e) {
                   return function () {
@@ -44424,7 +44731,7 @@ var c_hasPressedCtrlRKey = false;
                   ),
                   p.dispatchEvent(y),
                   (f.readyState = f.DONE),
-                  void _()
+                  void S()
                 );
               (t.chrome &&
                 x &&
@@ -44459,7 +44766,7 @@ var c_hasPressedCtrlRKey = false;
                                       }),
                                         (i.onerror = function () {
                                           var e = i.error;
-                                          e.code !== e.ABORT_ERR && S();
+                                          e.code !== e.ABORT_ERR && _();
                                         }),
                                         "writestart progress write abort"
                                           .split(" ")
@@ -44472,10 +44779,10 @@ var c_hasPressedCtrlRKey = false;
                                         }),
                                         (f.readyState = f.WRITING));
                                     }),
-                                    S,
+                                    _,
                                   );
                                 }),
-                                S,
+                                _,
                               );
                             };
                             t.getFile(
@@ -44485,16 +44792,16 @@ var c_hasPressedCtrlRKey = false;
                                 (e.remove(), i());
                               }),
                               b(function (e) {
-                                e.code === e.NOT_FOUND_ERR ? i() : S();
+                                e.code === e.NOT_FOUND_ERR ? i() : _();
                               }),
                             );
                           }),
-                          S,
+                          _,
                         );
                       }),
-                      S,
+                      _,
                     ))
-                  : S());
+                  : _());
             }).prototype).abort = function () {
               var e = this;
               ((e.readyState = e.DONE), c(e, "abort"));
@@ -45679,12 +45986,12 @@ var c_hasPressedCtrlRKey = false;
                         x = 16 * (t + 12) - 1,
                         v = e.tilesCashes[Math.floor(i - 1)],
                         w = v.canvasses[0].height - 10 + 3 * Math.random(),
-                        _ = 0,
-                        S = v.canvasses;
-                      _ < S.length;
-                      _++
+                        S = 0,
+                        _ = v.canvasses;
+                      S < _.length;
+                      S++
                     ) {
-                      (((M = S[_].getContext("2d")).globalAlpha = 0.2),
+                      (((M = _[S].getContext("2d")).globalAlpha = 0.2),
                         M.drawImage(
                           a.imgs.miscSheet,
                           y.x,
@@ -45890,8 +46197,8 @@ var c_hasPressedCtrlRKey = false;
           x = i(7604),
           v = (document.getElementById("canvas").getContext("2d"), null),
           w = Date.now(),
-          _ = 0,
           S = 0,
+          _ = 0,
           b =
             window.requestAnimationFrame ||
             window.webkitRequestAnimationFrame ||
@@ -45967,8 +46274,8 @@ var c_hasPressedCtrlRKey = false;
             if (
               ((g.root.game.timeDiff = e - w),
               (w = e),
-              (g.root.game.tickDiff = g.root.game.ticksCounter - _),
-              (_ = g.root.game.ticksCounter),
+              (g.root.game.tickDiff = g.root.game.ticksCounter - S),
+              (S = g.root.game.ticksCounter),
               (g.root.game.exactTickDiff =
                 g.root.game.ticksCounter +
                 Math.min(
@@ -45976,8 +46283,8 @@ var c_hasPressedCtrlRKey = false;
                     l.replaySettings.replayOption.tickTime,
                   1,
                 ) -
-                S),
-              (S =
+                _),
+              (_ =
                 g.root.game.ticksCounter +
                 Math.min(
                   (Date.now() - g.root.game.lastUpdate) /
